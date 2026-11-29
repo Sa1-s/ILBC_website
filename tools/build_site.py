@@ -101,8 +101,8 @@ def page(fname, title, desc, body, cta_html=None, band_start=0):
     open(os.path.join(OUT, fname), 'w', encoding='utf-8').write(html)
 
 def phero(crumb, h1, sub, bg):
-    return f'''<section class="page-hero"><div class="bg" data-parallax style="background-image:url(assets/img/{bg})"></div>
-<div class="wrap"><div class="panel"><div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; {crumb}</div><h1>{h1}</h1><p>{sub}</p></div></div></section>'''
+    return f'''<section class="page-hero ph2"><div class="wrap ph-text"><div class="panel"><div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; {crumb}</div><h1>{h1}</h1><p>{sub}</p></div></div>
+<div class="ph-img"><div class="bg" role="img" aria-label="" style="background-image:url(assets/img/{bg})"></div></div></section>'''
 
 def head(eyebrow, h2, p='', center=False):
     pp = f'<p class="lead" data-reveal style="--d:.1s">{p}</p>' if p else ''
