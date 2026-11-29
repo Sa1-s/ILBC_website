@@ -1424,3 +1424,12 @@ html,body,main{background:#fff}
 .header .bar .nav a.cta,.header .bar a.cta{border-radius:8px!important}
 .nav-toggle,.burger,.header .bar button{border-radius:8px!important}
 :root{--line:#cbbcb7}
+
+/* Round 32: hero orbit labels — plain text (no box), always upright as they travel.
+   Uses the individual translate/rotate properties because .sticker's transform is pinned to none. */
+.orbit-wrap .slot .sticker{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;
+  color:var(--maroon)!important;font:700 .95rem/1 var(--sans)!important;letter-spacing:.02em;
+  translate:-50% 0;rotate:calc(var(--a) * -1);animation:orbitUpright 46s linear infinite!important;
+  background-color:#fff!important;padding:2px 6px!important}
+@keyframes orbitUpright{from{rotate:calc(var(--a) * -1)}to{rotate:calc(var(--a) * -1 - 360deg)}}
+@media(prefers-reduced-motion:reduce){.orbit-wrap .slot .sticker{animation:none!important}}
