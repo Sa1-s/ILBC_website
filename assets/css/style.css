@@ -1461,3 +1461,12 @@ section.cta{padding:clamp(28px,3.6vw,44px) 0!important}
 /* Round 35: nav "Get started" — compact again (it shares the .cta class name with the closing sections) */
 .nav a.cta,.header .nav a.cta{padding:9px 18px!important;min-height:0!important;line-height:1.1!important;background:#fff!important;color:var(--maroon)!important;border:2px solid var(--gold-b)!important;align-self:center}
 @media(hover:hover){.nav a.cta:hover{background:var(--gold-b)!important;color:#fff!important}}
+
+/* Round 36: journey pop-up always fully on screen, softer corners, visible ticks */
+.jpanel{border-radius:16px!important;border:1px solid var(--line)!important;box-shadow:0 14px 40px rgba(61,7,18,.18)!important;
+  max-height:calc(100dvh - var(--hh) - 80px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;padding:16px 18px!important}
+.jpanel h4{margin:0 0 2px!important}.jpanel p{margin:0 0 8px!important}
+.jpanel li a{padding:5px 8px!important;border-radius:10px!important}
+.jpanel li i{border-radius:7px!important;border-color:var(--maroon)!important;background:#fff!important;color:var(--maroon)!important}
+.jpanel li.done i{background:var(--maroon)!important;color:#fff!important}
+.jpanel .btn{border-radius:10px!important}
