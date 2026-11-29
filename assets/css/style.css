@@ -1327,7 +1327,7 @@ html,body,main{background:#fff}
 .orbit,.stage .seal,.stage .seal img,.cta img.s{border-radius:50%!important}
 
 /* --- White backgrounds: every section, band, hero and panel --- */
-.hero,.section,.section.band-w,.section.band-m,.on-ink,.on-ink.band-w,.on-ink.band-m,.band-w+.cta,.cta,.cta.on-ink{background:#fff!important;background-image:none!important;color:var(--ink)}
+.hero,.section,.section.band-w,.section.band-m,.on-ink,.on-ink.band-w,.on-ink.band-m,.band-w+section.cta,section.cta,section.cta.on-ink{background:#fff!important;background-image:none!important;color:var(--ink)}
 .section+.section,.section+.cta,.cta+.section{border-top:1px solid var(--line)}
 .blob,.hero .blob,.section::before,.section::after{display:none!important}
 .on-ink h2,.on-ink h3,.on-ink p,.on-ink li,.cta h2,.cta p{color:var(--ink)}
@@ -1453,7 +1453,11 @@ html,body,main{background:#fff}
 /* Round 34: tighter vertical rhythm — sections, headings, CTA, hero */
 .section{padding:clamp(30px,4.2vw,56px) 0!important}
 .sec-head{margin-bottom:clamp(18px,2.4vw,30px)!important}
-.cta{padding:clamp(28px,3.6vw,44px) 0!important}
+section.cta{padding:clamp(28px,3.6vw,44px) 0!important}
 .page-hero.ph2+.section{padding-top:clamp(18px,2.4vw,32px)!important}
 .hero{padding-bottom:clamp(20px,3vw,36px)!important}
 .marquee+.section{padding-top:clamp(30px,4.2vw,56px)!important}
+
+/* Round 35: nav "Get started" — compact again (it shares the .cta class name with the closing sections) */
+.nav a.cta,.header .nav a.cta{padding:9px 18px!important;min-height:0!important;line-height:1.1!important;background:#fff!important;color:var(--maroon)!important;border:2px solid var(--gold-b)!important;align-self:center}
+@media(hover:hover){.nav a.cta:hover{background:var(--gold-b)!important;color:#fff!important}}
