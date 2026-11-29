@@ -1416,3 +1416,11 @@ html,body,main{background:#fff}
 .unit-panel,.uview,.u-detail,[class*="panel"]:not(.page-hero *):not(.fmt-panel){box-shadow:none}
 .badge,.badge.on,.badge[aria-current],.badge.done,.badges .badge{transform:none!important;rotate:none!important}
 .uprog i,.uprog span,.ubar i,.progress i,.progress span,.prog i,.prog span,.bar>i,.bar>span{background:var(--maroon)!important;background-image:none!important}
+
+/* Round 31: tighter space above page titles, softer nav bar, more visible card borders */
+.page-hero.ph2 .ph-text{padding-top:36px!important}
+@media(max-width:700px){.page-hero.ph2 .ph-text{padding-top:24px!important}}
+.header .bar{border-radius:14px!important;overflow:hidden}
+.header .bar .nav a.cta,.header .bar a.cta{border-radius:8px!important}
+.nav-toggle,.burger,.header .bar button{border-radius:8px!important}
+:root{--line:#cbbcb7}
