@@ -1433,3 +1433,19 @@ html,body,main{background:#fff}
   background-color:#fff!important;padding:2px 6px!important}
 @keyframes orbitUpright{from{rotate:calc(var(--a) * -1)}to{rotate:calc(var(--a) * -1 - 360deg)}}
 @media(prefers-reduced-motion:reduce){.orbit-wrap .slot .sticker{animation:none!important}}
+
+/* Round 33: rounded floating controls, centred aims chevrons, darker box outlines, no section dividers */
+.to-top,.to-next,.to-prev{border-radius:10px!important}
+.jbtn{border-radius:12px!important}
+.jbtn .ring,.jbtn .ring::before,.jbtn .ring::after{border-radius:50%!important}
+
+/* Chevron square: clean edges, chevron sits in the visual centre of the square */
+.aims-flow .card:not(:last-child)::after{border:0!important;box-shadow:none!important;border-radius:8px!important}
+.aims-flow .card:not(:last-child)::before{right:-27px!important}
+@media(max-width:860px){.aims-flow .card:not(:last-child)::before{right:auto!important;bottom:-25px!important}}
+
+/* Darker outline on cards and boxes */
+:root{--line:#a89590}
+
+/* Remove the hairline dividers between page sections everywhere */
+.section+.section,.section+.cta,.cta+.section,.page-hero.ph2+.section{border-top:0!important}
