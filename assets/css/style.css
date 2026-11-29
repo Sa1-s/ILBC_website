@@ -1449,3 +1449,11 @@ html,body,main{background:#fff}
 
 /* Remove the hairline dividers between page sections everywhere */
 .section+.section,.section+.cta,.cta+.section,.page-hero.ph2+.section{border-top:0!important}
+
+/* Round 34: tighter vertical rhythm — sections, headings, CTA, hero */
+.section{padding:clamp(30px,4.2vw,56px) 0!important}
+.sec-head{margin-bottom:clamp(18px,2.4vw,30px)!important}
+.cta{padding:clamp(28px,3.6vw,44px) 0!important}
+.page-hero.ph2+.section{padding-top:clamp(18px,2.4vw,32px)!important}
+.hero{padding-bottom:clamp(20px,3vw,36px)!important}
+.marquee+.section{padding-top:clamp(30px,4.2vw,56px)!important}

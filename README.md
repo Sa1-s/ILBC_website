@@ -69,3 +69,24 @@ The site is hosted with GitHub Pages straight from the `main` branch (Settings, 
 ## Credits
 
 Created by Six Jars Global. Program content and logos belong to Liguori Publications (200 Liguori Drive, Liguori, MO 63057; liguori.org).
+
+## Admin panel (`/admin/`)
+
+Editors can change every piece of text and every image on the site without touching code.
+
+- **Open:** https://sa1-s.github.io/ILBC_website/admin/ (or the small lock in the footer).
+- **Sign in:** email + password (kept private to the site team). The sign-in only keeps the panel private on a device.
+- **Publishing** needs a GitHub fine-grained token with *Contents: Read and write* on this repository, saved once under **Settings**. Only people with write access to the repo can publish.
+
+What it does:
+
+| Section | Purpose |
+|---|---|
+| Dashboard | Page / text / image counts, unpublished changes, recent activity |
+| Pages | Each page in a live preview — click any text or photo to edit it. *All content* lists everything, including text inside tabs; *Page details* edits the browser title and search description |
+| Media Library | Browse images, upload new ones (resized to 2000px, saved on publish) |
+| Find content | Search all pages for a phrase and jump straight to it |
+| Activity | Published changes (from the GitHub commit history) |
+| Settings | GitHub token for this device |
+
+How it works: at build time `tools/build_site.py` tags every text block (`data-k`) and image (`data-img`) with a stable key. Edits are saved as a draft in the browser; **Publish** writes `content/content.json`, any new images (`assets/img/uploads/`), and the changed pages in one commit. The build re-applies `content/content.json`, so a rebuild never loses published edits. Menu and footer text is shared, so editing it once updates every page.

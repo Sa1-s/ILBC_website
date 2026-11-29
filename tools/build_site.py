@@ -60,7 +60,7 @@ def footer():
 <li>{I_GLOBE}<a href="https://www.liguori.org" target="_blank" rel="noopener">liguori.org</a></li></ul></div>
 </div>
 <div class="foot-bar"><div class="wrap">
-<div class="fb-left"><span class="copy">&copy; I Love Being Catholic</span><button type="button" class="cookie-manage">Manage cookies</button><button type="button" class="ed-lock" aria-label="Site editor sign in" title="Site editor"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div>
+<div class="fb-left"><span class="copy">&copy; I Love Being Catholic</span><button type="button" class="cookie-manage">Manage cookies</button><a class="ed-lock" href="admin/" aria-label="Site admin sign in" title="Site admin"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></a></div>
 <div class="credit"><span>Developed by Six Jars Global</span></div>
 </div></div></footer>
 <div class="cookie" id="cookie" role="dialog" aria-labelledby="ck-t" aria-live="polite" hidden>
@@ -97,7 +97,7 @@ def page(fname, title, desc, body, cta_html=None, band_start=0):
 </main>
 {footer()}
 <script src="assets/js/main.js?v={V}"></script>
-<script src="assets/js/admin.js?v={V}" defer></script></body></html>'''
+</body></html>'''
     open(os.path.join(OUT, fname), 'w', encoding='utf-8').write(html)
 
 def phero(crumb, h1, sub, bg):
@@ -349,3 +349,118 @@ gs = f'''{phero('Get started', 'Your next step', 'Bringing the program to your p
 page('get-started.html', 'Get started — Bring I love being Catholic to your parish', 'Choose a parish format, prepare your team, and contact Liguori Publications to bring I Love Being Catholic to your parish.', gs,
      cta('An invitation to begin', 'We invite your parish to make I Love Being Catholic an essential part of its adult formation.', ('#contact', 'Contact Liguori'), ('index.html', 'Back to home')))
 print('built', sorted(f for f in os.listdir(OUT) if f.endswith('.html')))
+
+# ======================================================================
+# Content pass — makes every text block and image editable from /admin.
+#  * Tags text blocks with data-k (a stable key from the original text, so the
+#    same nav/footer text shares one key across all pages) and data-km (rich|plain).
+#  * Tags images / photo backgrounds with data-img ("<page>|<src>|<n>", or
+#    "*|<src>|<n>" for header/footer images shared by every page).
+#  * Applies saved edits from content/content.json, so a rebuild never loses
+#    what the admin published.
+#  * Writes assets/img/manifest.json for the admin media library.
+# ======================================================================
+import json as _json, hashlib as _hl, re
+from bs4 import BeautifulSoup as _BS, NavigableString as _NS, Tag as _Tag
+
+_RICH_OK = {'b','strong','i','em','a','br','span','small','u','sup','sub','mark'}
+_SKIP = {'script','style','svg','noscript','select','option','textarea','title','head','template'}
+_NOEDIT_SEL = '.to-next, .to-prev, .to-top, .jbtn, .jpanel, .toast, .skip, .ed-lock, .marquee .track > :nth-child(n+%d)'
+
+def _norm(s): return ' '.join(s.split())
+def _direct_text(el): return ''.join(str(c) for c in el.children if isinstance(c, _NS) and not isinstance(c, type(None)))
+def _is_rich(el):
+    return all(d.name in _RICH_OK for d in el.descendants if isinstance(d, _Tag))
+def _key(mode, content): return _hl.sha1((mode + '|' + _norm(content)).encode()).hexdigest()[:12]
+
+def _content_of(el, mode):
+    if mode == 'rich': return el.decode_contents()
+    return _norm(''.join(c for c in el.children if isinstance(c, _NS) and c.__class__.__name__ == 'NavigableString'))
+
+def _set_content(el, mode, value, soup):
+    if mode == 'rich':
+        el.clear()
+        frag = _BS(value, 'html.parser')
+        for c in list(frag.contents): el.append(c)
+    else:
+        texts = [c for c in el.children if isinstance(c, _NS) and c.__class__.__name__ == 'NavigableString' and c.strip()]
+        if texts:
+            lead = ' ' if texts[0].startswith(' ') else ''
+            trail = ' ' if texts[0].endswith(' ') else ''
+            texts[0].replace_with(lead + value + trail)
+            for t in texts[1:]: t.replace_with('')
+
+def _content_pass(out_dir):
+    cpath = os.path.join(out_dir, 'content', 'content.json')
+    store = {'version': 1, 'text': {}, 'img': {}, 'alt': {}, 'meta': {}, 'orig': {}}
+    if os.path.exists(cpath):
+        try: store.update(_json.load(open(cpath, encoding='utf-8')))
+        except Exception as e: print('content.json unreadable, ignoring:', e)
+    index = {'pages': {}}
+    for fname in sorted(f for f in os.listdir(out_dir) if f.endswith('.html')):
+        path = os.path.join(out_dir, fname)
+        soup = _BS(open(path, encoding='utf-8').read(), 'html.parser')
+        body = soup.body
+        noedit = set()
+        for el in body.select('.to-next, .to-prev, .to-top, .jbtn, .toast, .skip, .ed-lock, [data-noedit]'):
+            noedit.add(id(el)); [noedit.add(id(d)) for d in el.descendants if isinstance(d, _Tag)]
+        tracks = body.select('.marquee .track')
+        nfields = 0
+        # --- text blocks: outermost element with its own visible text
+        for el in body.find_all(True):
+            if el.name in _SKIP or id(el) in noedit: continue
+            if any(isinstance(a, _Tag) and (a.has_attr('data-k') or a.name in _SKIP) for a in el.parents): continue
+            own = ''.join(c for c in el.children if isinstance(c, _NS) and c.__class__.__name__ == 'NavigableString')
+            if not own.strip(): continue
+            mode = 'rich' if _is_rich(el) else 'plain'
+            if el.has_attr('data-k'):
+                k = el['data-k']; mode = el.get('data-km', mode)
+            else:
+                shared = any(isinstance(a, _Tag) and a.name in ('header', 'footer') for a in el.parents) or el.name in ('header', 'footer')
+                k = _key(mode, ('*' if shared else fname) + '|' + _content_of(el, mode))
+                el['data-k'] = k; el['data-km'] = mode
+            nfields += 1
+            if k in store['text']: _set_content(el, mode, store['text'][k], soup)
+        # --- images and photo backgrounds
+        counts = {}
+        for el in body.find_all(True):
+            src = None
+            if el.name == 'img' and el.get('src'): src = el['src']
+            elif el.has_attr('style') and 'background-image' in el['style']:
+                m = re.search(r"url\(['\"]?([^'\")]+)", el['style']); src = m.group(1) if m else None
+            if not src or id(el) in noedit: continue
+            shared = any(isinstance(a, _Tag) and a.name in ('header', 'footer') for a in el.parents)
+            scope = '*' if shared else fname
+            base = el.get('data-img-orig') or src
+            n = counts.get((scope, base), 0); counts[(scope, base)] = n + 1
+            k = el.get('data-img') or f'{scope}|{base}|{n}'
+            el['data-img'] = k; el['data-img-orig'] = base
+            if k in store['img']:
+                new = store['img'][k]
+                if el.name == 'img':
+                    el['src'] = new
+                    if el.has_attr('srcset'): del el['srcset']
+                else:
+                    el['style'] = re.sub(r"url\(['\"]?[^'\")]+['\"]?\)", f"url({new})", el['style'])
+            if k in store.get('alt', {}) and el.name == 'img': el['alt'] = store['alt'][k]
+        # --- page title / description
+        meta = store['meta'].get(fname, {})
+        if meta.get('title') and soup.title: soup.title.string = meta['title']
+        if meta.get('description'):
+            d = soup.find('meta', attrs={'name': 'description'})
+            if d: d['content'] = meta['description']
+        open(path, 'w', encoding='utf-8').write(str(soup))
+        index['pages'][fname] = {'fields': nfields}
+    # --- media manifest
+    imgdir = os.path.join(out_dir, 'assets', 'img'); files = []
+    for root, _, fs in os.walk(imgdir):
+        for f in fs:
+            if re.search(r'\.(jpe?g|png|webp|gif|svg)$', f, re.I) and not f.startswith(('favicon', 'apple-touch')):
+                rel = os.path.relpath(os.path.join(root, f), out_dir).replace(os.sep, '/')
+                files.append({'src': rel, 'bytes': os.path.getsize(os.path.join(root, f))})
+    _json.dump({'images': sorted(files, key=lambda x: x['src'])}, open(os.path.join(imgdir, 'manifest.json'), 'w'), indent=1)
+    os.makedirs(os.path.dirname(cpath), exist_ok=True)
+    if not os.path.exists(cpath): _json.dump(store, open(cpath, 'w', encoding='utf-8'), indent=1)
+    print('content pass:', {k: v['fields'] for k, v in index['pages'].items()}, '| saved edits:', len(store['text']), 'text,', len(store['img']), 'images')
+
+_content_pass(OUT)
