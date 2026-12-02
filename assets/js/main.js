@@ -154,6 +154,7 @@
       var inHook = introH < vh * 0.6 && hr.bottom > vh * 0.5;
       hook.classList.toggle('railed', inHook); document.documentElement.classList.toggle('in-hook', inHook);
       if (best !== cur) { cur = best; dots.forEach(function (d, i) { d.classList.toggle('on', i === best); d.setAttribute('aria-current', i === best ? 'true' : 'false'); }); }
+      items.forEach(function (it, i) { it.classList.toggle('on', i === best && bestD < 0.35); });
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll);
