@@ -1639,3 +1639,12 @@ html.in-hook .to-top,html.in-hook .to-next,html.in-hook .to-prev{opacity:0!impor
 .hk-rail-in{left:12px!important}.hk-rail-in img{width:46px;height:46px}
 .hk-item{padding-top:clamp(24px,6vh,80px)!important;padding-bottom:clamp(20px,5vh,60px)!important}
 @media(max-width:700px){.hk-persp{width:96vw!important}.hk-frame{aspect-ratio:1.05/1!important}}
+
+/* Round 41: maroon footer (texture kept); larger scroll photos */
+.foot{background:linear-gradient(180deg,var(--maroon) 0%,var(--maroon-d) 100%)!important}
+.hk-persp{width:min(95vw,1760px,calc((100svh - 185px) * 1.85))!important}
+.hk-frame{aspect-ratio:1.85/1!important}
+.hk-h{margin-bottom:clamp(10px,2vh,22px)!important}
+.hk-item{padding-top:clamp(16px,4vh,56px)!important;padding-bottom:clamp(14px,3vh,40px)!important}
+.hk-rail-in{left:10px!important;background:rgba(255,255,255,.94);padding:12px 9px;border-radius:999px!important;box-shadow:0 6px 18px rgba(31,23,24,.14);z-index:7}
+@media(max-width:700px){.hk-persp{width:96vw!important}.hk-frame{aspect-ratio:.95/1!important}}
