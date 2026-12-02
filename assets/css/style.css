@@ -1648,3 +1648,10 @@ html.in-hook .to-top,html.in-hook .to-next,html.in-hook .to-prev{opacity:0!impor
 .hk-item{padding-top:clamp(16px,4vh,56px)!important;padding-bottom:clamp(14px,3vh,40px)!important}
 .hk-rail-in{left:10px!important;background:rgba(255,255,255,.94);padding:12px 9px;border-radius:999px!important;box-shadow:0 6px 18px rgba(31,23,24,.14);z-index:7}
 @media(max-width:700px){.hk-persp{width:96vw!important}.hk-frame{aspect-ratio:.95/1!important}}
+
+/* Round 42: slimmer footer bottom bar */
+.foot-bar .wrap{padding-top:4px!important;padding-bottom:4px!important;min-height:0!important;gap:10px!important}
+.foot-bar,.foot-bar .copy,.foot-bar .credit,.foot-bar .credit span{font-size:.75rem!important;line-height:1.3!important}
+.foot-bar .cookie-manage{font-size:.72rem!important;padding:3px 9px!important;min-height:0!important;line-height:1.2!important;border-width:1px!important}
+.foot-bar .fb-left{gap:10px!important}
+.foot-bar .ed-lock svg{width:11px;height:11px}
