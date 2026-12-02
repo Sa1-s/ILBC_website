@@ -54,7 +54,7 @@ def footer():
 <div><h4>Explore</h4><ul class="foot-list">{links}</ul></div>
 <div><h4>Publisher</h4><img class="lg" src="assets/img/liguori-logo.png" alt="Liguori Publications, A Redemptorist Ministry" width="200" height="94"></div>
 <div><h4>Contact</h4><ul class="foot-contact">
-<li>{I_PIN}<span>200 Liguori Drive<br>Liguori, MO 63057</span></li>
+<li>{I_PIN}<span>200 Liguori Drive, Liguori, MO 63057</span></li>
 <li>{I_PHONE}<a href="tel:+18003259521">800-325-9521</a></li>
 <li>{I_MAIL}<a href="mailto:liguori@liguori.org">liguori@liguori.org</a></li>
 <li>{I_GLOBE}<a href="https://www.liguori.org" target="_blank" rel="noopener">liguori.org</a></li></ul></div>
@@ -131,8 +131,27 @@ SHORT = ['Magisterium', 'Catechism', 'Scripture', 'Sacraments', 'Smells & bells'
 orbit = ''.join(f'<div class="slot" style="--a:{i*72}deg"><span class="sticker{" gold" if i%2==0 else ""}">{n}</span></div>' for i, n in enumerate(SHORT))
 ucards = ''.join(f'''<a class="card ucard" href="units.html#u{i+1}"><span class="num">{i+1}</span><h3>{t}</h3><p>{d}</p><span class="more">Explore {ARROW}</span></a>''' for i, (t, d, *_ ) in enumerate(UNITS))
 ticker = ''.join(f'<span><b>I love being Catholic because of</b> {x}</span>' for x in ['the Magisterium and the Deposit of Faith', 'the Catechism', 'Sacred Scripture', 'the Sacraments', 'the Smells and Bells'] * 2)
+HOOK = [
+    ('the Magisterium and the Deposit of Faith', 'priest.jpg', 'A priest talking with parishioners outside the church'),
+    ('the Catechism', 'discussion.jpg', 'Adults talking together around a table with books and coffee'),
+    ('Sacred Scripture', 'scripture.jpg', 'Three people reading the Bible on a garden bench'),
+    ('the Sacraments', 'baptism.jpg', 'A priest baptising a baby while the family looks on'),
+    ('the Smells and Bells', 'congregation.jpg', 'A congregation at Mass in a church with stained glass'),
+]
+hook_cards = ''.join(f'<figure class="hook-card" style="--i:{i}"><img src="assets/img/{img}" alt="{alt}" width="1800" height="600" loading="{"eager" if i < 2 else "lazy"}" decoding="async"></figure>' for i, (_, img, alt) in enumerate(HOOK))
+hook_words = ''.join(f'<span class="hook-word{" on" if i == 0 else ""}" data-i="{i}">{w}</span>' for i, (w, _, _) in enumerate(HOOK))
+hook_dots = ''.join(f'<li><button type="button" class="hook-dot{" on" if i == 0 else ""}" data-i="{i}" aria-label="{w}"></button></li>' for i, (w, _, _) in enumerate(HOOK))
+hook_html = f'''<section class="hook" id="hook" aria-label="I love being Catholic because of…">
+<div class="hook-stage">
+<div class="hook-heart"><img src="assets/img/sacred-heart-color-sq.png" alt="I Love Being Catholic" width="120" height="120"></div>
+<div class="hook-3d"><div class="hook-ring">{hook_cards}</div></div>
+<p class="hook-line"><span class="hook-lead">I love being Catholic because of</span><span class="hook-words" aria-live="polite">{hook_words}</span></p>
+<ol class="hook-dots">{hook_dots}</ol>
+<a class="hook-skip" href="#intro">Scroll to explore<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+</div></section>'''
 home = f'''
-<section class="hero"><div class="blob a"></div><div class="blob b"></div><div class="wrap">
+{hook_html}
+<section class="hero" id="intro"><div class="blob a"></div><div class="blob b"></div><div class="wrap">
 <div><span class="eyebrow hero-line">Parish adult formation</span>
 <h1 class="hero-line" style="--i:1">I love being <span class="hl">Catholic</span></h1>
 <p class="sub hero-line" style="--i:2">An invitation to parish adult formation</p>
@@ -339,7 +358,7 @@ gs = f'''{phero('Get started', 'Your next step', 'Bringing the program to your p
 </div></div></section>
 <section class="section s3" id="contact"><div class="wrap">{head('Get in touch', 'Talk with Liguori Publications', 'Reach out to review the program, choose a format, and arrange the materials and access your group needs.')}
 <div class="contact"><div class="contact-card" data-reveal="left"><img class="logo" src="assets/img/liguori-logo.png" alt="Liguori Publications — A Redemptorist Ministry" width="230" height="108">
-<ul><li>{I_PIN}<span>200 Liguori Drive<br>Liguori, MO 63057</span></li><li>{I_PHONE}<span><a href="tel:+18003259521">800-325-9521</a></span></li><li>{I_MAIL}<span><a href="mailto:liguori@liguori.org">liguori@liguori.org</a></span></li><li>{I_GLOBE}<span><a href="https://www.liguori.org" target="_blank" rel="noopener">liguori.org</a><br>ilovebeingcatholic.com</span></li></ul></div>
+<ul><li>{I_PIN}<span>200 Liguori Drive, Liguori, MO 63057</span></li><li>{I_PHONE}<span><a href="tel:+18003259521">800-325-9521</a></span></li><li>{I_MAIL}<span><a href="mailto:liguori@liguori.org">liguori@liguori.org</a></span></li><li>{I_GLOBE}<span><a href="https://www.liguori.org" target="_blank" rel="noopener">liguori.org</a><br>ilovebeingcatholic.com</span></li></ul></div>
 <form class="compose card" data-reveal="right" data-to="liguori@liguori.org" aria-label="Enquiry form">
 <div class="row"><label>Your name<input name="name" required autocomplete="name"></label><label>Your parish<input name="parish" required></label></div>
 <label>Email address<input type="email" name="email" required autocomplete="email"></label>

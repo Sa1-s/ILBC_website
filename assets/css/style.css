@@ -1470,3 +1470,95 @@ section.cta{padding:clamp(28px,3.6vw,44px) 0!important}
 .jpanel li i{border-radius:7px!important;border-color:var(--maroon)!important;background:#fff!important;color:var(--maroon)!important}
 .jpanel li.done i{background:var(--maroon)!important;color:#fff!important}
 .jpanel .btn{border-radius:10px!important}
+
+/* ===================================================================
+   Round 37 (v3): landing-page 3D scroll hook, less red, smaller footer
+   =================================================================== */
+
+/* ---- 3D scroll hook. Default (no JS / reduced motion) = a simple stacked list ---- */
+.hook{position:relative;background:#fff}
+.hook-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.2vh,24px);padding:calc(var(--hh) + 18px) 16px 36px}
+.hook-heart{position:relative;z-index:3;display:grid;place-items:center}
+.hook-heart img{width:clamp(62px,7.5vw,98px);height:auto;display:block;filter:drop-shadow(0 8px 18px rgba(156,18,43,.18))}
+.hook-3d{width:min(92vw,980px)}
+.hook-ring{display:grid;gap:18px}
+.hook-card{margin:0;aspect-ratio:2.4/1;overflow:hidden;border-radius:14px!important;background:#efe9e7;box-shadow:0 18px 44px rgba(31,23,24,.18)}
+.hook-card img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.hook-line{position:relative;z-index:3;margin:0;text-align:center;font:700 clamp(1.25rem,2.9vw,2.25rem)/1.25 var(--serif);color:var(--ink);max-width:22ch}
+.hook-lead{display:block;font:600 clamp(.95rem,1.6vw,1.2rem)/1.3 var(--sans);letter-spacing:.02em;color:var(--ink-soft);margin-bottom:6px}
+.hook-words{display:grid}
+.hook-word{grid-area:1/1;color:var(--maroon)}
+.hook-dots,.hook-skip{display:none}
+
+/* ---- 3D mode (added by main.js when motion is allowed) ---- */
+.hook--3d{height:calc(100svh + 4 * 70svh)}
+.hook--3d .hook-stage{position:sticky;top:0;height:100svh;justify-content:center;overflow:hidden;padding:calc(var(--hh) + 6px) 16px 18px;
+  --ar:2.4;--cw:min(92vw,980px,calc((100svh - var(--hh) - 250px) * var(--ar)));--ch:calc(var(--cw) / var(--ar));--r:calc(var(--ch) * .78)}
+.hook--3d .hook-3d{width:var(--cw);height:calc(var(--ch) * 1.42);perspective:1500px;perspective-origin:50% 50%;display:grid;place-items:center;
+  -webkit-mask-image:linear-gradient(transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 16%,#000 84%,transparent 100%)}
+.hook--3d .hook-ring{position:relative;display:block;width:var(--cw);height:var(--ch);transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -1)) rotateX(var(--rot,0deg));will-change:transform}
+.hook--3d .hook-card{position:absolute;inset:0;aspect-ratio:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateX(calc(var(--i) * -72deg)) translateZ(var(--r));transition:opacity .2s linear}
+.hook--3d .hook-word{opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease}
+.hook--3d .hook-word.on{opacity:1;transform:none}
+.hook--3d .hook-dots{display:flex;flex-direction:column;gap:10px;position:absolute;right:clamp(12px,3vw,40px);top:50%;transform:translateY(-50%);margin:0;padding:0;list-style:none;z-index:4}
+.hook-dot{width:12px;height:12px;border-radius:50%!important;border:2px solid var(--ink-soft);background:#fff;padding:0;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.hook-dot.on{background:var(--maroon);border-color:var(--maroon);transform:scale(1.25)}
+.hook-dot:focus-visible{outline:2px solid var(--maroon);outline-offset:3px}
+.hook--3d .hook-skip{display:inline-flex;align-items:center;gap:6px;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:700 .8rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;transition:opacity .3s}
+.hook--3d .hook-skip svg{animation:hookNudge 1.6s ease-in-out infinite}
+.hook--3d.started .hook-skip{opacity:0;pointer-events:none}
+@keyframes hookNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media(max-width:700px){
+  .hook--3d .hook-stage{--ar:1.55;--cw:min(90vw,calc((100svh - var(--hh) - 260px) * var(--ar)))}
+  .hook--3d .hook-dots{right:8px;gap:8px}.hook-dot{width:10px;height:10px}
+  .hook-card{aspect-ratio:1.55/1}
+}
+/* the hero now follows the hook, so it no longer needs room for the fixed header */
+.hook+.hero{padding-top:clamp(30px,4vw,56px)!important;margin-top:0!important}
+
+/* ---- Less red: floating arrows neutral, aims connectors neutral ---- */
+.to-top,.to-next,.to-prev{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 6px 16px rgba(31,23,24,.12)!important}
+@media(hover:hover){.to-top:hover,.to-next:hover,.to-prev:hover{color:var(--maroon)!important;border-color:var(--maroon)!important;background:#fff!important}}
+.aims-flow .card:not(:last-child)::after{background:#fff!important;border:1px solid var(--line)!important}
+.aims-flow .card:not(:last-child)::before{border-color:var(--ink)!important}
+
+/* ---- Footer: warm charcoal (texture kept), smaller ---- */
+.foot{background:linear-gradient(180deg,#2b2223 0%,#1d1617 100%)!important}
+.foot-grid{padding:20px 0 10px!important;gap:10px 28px!important}
+.foot h4{font-size:.92rem!important;margin:0 0 4px!important}
+.foot-brand .fb img{width:40px!important;height:40px!important}
+.foot-brand .fb b{font-size:1rem}
+.foot-brand p{font-size:.82rem!important;line-height:1.45!important;margin-bottom:6px!important}
+.foot li{margin:1px 0!important}
+.foot li a,.foot li,.foot p,.foot address{font-size:.84rem!important;line-height:1.45!important}
+.foot-bar{font-size:.8rem}
+.foot-bar .wrap{padding-top:6px!important;padding-bottom:6px!important;min-height:0!important}
+.hook{margin-top:calc(-1 * var(--hh) - 2px)}
+/* hook sizing: always leaves room for heart, caption (2 lines) and the scroll hint */
+.hook--3d .hook-stage{--cw:min(92vw,900px,calc((100svh - var(--hh) - 380px) / 1.25 * var(--ar)))}
+.hook--3d .hook-3d{height:calc(var(--ch) * 1.25)}
+.hook--3d .hook-skip{bottom:12px}
+@media(max-width:700px){
+  .hook--3d .hook-stage{--ar:1.3;--cw:min(86vw,calc((100svh - var(--hh) - 360px) / 1.25 * var(--ar)))}
+  .hook-card{aspect-ratio:1.3/1}
+  .hook--3d .hook-dots{display:none}
+}
+.hook--3d .hook-stage{--cw:min(92vw,900px,calc((100svh - var(--hh) - 250px) / 1.25 * var(--ar)));gap:clamp(8px,1.8vh,22px)}
+.hook--3d .hook-heart img{width:clamp(50px,min(7.5vw,9.5vh),98px)}
+.hook--3d .hook-line{font-size:clamp(1.1rem,min(2.9vw,3.8vh),2.25rem)}
+.hook--3d .hook-lead{font-size:clamp(.85rem,min(1.6vw,2.1vh),1.2rem);margin-bottom:4px}
+@media(max-width:700px){.hook--3d .hook-stage{--cw:min(86vw,calc((100svh - var(--hh) - 235px) / 1.25 * var(--ar)))}}
+/* Footer, compact layout: links in one wrapping row, contact as a 2x2 grid, smaller logo */
+.foot-grid{grid-template-columns:1fr 1.2fr auto 1.3fr!important;align-items:start;padding:16px 0 8px!important;gap:8px 32px!important}
+.foot-brand p{display:none}
+.foot-ico{margin-top:6px}
+.foot-list{display:flex!important;flex-wrap:wrap;gap:2px 16px;columns:auto!important;grid-template-columns:none!important}
+.foot-list li{margin:0!important}
+.foot .lg{width:120px!important;height:auto!important}
+.foot-contact{display:grid!important;grid-template-columns:auto auto;gap:2px 18px}
+.foot-contact li{margin:0!important}
+
+.foot-bar .wrap{padding-top:4px!important;padding-bottom:4px!important}
+@media(max-width:1000px){.foot-grid{grid-template-columns:1fr 1fr!important}}
+@media(max-width:640px){.foot-grid{grid-template-columns:1fr!important;gap:12px!important}.foot-contact{grid-template-columns:1fr}}
+.foot-contact li:first-child{grid-column:1/-1}

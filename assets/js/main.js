@@ -123,7 +123,42 @@
     var cm = $('[data-checks-meter]'); if (cm) { var all = $$('.checks input'), c = all.filter(function (i) { return i.checked; }).length; $('.bar-meter', cm).style.setProperty('--w', c / all.length * 100 + '%'); $('.mtxt', cm).textContent = c + ' of ' + all.length + ' ready'; }
   }
 
+  /* ---- Landing-page 3D scroll hook: five photos on a wheel that turns with the scroll ---- */
+  var hookCleanup = null;
+  function initHook() {
+    if (hookCleanup) { hookCleanup(); hookCleanup = null; }
+    var hook = $('#hook');
+    if (!hook || reduce || /[?&]edit=1/.test(location.search)) return;
+    var ring = $('.hook-ring', hook), cards = $$('.hook-card', hook), words = $$('.hook-word', hook), dots = $$('.hook-dot', hook);
+    var N = cards.length, STEP = 360 / N; if (!ring || N < 2) return;
+    hook.classList.add('hook--3d');
+    var cur = -1, ticking = false;
+    function ease(t) { var a = Math.min(1, Math.max(0, (t - 0.18) / 0.64)); return a * a * (3 - 2 * a); }
+    function update() {
+      ticking = false;
+      var r = hook.getBoundingClientRect(), span = hook.offsetHeight - window.innerHeight;
+      var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      var x = p * (N - 1), k = Math.min(N - 2, Math.floor(x)), pos = x >= N - 1 ? N - 1 : k + ease(x - k);
+      ring.style.setProperty('--rot', (pos * STEP).toFixed(2) + 'deg');
+      cards.forEach(function (c, i) { var d = Math.abs(pos - i); c.style.opacity = d > 1.25 ? '0' : (1 - Math.min(1, d) * 0.55).toFixed(3); });
+      var a = Math.round(pos);
+      if (a !== cur) {
+        cur = a;
+        words.forEach(function (w, i) { w.classList.toggle('on', i === a); });
+        dots.forEach(function (d, i) { d.classList.toggle('on', i === a); d.setAttribute('aria-current', i === a ? 'true' : 'false'); });
+      }
+      hook.classList.toggle('started', p > 0.02);
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    function go(i) { var span = hook.offsetHeight - window.innerHeight, top = hook.getBoundingClientRect().top + window.pageYOffset; window.scrollTo({ top: top + span * (i / (N - 1)), behavior: 'smooth' }); }
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.getAttribute('data-i')); }); });
+    window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll);
+    update();
+    hookCleanup = function () { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
+  }
+
   function initPage() {
+    initHook();
     observers.forEach(function (o) { o.disconnect(); }); observers = [];
     markPage(); renderJourney();
     var rev = $$('[data-reveal],.cross-box');
