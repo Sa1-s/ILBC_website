@@ -1562,3 +1562,59 @@ section.cta{padding:clamp(28px,3.6vw,44px) 0!important}
 @media(max-width:1000px){.foot-grid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:640px){.foot-grid{grid-template-columns:1fr!important;gap:12px!important}.foot-contact{grid-template-columns:1fr}}
 .foot-contact li:first-child{grid-column:1/-1}
+
+/* ===================================================================
+   Round 38 (v3): landing-page hook rebuilt as five large 3D tilt scenes
+   (inspired by the "3D tablet scroll" pattern, with framed photos)
+   =================================================================== */
+.hk{position:relative;background:#fff;margin-top:calc(-1 * var(--hh) - 2px);padding-bottom:clamp(20px,4vh,48px)}
+.hk+.hero{padding-top:clamp(30px,4vw,56px)!important;margin-top:0!important}
+
+/* opening screen */
+.hk-intro{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(10px,2vh,18px);padding:calc(var(--hh) + 10px) 20px 40px}
+.hk-heart{width:clamp(120px,16vw,200px);height:auto;filter:drop-shadow(0 14px 30px rgba(156,18,43,.22));animation:hkBeat 2.8s ease-in-out infinite}
+@keyframes hkBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.06)}24%{transform:scale(1)}36%{transform:scale(1.04)}48%{transform:scale(1)}}
+.hk-kicker{margin:6px 0 0;font:700 .85rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--maroon)}
+.hk-title{margin:0;font:700 clamp(2.1rem,5.6vw,4.6rem)/1.08 var(--serif);color:var(--ink);max-width:16ch}
+.hk-hint{margin-top:clamp(10px,3vh,30px);display:inline-flex;align-items:center;gap:8px;font:700 .82rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none}
+.hk-hint svg{animation:hookNudge 1.6s ease-in-out infinite}
+
+/* scenes */
+.hk-item{position:relative;display:flex;flex-direction:column;align-items:center;padding:clamp(40px,10vh,120px) 20px clamp(30px,8vh,90px);min-height:100svh;justify-content:center}
+.hk-h{margin:0 0 clamp(18px,4vh,40px);text-align:center;max-width:22ch}
+.hk-lead{display:block;font:600 clamp(.95rem,1.5vw,1.2rem)/1.3 var(--sans);letter-spacing:.02em;color:var(--ink-soft);margin-bottom:8px}
+.hk-word{display:block;font:700 clamp(2rem,5vw,4.2rem)/1.08 var(--serif);color:var(--maroon)}
+.hk-persp{width:min(86vw,1200px);perspective:1400px;perspective-origin:50% 0%}
+.hk-frame{margin:0;aspect-ratio:2.15/1;border-radius:18px!important;overflow:hidden;background:#efe9e7;
+  border:6px solid #fff;outline:1px solid var(--line);box-shadow:0 30px 70px rgba(31,23,24,.22),0 6px 16px rgba(31,23,24,.1);
+  transform-origin:50% 50%;will-change:transform}
+.hk-frame img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+
+/* fixed heart + progress, desktop only */
+.hk-rail{position:sticky;top:calc(50svh - 150px);height:0;z-index:6;pointer-events:none}
+.hk-rail-in{position:absolute;left:clamp(14px,2.4vw,36px);top:0;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;transform:translateX(-12px);transition:opacity .4s,transform .4s;pointer-events:auto}
+.hk.railed .hk-rail-in{opacity:1;transform:none}
+.hk-rail-in img{width:56px;height:56px;filter:drop-shadow(0 6px 14px rgba(156,18,43,.2))}
+.hk-dots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.hk-dot{width:12px;height:12px;border-radius:50%!important;border:2px solid var(--ink-soft);background:#fff;padding:0;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.hk-dot.on{background:var(--maroon);border-color:var(--maroon);transform:scale(1.3)}
+.hk-dot:focus-visible{outline:2px solid var(--maroon);outline-offset:3px}
+@media(max-width:1100px){.hk-rail{display:none}}
+@media(max-width:700px){
+  .hk-persp{width:92vw}.hk-frame{aspect-ratio:1.25/1;border-width:4px;border-radius:14px!important}
+  .hk-item{min-height:88svh;padding:48px 14px 36px}
+}
+@media(prefers-reduced-motion:reduce){.hk-heart,.hk-hint svg{animation:none}}
+.hk-persp{width:min(90vw,1280px)}
+.hk-frame{aspect-ratio:2/1}
+.hk-title{max-width:18ch}
+.hk-h{margin-bottom:clamp(14px,3vh,30px)}
+.hk-word{font-size:clamp(1.9rem,4.4vw,3.8rem)}
+@media(max-width:700px){.hk-persp{width:92vw}.hk-frame{aspect-ratio:1.25/1}}
+/* photo size follows the viewport height too, so headline + photo always fit together */
+.hk-persp{width:min(90vw,1280px,calc((100svh - 250px) * 2))}
+@media(max-width:700px){.hk-persp{width:min(92vw,calc((100svh - 280px) * 1.25))}}
+.hk-word{font-size:clamp(1.7rem,min(4.4vw,5.6vh),3.8rem)}
+.hk-lead{font-size:clamp(.9rem,min(1.5vw,2vh),1.2rem)}
+@media(min-width:1101px){.hk-persp{width:min(84vw,1280px,calc((100svh - 250px) * 2))}}
+html.in-hook .to-top,html.in-hook .to-next,html.in-hook .to-prev{opacity:0!important;pointer-events:none!important}
