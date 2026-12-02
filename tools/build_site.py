@@ -162,7 +162,6 @@ home = f'''
 </div>
 </div></section>
 
-<div class="marquee" aria-label="I love being Catholic because of the Magisterium, the Catechism, Sacred Scripture, the Sacraments, the Smells and Bells"><div class="track">{ticker}</div></div>
 
 <section class="section s3"><div class="wrap split">
 <div>{head('The invitation', 'A familiar gesture can open the door to a fuller faith')}

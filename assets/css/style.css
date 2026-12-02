@@ -1632,3 +1632,10 @@ html.in-hook .to-top,html.in-hook .to-next,html.in-hook .to-prev{opacity:0!impor
   .hk-lead::before,.hk-lead::after{width:18px}
   .hk-word{font-size:clamp(2rem,9vw,2.6rem)!important}
 }
+
+/* Round 40: bigger scene photos (ticker removed in markup) */
+.hk-persp{width:min(92vw,1560px,calc((100svh - 215px) * 2))!important}
+@media(min-width:1101px){.hk-persp{width:min(88vw,1560px,calc((100svh - 215px) * 2))!important}}
+.hk-rail-in{left:12px!important}.hk-rail-in img{width:46px;height:46px}
+.hk-item{padding-top:clamp(24px,6vh,80px)!important;padding-bottom:clamp(20px,5vh,60px)!important}
+@media(max-width:700px){.hk-persp{width:96vw!important}.hk-frame{aspect-ratio:1.05/1!important}}
