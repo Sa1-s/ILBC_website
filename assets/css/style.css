@@ -1758,3 +1758,32 @@ html.in-hook .to-top,html.in-hook .to-next,html.in-hook .to-prev{opacity:0!impor
 .hk3-play:focus-visible{outline:2px solid var(--maroon);outline-offset:3px}
 @media(min-width:701px) and (min-height:950px){.hk3--3d .hk3-stage{--cw:min(70vw,1280px,calc((100svh - var(--hh) - 305px) * var(--ar)))}}
 @media(min-width:701px) and (min-height:950px){.hk3--3d .hk3-stage{--cw:min(70vw,1280px,calc((100svh - var(--hh) - 325px) * var(--ar)))}}
+
+/* Round 45: no pause/progress/arrows; livelier carousel */
+.hk3-bar,.hk3-play,.hk3-arrow{display:none!important}
+/* shine sweep across each photo as it arrives in front */
+.hk3--3d .hk3-card{position:absolute;overflow:hidden;border-radius:16px!important}
+.hk3--3d .hk3-card::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.0) 20%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 80%,transparent 100%);transform:skewX(-14deg);opacity:0}
+.hk3--3d .hk3-card.on::after{animation:hkShine 1.1s .55s ease-out 1 both}
+@keyframes hkShine{0%{left:-60%;opacity:0}15%{opacity:1}100%{left:120%;opacity:0}}
+/* front photo: slow drift + zoom while it rests */
+.hk3--3d .hk3-card img{transition:none}
+.hk3--3d .hk3-card.on img{animation:hkDrift 5.6s ease-out both}
+@keyframes hkDrift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(-1.2%,-1%)}}
+.hk3--3d.paused .hk3-card.on img{animation-play-state:paused}
+/* phrase: slides up with a soft blur */
+.hk3--3d .hk3-word{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.9,.25,1.15),filter .5s ease;filter:blur(6px);transform:translateY(26px)}
+.hk3--3d .hk3-word.on{filter:none;transform:none}
+/* heart beats on each change */
+.hk3-heart.beat{animation:hkBeat2 .9s ease-out 1}
+@keyframes hkBeat2{0%{transform:scale(1)}25%{transform:scale(1.18)}45%{transform:scale(.96)}65%{transform:scale(1.08)}100%{transform:scale(1)}}
+/* active dot stretches into a pill */
+.hk3-dot{transition:width .35s cubic-bezier(.2,.9,.25,1.2),background .25s,border-color .25s}
+.hk3-dot.on{width:30px;border-radius:99px!important;transform:none}
+.hk3--3d .hk3-card:hover{cursor:default}
+.hk3--3d .hk3-card:not(.on):hover{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.hk3-heart.beat,.hk3--3d .hk3-card.on img,.hk3--3d .hk3-card.on::after{animation:none}}
+.hk3--3d .hk3-card{border:6px solid #fff;outline:1px solid var(--line);box-shadow:0 30px 70px rgba(31,23,24,.25),0 6px 16px rgba(31,23,24,.1);background:#efe9e7}
+.hk3--3d .hk3-card.on{box-shadow:0 40px 90px rgba(31,23,24,.34),0 10px 24px rgba(31,23,24,.14)}
+.hk3--3d .hk3-card img{border:0!important;outline:0!important;box-shadow:none!important;border-radius:10px!important}

@@ -133,8 +133,7 @@
     var N = cards.length; if (!ring || N < 2) return;
     var DWELL = 4500, MOVE = 950;                 /* each photo stays ~4.5 s; the turn takes ~1 s */
     hook.classList.add('hk3--3d');
-    var bar = document.createElement('div'); bar.className = 'hk3-bar'; bar.innerHTML = '<i></i>';
-    var ctrl = $('.hk3-ctrl', hook); if (ctrl) ctrl.parentNode.insertBefore(bar, ctrl.nextSibling);
+    var heart = $('.hk3-heart', hook);
     var pos = 0, cur = -1, anim = 0, timer = 0, paused = false, visible = true, alive = true;
     function wrap(d) { d = ((d % N) + N) % N; return d > N / 2 ? d - N : d; }
     function render() {
@@ -152,17 +151,17 @@
         cur = a;
         words.forEach(function (w, i) { w.classList.toggle('on', i === a); });
         cards.forEach(function (c, i) { c.classList.toggle('on', i === a); });
+        if (heart) { heart.classList.remove('beat'); void heart.offsetWidth; heart.classList.add('beat'); }
         dots.forEach(function (d, i) { d.classList.toggle('on', i === a); d.setAttribute('aria-current', i === a ? 'true' : 'false'); });
       }
     }
-    function startBar() { bar.classList.remove('run'); void bar.offsetWidth; if (!paused && visible) bar.classList.add('run'); }
-    function schedule() { clearTimeout(timer); startBar(); if (paused || !visible) return; timer = setTimeout(function () { to(Math.round(pos) + 1); }, DWELL); }
+    function schedule() { clearTimeout(timer); if (paused || !visible || document.hidden) return; timer = setTimeout(function () { to(Math.round(pos) + 1); }, DWELL); }
     function to(target) {
-      cancelAnimationFrame(anim); clearTimeout(timer); bar.classList.remove('run');
+      cancelAnimationFrame(anim); clearTimeout(timer);
       var from = pos, t0 = performance.now();
       (function step(now) {
         if (!alive) return;
-        var t = Math.min(1, (now - t0) / MOVE), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        var t = Math.min(1, (now - t0) / MOVE), c1 = 1.25, c3 = c1 + 1, e = 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);   /* ease-out with a small overshoot */
         pos = from + (target - from) * e; render();
         if (t < 1) anim = requestAnimationFrame(step); else { pos = target; render(); schedule(); }
       })(t0);
@@ -176,21 +175,21 @@
     view.addEventListener('pointerdown', function (e) { sx = e.clientX; }, { passive: true });
     view.addEventListener('pointerup', function (e) { if (sx == null) return; var d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) to(Math.round(pos) + (d < 0 ? 1 : -1)); }, { passive: true });
     /* pause on hover / keyboard focus, when off screen, or when the tab is hidden */
-    function setPaused(v) { paused = v; hook.classList.toggle('paused', v); if (v) { clearTimeout(timer); bar.classList.remove('run'); } else schedule(); }
-    var held = false, kbd = false;   /* held = user pressed pause; kbd = keyboard focus is on the controls */
-    function sync() { setPaused(held || kbd); }
-    var pb = document.createElement('button'); pb.type = 'button'; pb.className = 'hk3-play';
-    function pbState() { pb.setAttribute('aria-label', held ? 'Play slideshow' : 'Pause slideshow'); pb.innerHTML = held ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'; }
-    pbState(); if (ctrl) ctrl.appendChild(pb);
-    pb.addEventListener('click', function () { held = !held; pbState(); sync(); });
-    hook.addEventListener('keyup', function (e) { if (e.key === 'Tab') { kbd = hook.contains(document.activeElement) && document.activeElement !== pb; sync(); } });
+    function setPaused(v) { paused = v; hook.classList.toggle('paused', v); if (v) clearTimeout(timer); else schedule(); }
+    var hov = false, kbd = false;   /* hov = pointer is over a photo; kbd = keyboard focus is on the dots */
+    function sync() { setPaused(hov || kbd); }
+    cards.forEach(function (c) {
+      c.addEventListener('mouseenter', function () { hov = true; sync(); });
+      c.addEventListener('mouseleave', function () { hov = false; sync(); });
+    });
+    hook.addEventListener('keyup', function (e) { if (e.key === 'Tab') { kbd = hook.contains(document.activeElement); sync(); } });
     hook.addEventListener('focusout', function (e) { if (!hook.contains(e.relatedTarget)) { kbd = false; sync(); } });
     var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (en) {
       visible = en[0].intersectionRatio > 0.35; document.documentElement.classList.toggle('in-hook', en[0].intersectionRatio > 0.6);
-      if (visible) schedule(); else { clearTimeout(timer); bar.classList.remove('run'); }
+      if (visible) schedule(); else clearTimeout(timer);
     }, { threshold: [0, 0.35, 0.6, 1] }) : null;
     if (io) io.observe(hook);
-    function onVis() { if (document.hidden) { clearTimeout(timer); bar.classList.remove('run'); } else schedule(); }
+    function onVis() { if (document.hidden) clearTimeout(timer); else schedule(); }
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('resize', render);
     render(); schedule();

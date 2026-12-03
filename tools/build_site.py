@@ -148,7 +148,7 @@ hook_html = f"""<section class="hk3" id="hook" aria-label="I love being Catholic
 <img class="hk3-heart" src="assets/img/sacred-heart-color-sq.png" alt="I Love Being Catholic" width="120" height="120">
 <h2 class="hk3-h"><span class="hk3-lead">I love being Catholic because of</span><span class="hk3-words" aria-live="polite">{hook_words}</span></h2>
 <div class="hk3-view"><div class="hk3-ring">{hook_cards}</div></div>
-<div class="hk3-ctrl"><button type="button" class="hk3-arrow" data-dir="-1" aria-label="Previous">{CHEV_L}</button><ol class="hk3-dots">{hook_dots}</ol><button type="button" class="hk3-arrow" data-dir="1" aria-label="Next">{CHEV_R}</button></div>
+<div class="hk3-ctrl"><ol class="hk3-dots">{hook_dots}</ol></div>
 <a class="hk3-hint" href="#intro">Scroll to turn<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </div></section>"""
 home = f'''
