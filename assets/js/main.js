@@ -123,40 +123,48 @@
     var cm = $('[data-checks-meter]'); if (cm) { var all = $$('.checks input'), c = all.filter(function (i) { return i.checked; }).length; $('.bar-meter', cm).style.setProperty('--w', c / all.length * 100 + '%'); $('.mtxt', cm).textContent = c + ' of ' + all.length + ' ready'; }
   }
 
-  /* ---- Landing-page hook: five large photos that tilt upright as they scroll into view ---- */
+  /* ---- Landing-page hook: horizontal 3D carousel turned by scrolling ---- */
   var hookCleanup = null;
   function initHook() {
     if (hookCleanup) { hookCleanup(); hookCleanup = null; }
     var hook = $('#hook');
-    if (!hook) return;
-    var items = $$('.hk-item', hook), frames = $$('.hk-frame', hook), heads = $$('.hk-h', hook), dots = $$('.hk-dot', hook);
-    function go(i) { var el = items[i]; if (!el) return; var r = frames[i].getBoundingClientRect(); window.scrollTo({ top: window.pageYOffset + r.top + r.height / 2 - window.innerHeight * 0.58, behavior: reduce ? 'auto' : 'smooth' }); }
-    dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.getAttribute('data-i')); }); });
-    var still = reduce || /[?&]edit=1/.test(location.search), ticking = false, cur = -1;
-    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    if (!hook || reduce || /[?&]edit=1/.test(location.search)) return;
+    var ring = $('.hk3-ring', hook), cards = $$('.hk3-card', hook), words = $$('.hk3-word', hook), dots = $$('.hk3-dot', hook), arrows = $$('.hk3-arrow', hook);
+    var N = cards.length, STEP = 360 / N; if (!ring || N < 2) return;
+    hook.classList.add('hk3--3d');
+    var cur = -1, ticking = false;
+    function ease(t) { var a = Math.min(1, Math.max(0, (t - 0.2) / 0.6)); return a * a * (3 - 2 * a); }
     function update() {
       ticking = false;
-      var vh = window.innerHeight, best = -1, bestD = 9;
-      frames.forEach(function (f, i) {
-        var r = f.parentNode.getBoundingClientRect();
-        var c = (r.top + r.height / 2 - vh * 0.58) / vh;        /* >0 below its resting point (a little under centre, so the headline stays in view), <0 above */
-        var d = Math.abs(c); if (d < bestD) { bestD = d; best = i; }
-        if (still) return;
-        var cc = clamp(c, -1.1, 1.1);
-        var rot = cc > 0 ? cc * 52 : cc * 30;                  /* enters tilted back, leaves tilting away */
-        var sc = 1 - Math.min(1, d) * (cc > 0 ? 0.22 : 0.12);
-        var ty = cc > 0 ? cc * 60 : 0;
-        f.style.transform = 'translateY(' + ty.toFixed(1) + 'px) rotateX(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
-        f.style.opacity = (1 - clamp(d - 0.55, 0, 0.6) * 1.1).toFixed(3);
-        var h = heads[i]; if (h) { h.style.opacity = (1 - clamp(Math.abs(c + 0.15) - 0.45, 0, 0.5) * 2).toFixed(3); h.style.transform = 'translateY(' + (clamp(c, -1, 1) * 24).toFixed(1) + 'px)'; }
+      var vh = window.innerHeight, r = hook.getBoundingClientRect(), span = hook.offsetHeight - vh;
+      var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      var x = p * (N - 1), k = Math.min(N - 2, Math.floor(x)), pos = x >= N - 1 ? N - 1 : k + ease(x - k);
+      var cw = ring.offsetWidth;
+      cards.forEach(function (c, i) {
+        var dx = i - pos, ad = Math.abs(dx), sgn = dx < 0 ? -1 : 1;
+        var x = sgn * (Math.min(ad, 1) * 0.6 + Math.max(0, ad - 1) * 0.32) * cw;   /* neighbours at the sides, farther ones tucked behind */
+        var z = -Math.min(ad, 2.2) * 0.32 * cw, ry = -sgn * Math.min(ad, 1) * 38;
+        c.style.transform = 'translateX(' + x.toFixed(1) + 'px) translateZ(' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg)';
+        c.style.zIndex = String(100 - Math.round(ad * 10));
+        c.style.opacity = ad > 2.4 ? '0' : (1 - Math.max(0, ad - 1.2) * 0.8).toFixed(3);
       });
-      var hr = hook.getBoundingClientRect(), introH = items[0] ? items[0].getBoundingClientRect().top : 0;
-      var inHook = introH < vh * 0.6 && hr.bottom > vh * 0.5;
-      hook.classList.toggle('railed', inHook); document.documentElement.classList.toggle('in-hook', inHook);
-      if (best !== cur) { cur = best; dots.forEach(function (d, i) { d.classList.toggle('on', i === best); d.setAttribute('aria-current', i === best ? 'true' : 'false'); }); }
-      items.forEach(function (it, i) { it.classList.toggle('on', i === best && bestD < 0.35); });
+      var a = Math.round(pos);
+      if (a !== cur) {
+        cur = a;
+        words.forEach(function (w, i) { w.classList.toggle('on', i === a); });
+        cards.forEach(function (c, i) { c.classList.toggle('on', i === a); });
+        dots.forEach(function (d, i) { d.classList.toggle('on', i === a); d.setAttribute('aria-current', i === a ? 'true' : 'false'); });
+        arrows.forEach(function (b) { b.disabled = (+b.getAttribute('data-dir') < 0 && a === 0) || (+b.getAttribute('data-dir') > 0 && a === N - 1); });
+      }
+      hook.classList.toggle('started', p > 0.02);
+      var pinned = r.top <= 1 && r.bottom >= vh - 1;
+      document.documentElement.classList.toggle('in-hook', pinned);
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    function go(i) { i = Math.max(0, Math.min(N - 1, i)); var span = hook.offsetHeight - window.innerHeight, top = hook.getBoundingClientRect().top + window.pageYOffset; window.scrollTo({ top: top + span * (i / (N - 1)), behavior: 'smooth' }); }
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.getAttribute('data-i')); }); });
+    arrows.forEach(function (b) { b.addEventListener('click', function () { go(cur + (+b.getAttribute('data-dir'))); }); });
+    cards.forEach(function (c, i) { c.addEventListener('click', function () { if (i !== cur) go(i); }); });
     window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll);
     update();
     hookCleanup = function () { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); document.documentElement.classList.remove('in-hook'); };

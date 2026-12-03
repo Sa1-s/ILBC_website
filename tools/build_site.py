@@ -138,16 +138,19 @@ HOOK = [
     ('the Sacraments', 'baptism.jpg', 'A priest baptising a baby while the family looks on'),
     ('the Smells and Bells', 'congregation.jpg', 'A congregation at Mass in a church with stained glass'),
 ]
-hook_items = ''.join(f"""<article class="hk-item" data-i="{i}">
-<h2 class="hk-h"><span class="hk-lead">I love being Catholic because of</span><span class="hk-word">{w}</span></h2>
-<div class="hk-persp"><figure class="hk-frame"><img src="assets/img/{img}" alt="{alt}" width="1800" height="600" loading="{"eager" if i < 1 else "lazy"}" decoding="async"></figure></div>
-</article>""" for i, (w, img, alt) in enumerate(HOOK))
-hook_dots = ''.join(f'<li><button type="button" class="hk-dot" data-i="{i}" aria-label="{w}"></button></li>' for i, (w, _, _) in enumerate(HOOK))
-hook_html = f"""<section class="hk" id="hook" aria-label="I love being Catholic because of…">
-<div class="hk-rail" aria-hidden="false"><div class="hk-rail-in"><img src="assets/img/sacred-heart-color-sq.png" alt="" width="64" height="64"><ol class="hk-dots">{hook_dots}</ol></div></div>
-<header class="hk-intro"><img class="hk-heart" src="assets/img/sacred-heart-color-sq.png" alt="I Love Being Catholic" width="200" height="200"><p class="hk-kicker">Five reasons, five units</p><p class="hk-title">I love being Catholic because of…</p><a class="hk-hint" href="#intro">Scroll down slowly<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></header>
-{hook_items}
-</section>"""
+hook_cards = ''.join(f'<figure class="hk3-card" style="--i:{i}"><img src="assets/img/{img}" alt="{alt}" width="1800" height="600" loading="{"eager" if i < 2 else "lazy"}" decoding="async"><figcaption class="hk3-cap">{w}</figcaption></figure>' for i, (w, img, alt) in enumerate(HOOK))
+hook_words = ''.join(f'<span class="hk3-word{" on" if i == 0 else ""}" data-i="{i}">{w}</span>' for i, (w, _, _) in enumerate(HOOK))
+hook_dots = ''.join(f'<li><button type="button" class="hk3-dot{" on" if i == 0 else ""}" data-i="{i}" aria-label="{w}"></button></li>' for i, (w, _, _) in enumerate(HOOK))
+CHEV_L = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
+CHEV_R = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
+hook_html = f"""<section class="hk3" id="hook" aria-label="I love being Catholic because of…">
+<div class="hk3-stage">
+<img class="hk3-heart" src="assets/img/sacred-heart-color-sq.png" alt="I Love Being Catholic" width="120" height="120">
+<h2 class="hk3-h"><span class="hk3-lead">I love being Catholic because of</span><span class="hk3-words" aria-live="polite">{hook_words}</span></h2>
+<div class="hk3-view"><div class="hk3-ring">{hook_cards}</div></div>
+<div class="hk3-ctrl"><button type="button" class="hk3-arrow" data-dir="-1" aria-label="Previous">{CHEV_L}</button><ol class="hk3-dots">{hook_dots}</ol><button type="button" class="hk3-arrow" data-dir="1" aria-label="Next">{CHEV_R}</button></div>
+<a class="hk3-hint" href="#intro">Scroll to turn<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+</div></section>"""
 home = f'''
 {hook_html}
 <section class="hero" id="intro"><div class="blob a"></div><div class="blob b"></div><div class="wrap">
