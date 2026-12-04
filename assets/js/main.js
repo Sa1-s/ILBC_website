@@ -144,7 +144,7 @@
         var z = -Math.min(ad, 2.2) * 0.38 * cw, ry = -sgn * Math.min(ad, 1) * 40, sc = 1 - Math.min(ad, 1) * 0.12;
         c.style.transform = 'translateX(' + x.toFixed(1) + 'px) translateZ(' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
         c.style.zIndex = String(100 - Math.round(ad * 10));
-        c.style.opacity = ad > 2.3 ? '0' : (1 - Math.max(0, ad - 1.15) * 0.85).toFixed(3);
+        c.style.opacity = ad > 1.6 ? '0' : (ad >= 1 ? 0.06 * (1 - (ad - 1) / 0.6) : 1 - ad * 0.94).toFixed(3);   /* side photos fade to ~6% */
       });
       var a = ((Math.round(pos) % N) + N) % N;
       if (a !== cur) {

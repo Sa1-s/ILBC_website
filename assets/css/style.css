@@ -1787,3 +1787,11 @@ html.in-hook .to-top,html.in-hook .to-next,html.in-hook .to-prev{opacity:0!impor
 .hk3--3d .hk3-card{border:6px solid #fff;outline:1px solid var(--line);box-shadow:0 30px 70px rgba(31,23,24,.25),0 6px 16px rgba(31,23,24,.1);background:#efe9e7}
 .hk3--3d .hk3-card.on{box-shadow:0 40px 90px rgba(31,23,24,.34),0 10px 24px rgba(31,23,24,.14)}
 .hk3--3d .hk3-card img{border:0!important;outline:0!important;box-shadow:none!important;border-radius:10px!important}
+
+/* Round 46: bigger front photo, side photos at ~6%, no shine sweep */
+.hk3--3d .hk3-card::after{display:none!important;animation:none!important}
+.hk3--3d .hk3-card:not(.on){filter:none}
+@media(min-width:701px){.hk3--3d .hk3-stage{--ar:2;--cw:min(84vw,1500px,calc((100svh - var(--hh) - 262px) * var(--ar)))}}
+@media(min-width:701px) and (max-height:760px){.hk3--3d .hk3-stage{--cw:min(84vw,1500px,calc((100svh - var(--hh) - 236px) * var(--ar)))}}
+@media(min-width:701px) and (min-height:950px){.hk3--3d .hk3-stage{--cw:min(84vw,1500px,calc((100svh - var(--hh) - 300px) * var(--ar)))}}
+@media(max-width:700px){.hk3--3d .hk3-stage{--ar:1.1;--cw:min(92vw,calc((100svh - var(--hh) - 270px) * var(--ar)))}}
