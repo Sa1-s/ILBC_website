@@ -1806,3 +1806,16 @@ html.in-hook .to-top,html.in-hook .to-next,html.in-hook .to-prev{opacity:0!impor
 .hk3--3d .hk3-view{height:calc(var(--ch) + 16px)!important}
 @media(min-width:701px){.hk3--3d .hk3-stage{--ar:2.2;--cw:min(90vw,1600px,calc((100svh - var(--hh) - 178px) * var(--ar)))!important}}
 @media(max-width:700px){.hk3--3d .hk3-stage{--ar:1.05;--cw:min(94vw,calc((100svh - var(--hh) - 215px) * var(--ar)))!important}}
+
+/* Round 48: contact section stacks on tablets/phones (the Round 24 column ratio was overriding it) */
+@media(max-width:900px){.contact{grid-template-columns:1fr!important;gap:22px!important}}
+
+/* Round 48b: outlines blend into the white background */
+:root{--line:#f0ebe8;--edge-soft:#f0ebe8;--edge:#ece5e2}
+.orbit{border-color:#eadfd8!important}
+.hk3--3d .hk3-card{outline:0!important}
+.photo{border-color:var(--line)!important}
+/* form fields stay findable: pale edge + faint fill */
+.contact form input,.contact form select,.contact form textarea,form.compose input,form.compose select,form.compose textarea{border:1px solid #e6dedb!important;background:#fbf9f8!important}
+.contact form input:focus,.contact form select:focus,.contact form textarea:focus{border-color:var(--maroon)!important;background:#fff!important;outline:2px solid rgba(156,18,43,.15)}
+@media(min-width:861px) and (max-width:1180px){.honey{--W:min(200px,17vw)}}
