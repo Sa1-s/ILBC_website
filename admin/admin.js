@@ -17,7 +17,7 @@
   var K_SESSION = 'ilbc-admin-session', K_TOKEN = 'ilbc-gh-token', K_DRAFT = 'ilbc-admin-draft', K_HSESS = 'ilbc-helper-session';
   /* Publish helper (Google Cloud). When set, sign-in and publishing go through it and nobody needs a GitHub token.
      Leave empty to use the per-editor token in Settings instead. */
-  var HELPER = '';
+  var HELPER = 'https://ilbc-publish-1060340763791.asia-south1.run.app';
   var PAGES = [
     { f: 'index.html', name: 'Home' }, { f: 'invitation.html', name: 'Welcome' }, { f: 'settings.html', name: 'Formats' },
     { f: 'units.html', name: 'Lessons' }, { f: 'resources.html', name: 'Library' }, { f: 'beginning.html', name: 'Pathway' },
