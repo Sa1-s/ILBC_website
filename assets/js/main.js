@@ -206,18 +206,19 @@
       var left = function (j) { return portrait ? W / 2 - (scenes[j].heart[0] - 2) / 100 * rW : (W - rW) / 2; };
       /* collage area below the heading */
       var L = portrait ? TALL : WIDE, asp = portrait ? .82 : 1.32;
-      var gTop = heading.offsetTop + heading.offsetHeight + (portrait ? 4 : 8), pad = portrait ? 10 : W * .03;
-      var Aw = W - pad * 2, Ah = Math.max(120, H - gTop - pad);
+      var gTop = heading.offsetTop + heading.offsetHeight + (portrait ? 8 : 14), pad = portrait ? 14 : Math.max(24, W * .035);
+      var Aw = W - pad * 2, Ah = Math.max(120, H - gTop - pad - (portrait ? 6 : 10));
       var maxZ = 0, hs = [], intro = 0;
       cards.forEach(function (c, j) {
         var z = zoomOf(p, j); if (z > maxZ) maxZ = z;
         var k = reduce ? 1 : clamp((now - t0 - 250 - j * 110) / 900); if (k < 1) intro = 1;
         var ki = back(k);
-        var spec = L[j];
-        var th = Math.min(spec[2] * Aw / asp, Ah * (portrait ? .29 : .43)), tw = th * asp;
-        var drift = reduce ? 0 : Math.sin(now / 1400 + j * 1.7) * 5, sway = reduce ? 0 : Math.sin(now / 2100 + j) * 1.2;
-        var par = (portrait ? 0 : (j % 3 - 1) * 14) * clamp(p / LEAD);
-        var tx0 = pad + spec[0] * Aw - tw / 2 + par, ty0 = gTop + spec[1] * Ah - th / 2 + drift;
+        /* tidy grid: 3 across (2 on phones), photos fill the space evenly */
+        var cols = portrait ? 2 : 3, rows = Math.ceil(N / cols), gp = portrait ? 14 : Math.max(22, W * .022);
+        var tw = (Aw - gp * (cols - 1)) / cols, th = (Ah - gp * (rows - 1)) / rows;
+        var drift = reduce ? 0 : Math.sin(now / 1400 + j * 1.7) * 3, sway = 0;
+        var tx0 = pad + (j % cols) * (tw + gp), ty0 = gTop + Math.floor(j / cols) * (th + gp) + drift;
+        var spec = [0, 0, 0, (j % 2 ? 1.2 : -1.2)];
         var x = lerp(tx0, 0, z), y = lerp(ty0, 0, z), w = lerp(tw, W, z), h = lerp(th, H, z);
         var rot = (spec[3] + sway) * (1 - z) + (1 - ki) * (j % 2 ? 14 : -14);
         var sc = .55 + .45 * ki, dy = (1 - ki) * 80;

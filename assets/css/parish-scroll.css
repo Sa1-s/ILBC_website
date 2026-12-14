@@ -238,3 +238,8 @@ html.in-hook .jbtn,html.in-hook .jpanel{opacity:0!important;pointer-events:none!
 .ps .ps-frame{transition:opacity .2s ease}
 .ps.ps-jumping .ps-frame,.ps.ps-jumping #ps-heart,.ps.ps-jumping .ps-occ{opacity:0!important}
 @media(prefers-reduced-motion:reduce){.ps .ps-cue i{animation:none}}
+/* Round 53: shorter scroll, cue closer to kicker */
+.ps #ps-journey{height:1150vh}
+@media(max-width:700px){.ps #ps-journey{height:1050vh}}
+.ps .ps-cue{bottom:auto;top:62%}
+.ps .ps-cap{font-size:clamp(19px,1.9vw,30px)}
