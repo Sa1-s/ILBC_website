@@ -18,7 +18,13 @@ gcloud services enable cloudfunctions.googleapis.com run.googleapis.com cloudbui
 
 echo "2/4 Storing secrets…"
 if ! gcloud secrets describe ilbc-github-token --project "$PROJECT" >/dev/null 2>&1; then
-  read -r -s -p "Paste the GitHub token (hidden), then press Enter: " TOK; echo
+  read -r -s -p "Paste the GitHub token (hidden) and press Enter, or just press Enter to use your 'gh auth login' sign-in: " TOK; echo
+  if [ -z "$TOK" ]; then
+    command -v gh >/dev/null || { echo "The gh tool is not installed here. Paste a token instead."; exit 1; }
+    TOK=$(gh auth token 2>/dev/null) || true
+    [ -z "$TOK" ] && { echo "Not signed in to GitHub yet. Run: gh auth login   then run this script again."; exit 1; }
+    echo "   Using the GitHub sign-in from 'gh auth login'."
+  fi
   printf %s "$TOK" | gcloud secrets create ilbc-github-token --data-file=- --project "$PROJECT"
 else
   echo "   GitHub token already stored (to replace it: printf %s NEW_TOKEN | gcloud secrets versions add ilbc-github-token --data-file=-)"
