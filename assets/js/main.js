@@ -180,33 +180,35 @@
       var fgTop = HH + Math.ceil(VH * (portrait ? .23 : .20)), planeH = Math.max(1, H - fgTop);
       var rW = Math.max(W, planeH * RATIO), rH = rW / RATIO;
       var left = function (k) { return portrait ? W / 2 - (scenes[k].heart[0] - 2) / 100 * rW : (W - rW) / 2; };
-      var slide = (portrait ? .10 : .06) * W;
-      var shift = [];
+      /* top-to-bottom wipe: a soft band travels down the screen; above it the next person, below it the one leaving */
+      var band = 22, edge = -band + (100 + band) * t;
       people.forEach(function (im, k) {
-        /* the one leaving drifts left and fades in the first half; the next drifts in from the right in the second half */
-        var o = 0, dx = 0, sc = 1;
-        if (k === j && k === LAST) { o = 1; }
-        else if (k === j) { var u = clamp(t / .55); o = 1 - ease(u); dx = -slide * ease(u); sc = 1 - .03 * ease(u); }
-        else if (k === j + 1) { var v = clamp((t - .45) / .55); o = ease(v); dx = slide * (1 - ease(v)); sc = .97 + .03 * ease(v); }
-        shift[k] = dx;
+        var o = 0, dy = 0, mask = 'none';
+        if (k === j && (k === LAST || t <= 0)) { o = 1; }
+        else if (k === j) { o = 1; mask = 'linear-gradient(to bottom,transparent ' + edge.toFixed(2) + '%,#000 ' + (edge + band).toFixed(2) + '%)'; }
+        else if (k === j + 1 && t > 0) { o = 1; dy = -14 * (1 - t); mask = 'linear-gradient(to bottom,#000 ' + edge.toFixed(2) + '%,transparent ' + (edge + band).toFixed(2) + '%)'; }
+        if (k === j + 1 && t >= 1) mask = 'none';
         var s = im.style;
         s.width = rW + 'px'; s.height = rH + 'px'; s.left = left(k) + 'px'; s.top = fgTop + 'px';
-        s.opacity = o.toFixed(3); s.visibility = o > .002 ? '' : 'hidden';
-        s.transform = 'translateX(' + dx.toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
+        s.opacity = o; s.visibility = o ? '' : 'hidden';
+        s.transform = 'translateY(' + dy.toFixed(1) + 'px)';
+        s.webkitMaskImage = mask; s.maskImage = mask;
         im.setAttribute('aria-hidden', k === active ? 'false' : 'true');
       });
       var anchor = function (k) { return { x: fr.left + left(k) + scenes[k].heart[0] / 100 * rW, y: fr.top + fgTop + scenes[k].heart[1] / 100 * rH, s: scenes[k].heartSize * rW / 1672 }; };
       var a = anchor(j), b = anchor(Math.min(LAST, j + 1));
-      var ht = clamp((t - .1) / .8);
-      var hx = lerp(a.x, b.x, ht), hy = lerp(a.y, b.y, ht) - Math.sin(ht * Math.PI) * VH * .12, hsz = lerp(a.s, b.s, ht);
+      /* the heart rises straight up out of one person, fades, and comes straight down onto the next */
+      var rise = VH * .32, hx, hy, hsz, hop;
+      if (t < .5) { var u = ease(t / .5); hx = a.x; hy = a.y - u * rise; hsz = a.s; hop = 1 - clamp((t - .3) / .2); }
+      else { var w2 = ease((t - .5) / .5); hx = b.x; hy = b.y - (1 - w2) * rise; hsz = b.s; hop = clamp((t - .5) / .2); }
       heart.style.left = hx + 'px'; heart.style.top = hy + 'px'; heart.style.setProperty('--heart-size', hsz + 'px');
-      heart.style.scale = String(1 + Math.sin(ht * Math.PI) * .35);
+      heart.style.scale = String(1 + Math.sin(t * Math.PI) * .2);
       var jr = journey.getBoundingClientRect(), on = jr.bottom > innerHeight * .5 && jr.top < innerHeight;
-      heart.style.opacity = on ? 1 : 0;
+      heart.style.opacity = on ? (t > 0 && t < 1 ? hop : 1) : 0;
       var J = people[LAST];
       occ.style.left = fr.left + 'px'; occ.style.top = fr.top + 'px'; occ.style.width = W + 'px'; occ.style.height = H + 'px';
       hand.style.width = rW + 'px'; hand.style.height = rH + 'px'; hand.style.left = left(LAST) + 'px'; hand.style.top = fgTop + 'px';
-      hand.style.transform = J.style.transform; hand.style.setProperty('opacity', J.style.opacity, 'important');
+      hand.style.transform = J.style.transform; hand.style.setProperty('opacity', J.style.opacity, 'important'); hand.style.webkitMaskImage = J.style.webkitMaskImage; hand.style.maskImage = J.style.maskImage;
       occ.style.visibility = on && parseFloat(J.style.opacity) > .02 ? '' : 'hidden';
       document.documentElement.classList.toggle('in-hook', jr.top <= 1 && jr.bottom >= innerHeight - 1);
     }

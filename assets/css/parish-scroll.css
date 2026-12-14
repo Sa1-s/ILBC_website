@@ -257,3 +257,4 @@ html.in-hook .jbtn,html.in-hook .jpanel{opacity:0!important;pointer-events:none!
 .ps .ps-occ{position:fixed;overflow:hidden;pointer-events:none;z-index:26}
 .ps .ps-occ .ps-jesus-hand-occluder{position:absolute;max-width:none;transform-origin:50% 100%}
 .ps .ps-church{display:none}
+.ps #ps-heart{transition:none!important}
