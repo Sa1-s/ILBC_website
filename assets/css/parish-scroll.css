@@ -215,3 +215,26 @@ html.in-hook .jbtn,html.in-hook .jpanel{opacity:0!important;pointer-events:none!
 @keyframes ps-swap{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .ps #ps-heart{transition:opacity .3s}
 @media(prefers-reduced-motion:reduce){.ps .ps-title.ps-swap{animation:none}}
+
+/* ===== Round 52: full-bleed under the nav, collage, idle start, jumps ===== */
+.ps .ps-sticky{padding:0!important;background:#fbf3e6}
+.ps .ps-frame,.ps .ps-frame{height:100svh!important}
+@media(max-width:700px){.ps .ps-frame{height:100svh!important}}
+.ps .ps-heading,.ps .ps-heading{top:calc(var(--hh) + 6px)!important}
+.ps #ps-journey{height:2300vh}
+@media(max-width:700px){.ps #ps-journey{height:2100vh}}
+.ps .ps-veil{background:radial-gradient(ellipse 70% 55% at 50% 58%,rgba(255,236,196,.55),transparent 70%),linear-gradient(180deg,rgba(253,246,234,.94),rgba(248,236,216,.9));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ps .ps-card{transition:none!important;border-radius:2px;transform-origin:50% 50%;will-change:transform,width,height,opacity;opacity:0}
+.ps .ps-card.ps-next{box-shadow:none}
+.ps .ps-card:hover{filter:brightness(1.05)}
+.ps .ps-cap{font:italic 600 clamp(17px,1.7vw,26px)/1.1 'Crimson Pro',Georgia,serif;letter-spacing:0;text-transform:none;padding:34px 12px 12px;background:linear-gradient(transparent,rgba(70,12,24,.78))}
+@media(max-width:700px){.ps .ps-cap{font-size:16px;padding:24px 8px 8px}}
+.ps .ps-title{transition:opacity .4s}
+.ps.ps-idle .ps-title{visibility:hidden}
+.ps .ps-cue{position:absolute;left:0;right:0;bottom:22%;display:none;flex-direction:column;align-items:center;gap:6px;font:600 12px/1 'Montserrat',Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7a2235}
+.ps.ps-idle .ps-cue{display:flex}
+.ps .ps-cue i{width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:ps-cue 1.4s ease-in-out infinite}
+@keyframes ps-cue{50%{transform:translateY(6px) rotate(45deg);opacity:.5}}
+.ps .ps-frame{transition:opacity .2s ease}
+.ps.ps-jumping .ps-frame,.ps.ps-jumping #ps-heart,.ps.ps-jumping .ps-occ{opacity:0!important}
+@media(prefers-reduced-motion:reduce){.ps .ps-cue i{animation:none}}

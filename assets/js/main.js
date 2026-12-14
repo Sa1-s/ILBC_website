@@ -101,7 +101,7 @@
     $('.pv-t', toPrev).textContent = NAMES[k];
   }
   setNext(); setPrev(); window.addEventListener('popstate', function () { setNext(); setPrev(); });
-  if (toTop) toTop.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  if (toTop) toTop.addEventListener('click', function () { if (window.ILBC_jump) window.ILBC_jump(0); else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
   function setNav(o) { if (!nav) return; nav.classList.toggle('open', o); document.body.classList.toggle('nav-on', o); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; header.classList.remove('hide'); }
   var scrim = document.createElement('div'); scrim.className = 'nav-scrim'; document.body.appendChild(scrim);
   scrim.addEventListener('click', function () { setNav(false); });
@@ -123,31 +123,38 @@
     var cm = $('[data-checks-meter]'); if (cm) { var all = $$('.checks input'), c = all.filter(function (i) { return i.checked; }).length; $('.bar-meter', cm).style.setProperty('--w', c / all.length * 100 + '%'); $('.mtxt', cm).textContent = c + ' of ' + all.length + ' ready'; }
   }
 
-  /* ---- Landing-page hook: parish mosaic journey (zoom from a grid of six scenes into each one) ---- */
+  /* ---- Landing-page hook: parish collage journey (zoom from a scattered collage into each scene) ---- */
   var hookCleanup = null;
   function initHook() {
     if (hookCleanup) { hookCleanup(); hookCleanup = null; }
+    window.ILBC_jump = null;
     var root = document.getElementById('hook');
     if (!root || !root.classList.contains('ps')) return;
     var q = function (s) { return root.querySelector(s); };
     var scenes = [
-      { key: 'pope', title: 'the Magisterium and the Deposit of Faith', short: 'Magisterium', heart: [55.2, 52.0], heartSize: 132, focus: 50, alt: 'Pope Leo teaching parishioners from beside his cathedral chair' },
-      { key: 'reader', title: 'Sacred Scripture', short: 'Sacred Scripture', heart: [42.5, 42.0], heartSize: 114, focus: 40, alt: 'A lay minister reading from the ambo with the priest and congregation listening' },
-      { key: 'nun', title: 'the Catechism', short: 'Catechism', heart: [49.8, 49.2], heartSize: 132, focus: 45, alt: 'A sister teaching catechism to six children' },
-      { key: 'priest', title: 'the Sacraments', short: 'Sacraments', heart: [48.1, 48.7], heartSize: 120, focus: 43, alt: 'A priest elevating the host at Mass with the congregation in prayer' },
-      { key: 'server', title: 'the Smells and Bells', short: 'Smells & Bells', heart: [44.1, 41.4], heartSize: 120, focus: 41, alt: 'An altar server carrying incense, followed by the crossbearer and parish procession' },
-      { key: 'jesus', title: 'Jesus Christ', short: 'Jesus Christ', heart: [53.2, 43.2], heartSize: 130, focus: 49, alt: 'Jesus Christ welcoming the people gathered before him' }
+      { key: 'pope', title: 'the Magisterium and the Deposit of Faith', short: 'Magisterium', heart: [55.2, 52.0], heartSize: 132, alt: 'Pope Leo teaching parishioners from beside his cathedral chair' },
+      { key: 'reader', title: 'Sacred Scripture', short: 'Sacred Scripture', heart: [42.5, 42.0], heartSize: 114, alt: 'A lay minister reading from the ambo with the priest and congregation listening' },
+      { key: 'nun', title: 'the Catechism', short: 'Catechism', heart: [49.8, 49.2], heartSize: 132, alt: 'A sister teaching catechism to six children' },
+      { key: 'priest', title: 'the Sacraments', short: 'Sacraments', heart: [48.1, 48.7], heartSize: 120, alt: 'A priest elevating the host at Mass with the congregation in prayer' },
+      { key: 'server', title: 'the Smells and Bells', short: 'Smells & Bells', heart: [44.1, 41.4], heartSize: 120, alt: 'An altar server carrying incense, followed by the crossbearer and parish procession' },
+      { key: 'jesus', title: 'Jesus Christ', short: 'Jesus Christ', heart: [53.2, 43.2], heartSize: 130, alt: 'Jesus Christ welcoming the people gathered before him' }
     ];
-    var N = scenes.length, LAST = N - 1, LEAD = 1, SPAN = 4, ZIN = 1.3, HOLD_END = 2.7, ZOUT = 1.1;
-    var TOTAL = LEAD + LAST * SPAN + 3.2, IMG = 'assets/img/parish/', RATIO = 1672 / 941;
+    /* scattered collage: centre x/y (share of the area), width share, tilt */
+    var WIDE = [[.17, .25, .26, -5], [.50, .22, .29, 3], [.83, .26, .26, 6], [.18, .77, .27, 4], [.51, .76, .26, -3], [.82, .76, .28, -6]];
+    var TALL = [[.28, .15, .5, -4], [.72, .18, .48, 5], [.28, .5, .5, 3], [.72, .52, .5, -5], [.28, .85, .5, -3], [.72, .86, .48, 4]];
+    var N = scenes.length, LAST = N - 1, LEAD = 1, SPAN = 3.6, ZIN = 1.1, HOLD_END = 2.3, ZOUT = 1.0;
+    var TOTAL = LEAD + LAST * SPAN + 2.6, IMG = 'assets/img/parish/', RATIO = 1672 / 941;
     var journey = q('#ps-journey'), heart = q('#ps-heart'), frameEl = q('.ps-frame'), heading = q('.ps-heading'), title = q('#ps-title');
+    var hdr = document.querySelector('.header');
     var clamp = function (v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); };
     var smooth = function (v) { v = clamp(v); return v * v * (3 - 2 * v); };
     var ease = function (v) { v = clamp(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+    var back = function (v) { v = clamp(v); var c = 1.5; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); };
     var lerp = function (a, b, t) { return a + (b - a) * t; };
-    var alive = true, current = -1, queued = false, cur = null;
+    var alive = true, current = -2, queued = false, cur = null, t0 = performance.now();
     var box = q('#ps-scenes'); box.innerHTML = '';
     var veil = document.createElement('div'); veil.className = 'ps-veil'; box.appendChild(veil);
+    var cue = document.createElement('div'); cue.className = 'ps-cue'; cue.innerHTML = 'Scroll to begin<i aria-hidden="true"></i>'; heading.appendChild(cue);
     var loads = [];
     function mkImg(src, cls, alt) { var im = new Image(); im.className = cls; im.src = src; im.alt = alt || ''; im.decoding = 'async'; loads.push(im); return im; }
     var cards = scenes.map(function (sc) {
@@ -159,7 +166,6 @@
       inner.appendChild(bg); inner.appendChild(fg); c.appendChild(inner); c.appendChild(cap); box.appendChild(c);
       return { el: c, inner: inner, fg: fg, cap: cap };
     });
-    /* Jesus' hand sits in front of the heart: a clipped copy of his layer, above the heart */
     var occ = document.createElement('div'); occ.className = 'ps-occ'; occ.setAttribute('aria-hidden', 'true');
     var occIn = document.createElement('div'); occIn.className = 'ps-card-in';
     var hand = mkImg(IMG + 'jesus.webp', 'ps-jesus-hand-occluder'); occIn.appendChild(hand); occ.appendChild(occIn); root.appendChild(occ);
@@ -168,96 +174,118 @@
     function jTop() { return journey.getBoundingClientRect().top + scrollY; }
     function zoomOf(p, j) {
       var b = LEAD + j * SPAN;
-      var zin = smooth((p - b) / ZIN), zout = j === LAST ? 0 : smooth((p - (b + HOLD_END)) / ZOUT);
-      return { z: ease(zin) * (1 - ease(zout)), hold: clamp((p - b - ZIN) / (HOLD_END - ZIN)) * (1 - zout) };
+      var zin = (p - b) / ZIN, zout = j === LAST ? 0 : ease((p - (b + HOLD_END)) / ZOUT);
+      return ease(zin) * (1 - zout);
     }
-    function render() {
+    function render(now) {
       queued = false; if (!alive) return;
-      var target = position();
-      if (cur === null || reduce || Math.abs(target - cur) > 6) cur = target; else cur += (target - cur) * 0.12;
-      if (Math.abs(target - cur) < 0.002) cur = target; else schedule();
+      now = now || performance.now();
+      var target = position(), more = false;
+      if (cur === null || reduce || Math.abs(target - cur) > 4) cur = target; else cur += (target - cur) * 0.12;
+      if (Math.abs(target - cur) < 0.002) cur = target; else more = true;
       var p = cur;
-      var active = Math.min(LAST, Math.max(0, Math.floor((p - LEAD + .4) / SPAN)));
+      var idle = p < .25;
+      var active = idle ? -1 : Math.min(LAST, Math.max(0, Math.floor((p - LEAD + .4) / SPAN)));
       if (active !== current) {
         current = active;
-        if (active === LAST) title.innerHTML = '<span class="ps-pre">Above all,</span> ' + scenes[active].title; else title.textContent = scenes[active].title;
-        heading.classList.toggle('ps-above-all', active === LAST);
-        title.classList.remove('ps-swap'); void title.offsetWidth; title.classList.add('ps-swap');
-        cards.forEach(function (c, j) { c.el.classList.toggle('ps-next', j === active); });
+        root.classList.toggle('ps-idle', idle);
+        if (active >= 0) {
+          if (active === LAST) title.innerHTML = '<span class="ps-pre">Above all,</span> ' + scenes[active].title; else title.textContent = scenes[active].title;
+          heading.classList.toggle('ps-above-all', active === LAST);
+          title.classList.remove('ps-swap'); void title.offsetWidth; title.classList.add('ps-swap');
+        }
       }
-      var fr = frameEl.getBoundingClientRect(), W = fr.width, H = fr.height;
+      var fr = frameEl.getBoundingClientRect(), W = fr.width, H = fr.height, HH = hdr ? hdr.offsetHeight : 0, VH = H - HH;
       title.style.fontSize = '';
       var size = parseFloat(getComputedStyle(title).fontSize);
-      while (heading.offsetHeight > H * .25 && size > 23) { size -= 1; title.style.fontSize = size + 'px'; }
+      while (title.offsetHeight > VH * .2 && size > 23) { size -= 1; title.style.fontSize = size + 'px'; }
       var portrait = W < 700 && H > W;
-      /* full-frame composition (same framing as before) */
-      var fgTop = Math.ceil(H * (portrait ? .23 : .20)), planeH = Math.max(1, H - fgTop);
+      /* full-screen framing of each scene (below the nav) */
+      var fgTop = HH + Math.ceil(VH * (portrait ? .23 : .20)), planeH = Math.max(1, H - fgTop);
       var rW = Math.max(W, planeH * RATIO), rH = rW / RATIO;
-      var left = function (j) { return portrait ? W / 2 - scenes[j].focus / 100 * rW : (W - rW) / 2; };
-      /* overview grid below the heading */
-      var cols = portrait ? 2 : 3, rows = Math.ceil(N / cols), gap = portrait ? 8 : 14, pad = portrait ? 10 : Math.max(18, W * .03);
-      var gTop = Math.min(H * .42, heading.offsetTop + heading.offsetHeight + (portrait ? 6 : 10));
-      var tw = (W - pad * 2 - gap * (cols - 1)) / cols, th = (H - gTop - pad - gap * (rows - 1)) / rows;
-      var maxZ = 0, hs = [];
+      var left = function (j) { return portrait ? W / 2 - (scenes[j].heart[0] - 2) / 100 * rW : (W - rW) / 2; };
+      /* collage area below the heading */
+      var L = portrait ? TALL : WIDE, asp = portrait ? .82 : 1.32;
+      var gTop = heading.offsetTop + heading.offsetHeight + (portrait ? 4 : 8), pad = portrait ? 10 : W * .03;
+      var Aw = W - pad * 2, Ah = Math.max(120, H - gTop - pad);
+      var maxZ = 0, hs = [], intro = 0;
       cards.forEach(function (c, j) {
-        var zs = zoomOf(p, j), z = zs.z, e = z; if (z > maxZ) maxZ = z;
-        var tx0 = pad + (j % cols) * (tw + gap), ty0 = gTop + Math.floor(j / cols) * (th + gap);
-        /* gentle float in the grid */
-        var fl = reduce ? 0 : Math.sin(p * 1.6 + j * 1.3) * 4 * (1 - z);
-        var x = lerp(tx0, 0, e), y = lerp(ty0 + fl, 0, e), w = lerp(tw, W, e), h = lerp(th, H, e);
+        var z = zoomOf(p, j); if (z > maxZ) maxZ = z;
+        var k = reduce ? 1 : clamp((now - t0 - 250 - j * 110) / 900); if (k < 1) intro = 1;
+        var ki = back(k);
+        var spec = L[j];
+        var th = Math.min(spec[2] * Aw / asp, Ah * (portrait ? .29 : .43)), tw = th * asp;
+        var drift = reduce ? 0 : Math.sin(now / 1400 + j * 1.7) * 5, sway = reduce ? 0 : Math.sin(now / 2100 + j) * 1.2;
+        var par = (portrait ? 0 : (j % 3 - 1) * 14) * clamp(p / LEAD);
+        var tx0 = pad + spec[0] * Aw - tw / 2 + par, ty0 = gTop + spec[1] * Ah - th / 2 + drift;
+        var x = lerp(tx0, 0, z), y = lerp(ty0, 0, z), w = lerp(tw, W, z), h = lerp(th, H, z);
+        var rot = (spec[3] + sway) * (1 - z) + (1 - ki) * (j % 2 ? 14 : -14);
+        var sc = .55 + .45 * ki, dy = (1 - ki) * 80;
         var hx = left(j) + scenes[j].heart[0] / 100 * rW, hy = fgTop + scenes[j].heart[1] / 100 * rH;
-        var s = Math.max(w / W, h / H) * (1 + (reduce ? 0 : .05 * smooth(zs.hold)));
-        var fx = hx, fy = hy - H * .08;
-        var ox = clamp(w / 2 - fx * s, w - W * s, 0), oy = clamp(h / 2 - fy * s, h - H * s, 0);
+        var s = Math.max(w / W, h / H);
+        var ox = clamp(w / 2 - hx * s, w - W * s, 0), oy = clamp(h / 2 - (hy - H * .06) * s, h - H * s, 0);
+        var tf = 'translate(' + x.toFixed(2) + 'px,' + (y + dy).toFixed(2) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
         var ce = c.el.style;
-        ce.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)'; ce.width = w.toFixed(2) + 'px'; ce.height = h.toFixed(2) + 'px';
-        ce.zIndex = z > .001 ? 20 : 1; ce.borderRadius = (portrait ? 10 : 16) * (1 - z) + 'px';
-        var dim = maxZ > 0 && z < .001 ? 1 : 0;
+        ce.transform = tf; ce.width = w.toFixed(2) + 'px'; ce.height = h.toFixed(2) + 'px'; ce.opacity = clamp(k * 1.6);
+        ce.zIndex = z > .001 ? 20 : (j === active ? 3 : 1);
+        var bw = (portrait ? 5 : 8) * (1 - z), glow = j === active && z < .999 ? ',0 0 0 ' + (bw + 3).toFixed(1) + 'px #db980d' : '';
+        ce.boxShadow = '0 0 0 ' + bw.toFixed(1) + 'px #fff' + glow + ',0 ' + (18 * (1 - z)).toFixed(1) + 'px ' + (40 * (1 - z)).toFixed(1) + 'px rgba(73,30,20,' + (.28 * (1 - z)).toFixed(3) + ')';
         c.inner.style.transform = 'translate(' + ox.toFixed(2) + 'px,' + oy.toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
         c.inner.style.width = W + 'px'; c.inner.style.height = H + 'px';
         var fg = c.fg.style; fg.width = rW + 'px'; fg.height = rH + 'px'; fg.left = left(j) + 'px'; fg.top = fgTop + 'px';
         c.cap.style.opacity = clamp(1 - z * 4);
         c.el.setAttribute('aria-hidden', j === active ? 'false' : 'true');
-        hs.push({ x: fr.left + x + ox + hx * s, y: fr.top + y + oy + hy * s, size: scenes[j].heartSize * rW / 1672 * s, rect: [x, y, w, h], ox: ox, oy: oy, s: s });
+        /* where this scene's chest lands on screen, through translate/rotate/scale */
+        var rad = rot * Math.PI / 180, dx = ox + hx * s - w / 2, dyy = oy + hy * s - h / 2;
+        var cx = fr.left + x + w / 2, cy = fr.top + y + dy + h / 2;
+        hs.push({ x: cx + sc * (dx * Math.cos(rad) - dyy * Math.sin(rad)), y: cy + sc * (dx * Math.sin(rad) + dyy * Math.cos(rad)), size: scenes[j].heartSize * rW / 1672 * s * sc, tf: tf, w: w, h: h, inner: c.inner.style.transform });
       });
       veil.style.opacity = (1 - maxZ).toFixed(3);
-      /* one heart travels: from the kicker, then from scene to scene */
       var hx, hy, hsz, pulse = 0;
       if (p < LEAD + ZIN) {
         var r = q('#ps-heart-start').getBoundingClientRect(), u = ease(p / (LEAD + ZIN));
-        hx = lerp(r.left + r.width / 2, hs[0].x, u); hy = lerp(r.top + r.height * .65, hs[0].y, u); hsz = lerp(r.width * 1.8, hs[0].size, u); pulse = Math.sin(u * Math.PI);
+        hx = lerp(r.left + r.width / 2, hs[0].x, u); hy = lerp(r.top + r.height * .65, hs[0].y, u) - Math.sin(u * Math.PI) * H * .08; hsz = lerp(r.width * 1.8, hs[0].size, u); pulse = Math.sin(u * Math.PI);
       } else {
         var from = Math.min(LAST, Math.floor((p - LEAD) / SPAN)), t = 0;
         if (from < LAST) { var st = LEAD + from * SPAN + HOLD_END; t = ease((p - st) / (SPAN - HOLD_END + ZIN)); }
         var a = hs[from], b = hs[Math.min(LAST, from + 1)];
-        hx = lerp(a.x, b.x, t); hy = lerp(a.y, b.y, t) - Math.sin(t * Math.PI) * H * .06; hsz = lerp(a.size, b.size, t); pulse = Math.sin(t * Math.PI);
+        hx = lerp(a.x, b.x, t); hy = lerp(a.y, b.y, t) - Math.sin(t * Math.PI) * H * .08; hsz = lerp(a.size, b.size, t); pulse = Math.sin(t * Math.PI);
       }
       heart.style.left = hx + 'px'; heart.style.top = hy + 'px'; heart.style.setProperty('--heart-size', Math.max(18, hsz) + 'px');
-      heart.style.scale = String(1 + pulse * .25);
+      heart.style.scale = String(1 + pulse * .3);
       var jr = journey.getBoundingClientRect(), on = jr.bottom > innerHeight * .5 && jr.top < innerHeight;
       heart.style.opacity = on ? 1 : 0;
-      /* hand copy for Jesus */
       var J = hs[LAST];
-      occ.style.left = (fr.left + J.rect[0]) + 'px'; occ.style.top = (fr.top + J.rect[1]) + 'px'; occ.style.width = J.rect[2] + 'px'; occ.style.height = J.rect[3] + 'px';
-      occ.style.borderRadius = cards[LAST].el.style.borderRadius; occ.style.zIndex = 26;
-      occIn.style.width = W + 'px'; occIn.style.height = H + 'px'; occIn.style.transform = cards[LAST].inner.style.transform;
+      occ.style.left = fr.left + 'px'; occ.style.top = fr.top + 'px'; occ.style.width = J.w + 'px'; occ.style.height = J.h + 'px'; occ.style.transform = J.tf;
+      occIn.style.width = W + 'px'; occIn.style.height = H + 'px'; occIn.style.transform = J.inner;
       hand.style.width = rW + 'px'; hand.style.height = rH + 'px'; hand.style.left = left(LAST) + 'px'; hand.style.top = fgTop + 'px';
-      occ.style.visibility = on && zoomOf(p, LAST).z > .02 ? '' : 'hidden';
+      occ.style.visibility = on && zoomOf(p, LAST) > .02 ? '' : 'hidden';
       document.documentElement.classList.toggle('in-hook', jr.top <= 1 && jr.bottom >= innerHeight - 1);
+      /* keep animating while the collage is on screen (gentle drift), while easing, or during the intro */
+      if (more || intro || (on && maxZ < .999 && !reduce)) schedule();
     }
     function schedule() { if (!queued) { queued = true; requestAnimationFrame(render); } }
-    function go(pp) { scrollTo({ top: jTop() + clamp(pp / TOTAL) * (journey.offsetHeight - innerHeight), behavior: reduce ? 'auto' : 'smooth' }); }
-    q('#ps-replay').onclick = function () { go(0); };
-    cards.forEach(function (c, j) { c.el.addEventListener('click', function () { go(LEAD + j * SPAN + ZIN + .4); }); });
+    /* jumps (tile click, replay, back to top) skip straight there: a quick fade, no fly-through */
+    function jump(y) {
+      root.classList.add('ps-jumping');
+      setTimeout(function () {
+        scrollTo({ top: y, behavior: 'instant' }); cur = null; render();
+        requestAnimationFrame(function () { root.classList.remove('ps-jumping'); });
+      }, reduce ? 0 : 220);
+    }
+    function jumpTo(pp) { jump(jTop() + clamp(pp / TOTAL) * (journey.offsetHeight - innerHeight)); }
+    window.ILBC_jump = jump;
+    q('#ps-replay').onclick = function () { jumpTo(0); };
+    cards.forEach(function (c, j) { c.el.addEventListener('click', function () { jumpTo(LEAD + j * SPAN + ZIN + .3); }); });
     addEventListener('scroll', schedule, { passive: true }); addEventListener('resize', schedule);
     Promise.all(loads.map(function (im) { return im.decode().catch(function () { im.dataset.error = 'true'; }); })).then(function () {
       if (!alive) return; var ld = q('#ps-loading');
       if (loads.some(function (im) { return im.dataset.error; })) ld.textContent = 'Some scene images could not load. Please reload the page.'; else ld.hidden = true;
-      schedule();
+      t0 = performance.now(); schedule();
     });
     render();
     hookCleanup = function () {
-      alive = false; removeEventListener('scroll', schedule); removeEventListener('resize', schedule);
+      alive = false; window.ILBC_jump = null; removeEventListener('scroll', schedule); removeEventListener('resize', schedule);
       if (occ.parentNode) occ.parentNode.removeChild(occ); document.documentElement.classList.remove('in-hook');
     };
   }
