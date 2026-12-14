@@ -143,15 +143,15 @@
     var clamp = function (v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); };
     var smooth = function (v) { v = clamp(v); return v * v * (3 - 2 * v); };
     var lerp = function (a, b, t) { return a + (b - a) * t; };
-    var alive = true, current = -1, queued = false, playing = false, raf = 0, last = 0;
-    var sceneBox = q('#ps-scenes'), chapters = q('#ps-chapters');
-    sceneBox.innerHTML = ''; chapters.innerHTML = '';
+    var alive = true, current = -1, queued = false, cur = null, raf = 0;
+    var sceneBox = q('#ps-scenes');
+    sceneBox.innerHTML = '';
     var images = scenes.map(function (sc, i) {
       var im = new Image(); im.className = 'ps-scene'; im.src = IMG + sc.key + '.webp'; im.alt = sc.alt; im.decoding = 'async'; sceneBox.appendChild(im);
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = sc.short; b.onclick = function () { stop(); go(i * 3 + .55); }; chapters.appendChild(b);
       return im;
     });
-    var hand = new Image(); hand.src = IMG + 'jesus.webp'; hand.className = 'ps-jesus-hand-occluder'; hand.alt = ''; hand.setAttribute('aria-hidden', 'true'); root.appendChild(hand);
+    var hand = new Image(); hand.src = IMG + 'jesus.webp'; hand.className = 'ps-jesus-hand-occluder'; hand.alt = ''; hand.setAttribute('aria-hidden', 'true');
+    var occ = document.createElement('div'); occ.className = 'ps-occ'; occ.setAttribute('aria-hidden', 'true'); occ.appendChild(hand); root.appendChild(occ);
     function position() { var r = journey.getBoundingClientRect(); return clamp(-r.top / Math.max(1, journey.offsetHeight - innerHeight)) * TOTAL; }
     function jTop() { return journey.getBoundingClientRect().top + scrollY; }
     function sceneState(p, j) {
@@ -161,14 +161,16 @@
     }
     function render() {
       queued = false; if (!alive) return;
-      var p = position();
+      var target = position();
+      if (cur === null || reduce || Math.abs(target - cur) > 6) cur = target; else cur += (target - cur) * 0.14;
+      if (Math.abs(target - cur) < 0.002) cur = target; else schedule();
+      var p = cur;
       var active = Math.min(LAST, Math.max(0, Math.floor((p + .3) / 3)));
       var states = images.map(function (im, j) { var st = sceneState(p, j); im.style.opacity = st.opacity; im.setAttribute('aria-hidden', j !== active ? 'true' : 'false'); return st; });
       if (active !== current) {
-        current = active; title.textContent = scenes[active].title;
-        heading.classList.toggle('ps-above-all', active === LAST); q('#ps-above-all').hidden = active !== LAST;
-        q('#ps-count').textContent = '0' + (active + 1) + ' / 06';
-        Array.prototype.forEach.call(chapters.children, function (b, j) { if (j === active) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+        current = active;
+        if (active === LAST) title.innerHTML = '<span class="ps-pre">Above all,</span> ' + scenes[active].title; else title.textContent = scenes[active].title;
+        heading.classList.toggle('ps-above-all', active === LAST);
       }
       var box = frameEl.getBoundingClientRect(), ratio = 1672 / 941;
       title.style.fontSize = '';
@@ -191,34 +193,19 @@
         var r = q('#ps-heart-start').getBoundingClientRect(), o = { x: r.left + r.width / 2, y: r.top + r.height * .65, size: r.width * 1.8 }, tg = anchor(0), u = smooth(p / 1.05);
         x = lerp(o.x, tg.x, u); y = lerp(o.y, tg.y, u); hs = lerp(o.size, scenes[0].heartSize * rW / 1672, u);
       }
-      hand.style.width = rW + 'px'; hand.style.height = rH + 'px'; hand.style.left = (box.left + left(LAST)) + 'px'; hand.style.top = (box.top + fgTop + states[LAST].y / 100 * planeH) + 'px'; hand.style.opacity = states[LAST].opacity;
+      occ.style.left = box.left + 'px'; occ.style.top = box.top + 'px'; occ.style.width = box.width + 'px'; occ.style.height = box.height + 'px';
+      hand.style.width = rW + 'px'; hand.style.height = rH + 'px'; hand.style.left = left(LAST) + 'px'; hand.style.top = (fgTop + states[LAST].y / 100 * planeH) + 'px'; hand.style.opacity = states[LAST].opacity;
       /* the travelling heart only shows while the journey is on screen */
       var jr = journey.getBoundingClientRect(), on = jr.bottom > innerHeight * .5 && jr.top < innerHeight;
       heart.style.left = x + 'px'; heart.style.top = y + 'px'; heart.style.setProperty('--heart-size', hs + 'px');
-      heart.style.opacity = on ? 1 : 0; hand.style.visibility = on ? '' : 'hidden';
+      heart.style.opacity = on ? 1 : 0; occ.style.visibility = on ? '' : 'hidden';
       heart.style.scale = String(1 + Math.sin(t * Math.PI) * .08);
-      q('#ps-progress').style.width = (p / TOTAL * 100) + '%';
-      var label = p < 1.05 ? 'Follow the heart into our parish' : (t > 0 && t < 1 ? 'One heart, carried into the next scene.' : 'One heart. A living faith.');
-      var st = q('#ps-status'); if (st.textContent !== label) st.textContent = label;
       document.documentElement.classList.toggle('in-hook', jr.top <= 1 && jr.bottom >= innerHeight - 1);
     }
     function schedule() { if (!queued) { queued = true; requestAnimationFrame(render); } }
     function go(p) { scrollTo({ top: jTop() + clamp(p / TOTAL) * (journey.offsetHeight - innerHeight), behavior: reduce ? 'auto' : 'smooth' }); }
-    function stop() { playing = false; cancelAnimationFrame(raf); var b = q('#ps-play'); b.textContent = 'Play preview'; b.setAttribute('aria-pressed', 'false'); }
-    function tick(now) {
-      if (!playing || !alive) return; if (!last) last = now;
-      var dt = Math.min(now - last, 60); last = now; var p = position() + dt / 4200;
-      if (p >= TOTAL) { scrollTo({ top: q('#ps-after').getBoundingClientRect().top + scrollY, behavior: reduce ? 'auto' : 'smooth' }); stop(); return; }
-      scrollTo({ top: jTop() + p / TOTAL * (journey.offsetHeight - innerHeight), behavior: 'auto' }); raf = requestAnimationFrame(tick);
-    }
-    q('#ps-play').onclick = function () { if (playing) { stop(); return; } if (position() > TOTAL - .1) go(0); playing = true; last = 0; this.textContent = 'Pause preview'; this.setAttribute('aria-pressed', 'true'); raf = requestAnimationFrame(tick); };
-    var stops = []; scenes.forEach(function (_, i) { stops.push(i * 3 + .55, i * 3 + 1.65, i * 3 + 2.65); });
-    q('#ps-next').onclick = function () { stop(); var pos = position(), tgt = stops.filter(function (s) { return s > pos + .12; })[0]; if (tgt === undefined) scrollTo({ top: q('#ps-after').getBoundingClientRect().top + scrollY, behavior: 'smooth' }); else go(tgt); };
-    q('#ps-previous').onclick = function () { stop(); var pos = position(), tgt = stops.filter(function (s) { return s < pos - .12; }).pop(); go(tgt === undefined ? 0 : tgt); };
-    q('#ps-replay').onclick = function () { stop(); go(0); };
-    function onUser() { if (playing) stop(); }
+    q('#ps-replay').onclick = function () { go(0); };
     addEventListener('scroll', schedule, { passive: true }); addEventListener('resize', schedule);
-    ['wheel', 'touchstart', 'keydown'].forEach(function (ty) { addEventListener(ty, onUser, { passive: true }); });
     Promise.all(images.map(function (im) { return im.decode().catch(function () { im.dataset.error = 'true'; }); })).then(function () {
       if (!alive) return; var ld = q('#ps-loading');
       if (images.some(function (im) { return im.dataset.error; })) ld.textContent = 'Some scene images could not load. Please reload the page.'; else ld.hidden = true;
@@ -226,9 +213,8 @@
     });
     render();
     hookCleanup = function () {
-      alive = false; stop(); removeEventListener('scroll', schedule); removeEventListener('resize', schedule);
-      ['wheel', 'touchstart', 'keydown'].forEach(function (ty) { removeEventListener(ty, onUser); });
-      if (hand.parentNode) hand.parentNode.removeChild(hand); document.documentElement.classList.remove('in-hook');
+      alive = false; removeEventListener('scroll', schedule); removeEventListener('resize', schedule);
+      if (occ.parentNode) occ.parentNode.removeChild(occ); document.documentElement.classList.remove('in-hook');
     };
   }
 
