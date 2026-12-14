@@ -258,3 +258,6 @@ html.in-hook .jbtn,html.in-hook .jpanel{opacity:0!important;pointer-events:none!
 .ps .ps-occ .ps-jesus-hand-occluder{position:absolute;max-width:none;transform-origin:50% 100%}
 .ps .ps-church{display:none}
 .ps #ps-heart{transition:none!important}
+/* Round 57: slower, smoother changes */
+.ps #ps-journey{height:1150vh}
+@media(max-width:700px){.ps #ps-journey{height:1050vh}}

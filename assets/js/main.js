@@ -139,7 +139,7 @@
       { key: 'server', title: 'the Smells and Bells', heart: [44.1, 41.4], heartSize: 120, alt: 'An altar server carrying incense, followed by the crossbearer and parish procession' },
       { key: 'jesus', title: 'Jesus Christ', heart: [53.2, 43.2], heartSize: 130, alt: 'Jesus Christ welcoming the people gathered before him' }
     ];
-    var N = scenes.length, LAST = N - 1, HOLD = .45, END = .5, TOTAL = LAST + END, IMG = 'assets/img/parish/', RATIO = 1672 / 941;
+    var N = scenes.length, LAST = N - 1, HOLD = .3, END = .5, TOTAL = LAST + END, IMG = 'assets/img/parish/', RATIO = 1672 / 941;
     var journey = q('#ps-journey'), heart = q('#ps-heart'), frameEl = q('.ps-frame'), heading = q('.ps-heading'), title = q('#ps-title');
     var hdr = document.querySelector('.header');
     var clamp = function (v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); };
@@ -162,7 +162,7 @@
     function render() {
       queued = false; if (!alive) return;
       var target = position();
-      if (cur === null || reduce || Math.abs(target - cur) > 2) cur = target; else cur += (target - cur) * 0.14;
+      if (cur === null || reduce || Math.abs(target - cur) > 2) cur = target; else cur += (target - cur) * 0.07;
       if (Math.abs(target - cur) < 0.001) cur = target; else schedule();
       var p = cur, st = step(p), j = st.j, t = st.t;
       var active = t > .5 ? Math.min(LAST, j + 1) : j;
@@ -180,13 +180,13 @@
       var fgTop = HH + Math.ceil(VH * (portrait ? .23 : .20)), planeH = Math.max(1, H - fgTop);
       var rW = Math.max(W, planeH * RATIO), rH = rW / RATIO;
       var left = function (k) { return portrait ? W / 2 - (scenes[k].heart[0] - 2) / 100 * rW : (W - rW) / 2; };
-      /* top-to-bottom wipe: a soft band travels down the screen; above it the next person, below it the one leaving */
-      var band = 22, edge = -band + (100 + band) * t;
+      /* bottom-to-top wipe: a wide soft band travels up the screen; below it the next person, above it the one leaving */
+      var band = 38, edge = -band + (100 + band) * t;
       people.forEach(function (im, k) {
         var o = 0, dy = 0, mask = 'none';
         if (k === j && (k === LAST || t <= 0)) { o = 1; }
-        else if (k === j) { o = 1; mask = 'linear-gradient(to bottom,transparent ' + edge.toFixed(2) + '%,#000 ' + (edge + band).toFixed(2) + '%)'; }
-        else if (k === j + 1 && t > 0) { o = 1; dy = -14 * (1 - t); mask = 'linear-gradient(to bottom,#000 ' + edge.toFixed(2) + '%,transparent ' + (edge + band).toFixed(2) + '%)'; }
+        else if (k === j) { o = 1; mask = 'linear-gradient(to top,transparent ' + edge.toFixed(2) + '%,#000 ' + (edge + band).toFixed(2) + '%)'; }
+        else if (k === j + 1 && t > 0) { o = 1; dy = 12 * (1 - t); mask = 'linear-gradient(to top,#000 ' + edge.toFixed(2) + '%,transparent ' + (edge + band).toFixed(2) + '%)'; }
         if (k === j + 1 && t >= 1) mask = 'none';
         var s = im.style;
         s.width = rW + 'px'; s.height = rH + 'px'; s.left = left(k) + 'px'; s.top = fgTop + 'px';
@@ -197,10 +197,10 @@
       });
       var anchor = function (k) { return { x: fr.left + left(k) + scenes[k].heart[0] / 100 * rW, y: fr.top + fgTop + scenes[k].heart[1] / 100 * rH, s: scenes[k].heartSize * rW / 1672 }; };
       var a = anchor(j), b = anchor(Math.min(LAST, j + 1));
-      /* the heart rises straight up out of one person, fades, and comes straight down onto the next */
-      var rise = VH * .32, hx, hy, hsz, hop;
-      if (t < .5) { var u = ease(t / .5); hx = a.x; hy = a.y - u * rise; hsz = a.s; hop = 1 - clamp((t - .3) / .2); }
-      else { var w2 = ease((t - .5) / .5); hx = b.x; hy = b.y - (1 - w2) * rise; hsz = b.s; hop = clamp((t - .5) / .2); }
+      /* the heart sinks straight down out of one person, fades, and rises straight up onto the next */
+      var rise = VH * .22, hx, hy, hsz, hop;
+      if (t < .5) { var u = ease(t / .5); hx = a.x; hy = a.y + u * rise; hsz = a.s; hop = 1 - clamp((t - .3) / .2); }
+      else { var w2 = ease((t - .5) / .5); hx = b.x; hy = b.y + (1 - w2) * rise; hsz = b.s; hop = clamp((t - .5) / .2); }
       heart.style.left = hx + 'px'; heart.style.top = hy + 'px'; heart.style.setProperty('--heart-size', hsz + 'px');
       heart.style.scale = String(1 + Math.sin(t * Math.PI) * .2);
       var jr = journey.getBoundingClientRect(), on = jr.bottom > innerHeight * .5 && jr.top < innerHeight;
