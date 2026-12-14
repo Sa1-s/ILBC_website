@@ -197,14 +197,12 @@
       });
       var anchor = function (k) { return { x: fr.left + left(k) + scenes[k].heart[0] / 100 * rW, y: fr.top + fgTop + scenes[k].heart[1] / 100 * rH, s: scenes[k].heartSize * rW / 1672 }; };
       var a = anchor(j), b = anchor(Math.min(LAST, j + 1));
-      /* the heart sinks straight down out of one person, fades, and rises straight up onto the next */
-      var rise = VH * .22, hx, hy, hsz, hop;
-      if (t < .5) { var u = ease(t / .5); hx = a.x; hy = a.y + u * rise; hsz = a.s; hop = 1 - clamp((t - .3) / .2); }
-      else { var w2 = ease((t - .5) / .5); hx = b.x; hy = b.y + (1 - w2) * rise; hsz = b.s; hop = clamp((t - .5) / .2); }
+      /* the heart glides straight from one chest to the next, in step with the wipe: no arc, no fade, no bounce */
+      var hx = lerp(a.x, b.x, t), hy = lerp(a.y, b.y, t), hsz = lerp(a.s, b.s, t);
       heart.style.left = hx + 'px'; heart.style.top = hy + 'px'; heart.style.setProperty('--heart-size', hsz + 'px');
-      heart.style.scale = String(1 + Math.sin(t * Math.PI) * .2);
+      heart.style.scale = '1';
       var jr = journey.getBoundingClientRect(), on = jr.bottom > innerHeight * .5 && jr.top < innerHeight;
-      heart.style.opacity = on ? (t > 0 && t < 1 ? hop : 1) : 0;
+      heart.style.opacity = on ? 1 : 0;
       var J = people[LAST];
       occ.style.left = fr.left + 'px'; occ.style.top = fr.top + 'px'; occ.style.width = W + 'px'; occ.style.height = H + 'px';
       hand.style.width = rW + 'px'; hand.style.height = rH + 'px'; hand.style.left = left(LAST) + 'px'; hand.style.top = fgTop + 'px';
