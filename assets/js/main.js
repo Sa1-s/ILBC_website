@@ -123,7 +123,7 @@
     var cm = $('[data-checks-meter]'); if (cm) { var all = $$('.checks input'), c = all.filter(function (i) { return i.checked; }).length; $('.bar-meter', cm).style.setProperty('--w', c / all.length * 100 + '%'); $('.mtxt', cm).textContent = c + ' of ' + all.length + ' ready'; }
   }
 
-  /* ---- Landing-page hook: parish scroll journey (one Sacred Heart through six scenes) ---- */
+  /* ---- Landing-page hook: parish mosaic journey (zoom from a grid of six scenes into each one) ---- */
   var hookCleanup = null;
   function initHook() {
     if (hookCleanup) { hookCleanup(); hookCleanup = null; }
@@ -136,80 +136,124 @@
       { key: 'nun', title: 'the Catechism', short: 'Catechism', heart: [49.8, 49.2], heartSize: 132, focus: 45, alt: 'A sister teaching catechism to six children' },
       { key: 'priest', title: 'the Sacraments', short: 'Sacraments', heart: [48.1, 48.7], heartSize: 120, focus: 43, alt: 'A priest elevating the host at Mass with the congregation in prayer' },
       { key: 'server', title: 'the Smells and Bells', short: 'Smells & Bells', heart: [44.1, 41.4], heartSize: 120, focus: 41, alt: 'An altar server carrying incense, followed by the crossbearer and parish procession' },
-      { key: 'jesus', title: 'Jesus Christ', short: 'Above all · Jesus Christ', heart: [53.2, 43.2], heartSize: 130, focus: 49, alt: 'Jesus Christ welcoming the people gathered before him' }
+      { key: 'jesus', title: 'Jesus Christ', short: 'Jesus Christ', heart: [53.2, 43.2], heartSize: 130, focus: 49, alt: 'Jesus Christ welcoming the people gathered before him' }
     ];
-    var LAST = scenes.length - 1, TOTAL = scenes.length * 3, IMG = 'assets/img/parish/';
+    var N = scenes.length, LAST = N - 1, LEAD = 1, SPAN = 4, ZIN = 1.3, HOLD_END = 2.7, ZOUT = 1.1;
+    var TOTAL = LEAD + LAST * SPAN + 3.2, IMG = 'assets/img/parish/', RATIO = 1672 / 941;
     var journey = q('#ps-journey'), heart = q('#ps-heart'), frameEl = q('.ps-frame'), heading = q('.ps-heading'), title = q('#ps-title');
     var clamp = function (v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); };
     var smooth = function (v) { v = clamp(v); return v * v * (3 - 2 * v); };
+    var ease = function (v) { v = clamp(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
     var lerp = function (a, b, t) { return a + (b - a) * t; };
-    var alive = true, current = -1, queued = false, cur = null, raf = 0;
-    var sceneBox = q('#ps-scenes');
-    sceneBox.innerHTML = '';
-    var images = scenes.map(function (sc, i) {
-      var im = new Image(); im.className = 'ps-scene'; im.src = IMG + sc.key + '.webp'; im.alt = sc.alt; im.decoding = 'async'; sceneBox.appendChild(im);
-      return im;
+    var alive = true, current = -1, queued = false, cur = null;
+    var box = q('#ps-scenes'); box.innerHTML = '';
+    var veil = document.createElement('div'); veil.className = 'ps-veil'; box.appendChild(veil);
+    var loads = [];
+    function mkImg(src, cls, alt) { var im = new Image(); im.className = cls; im.src = src; im.alt = alt || ''; im.decoding = 'async'; loads.push(im); return im; }
+    var cards = scenes.map(function (sc) {
+      var c = document.createElement('div'); c.className = 'ps-card';
+      var inner = document.createElement('div'); inner.className = 'ps-card-in';
+      var bg = mkImg(IMG + 'church.webp', 'ps-card-bg'); bg.setAttribute('aria-hidden', 'true');
+      var fg = mkImg(IMG + sc.key + '.webp', 'ps-card-fg', sc.alt);
+      var cap = document.createElement('span'); cap.className = 'ps-cap'; cap.textContent = sc.short;
+      inner.appendChild(bg); inner.appendChild(fg); c.appendChild(inner); c.appendChild(cap); box.appendChild(c);
+      return { el: c, inner: inner, fg: fg, cap: cap };
     });
-    var hand = new Image(); hand.src = IMG + 'jesus.webp'; hand.className = 'ps-jesus-hand-occluder'; hand.alt = ''; hand.setAttribute('aria-hidden', 'true');
-    var occ = document.createElement('div'); occ.className = 'ps-occ'; occ.setAttribute('aria-hidden', 'true'); occ.appendChild(hand); root.appendChild(occ);
+    /* Jesus' hand sits in front of the heart: a clipped copy of his layer, above the heart */
+    var occ = document.createElement('div'); occ.className = 'ps-occ'; occ.setAttribute('aria-hidden', 'true');
+    var occIn = document.createElement('div'); occIn.className = 'ps-card-in';
+    var hand = mkImg(IMG + 'jesus.webp', 'ps-jesus-hand-occluder'); occIn.appendChild(hand); occ.appendChild(occIn); root.appendChild(occ);
+
     function position() { var r = journey.getBoundingClientRect(); return clamp(-r.top / Math.max(1, journey.offsetHeight - innerHeight)) * TOTAL; }
     function jTop() { return journey.getBoundingClientRect().top + scrollY; }
-    function sceneState(p, j) {
-      var enter = j === 0 ? 1 : smooth((p - (j * 3 - .9)) / 1.2);
-      var exit = j === LAST ? 0 : smooth((p - ((j + 1) * 3 - .9)) / 1.2);
-      return { opacity: enter * (1 - exit), y: reduce ? 0 : (1 - enter) * 16 - exit * 16 };
+    function zoomOf(p, j) {
+      var b = LEAD + j * SPAN;
+      var zin = smooth((p - b) / ZIN), zout = j === LAST ? 0 : smooth((p - (b + HOLD_END)) / ZOUT);
+      return { z: ease(zin) * (1 - ease(zout)), hold: clamp((p - b - ZIN) / (HOLD_END - ZIN)) * (1 - zout) };
     }
     function render() {
       queued = false; if (!alive) return;
       var target = position();
-      if (cur === null || reduce || Math.abs(target - cur) > 6) cur = target; else cur += (target - cur) * 0.14;
+      if (cur === null || reduce || Math.abs(target - cur) > 6) cur = target; else cur += (target - cur) * 0.12;
       if (Math.abs(target - cur) < 0.002) cur = target; else schedule();
       var p = cur;
-      var active = Math.min(LAST, Math.max(0, Math.floor((p + .3) / 3)));
-      var states = images.map(function (im, j) { var st = sceneState(p, j); im.style.opacity = st.opacity; im.setAttribute('aria-hidden', j !== active ? 'true' : 'false'); return st; });
+      var active = Math.min(LAST, Math.max(0, Math.floor((p - LEAD + .4) / SPAN)));
       if (active !== current) {
         current = active;
         if (active === LAST) title.innerHTML = '<span class="ps-pre">Above all,</span> ' + scenes[active].title; else title.textContent = scenes[active].title;
         heading.classList.toggle('ps-above-all', active === LAST);
+        title.classList.remove('ps-swap'); void title.offsetWidth; title.classList.add('ps-swap');
+        cards.forEach(function (c, j) { c.el.classList.toggle('ps-next', j === active); });
       }
-      var box = frameEl.getBoundingClientRect(), ratio = 1672 / 941;
+      var fr = frameEl.getBoundingClientRect(), W = fr.width, H = fr.height;
       title.style.fontSize = '';
       var size = parseFloat(getComputedStyle(title).fontSize);
-      while (heading.offsetHeight > box.height * .25 && size > 23) { size -= 1; title.style.fontSize = size + 'px'; }
-      var portrait = box.width < 600 && box.height > box.width;
-      var fgTop = Math.ceil(box.height * (portrait ? .23 : .20));
-      frameEl.style.setProperty('--foreground-top', fgTop + 'px');
-      var planeH = Math.max(1, box.height - fgTop);
-      var rW = Math.max(box.width, planeH * ratio), rH = rW / ratio;
-      var left = function (j) { return portrait ? box.width / 2 - scenes[j].focus / 100 * rW : (box.width - rW) / 2; };
-      images.forEach(function (im, j) { im.style.width = rW + 'px'; im.style.height = rH + 'px'; im.style.left = left(j) + 'px'; im.style.top = '0px'; im.style.transform = 'translateY(' + (states[j].y / 100 * planeH) + 'px)'; });
-      var anchor = function (j) { return { x: box.left + scenes[j].heart[0] / 100 * rW + left(j), y: box.top + scenes[j].heart[1] / 100 * rH + fgTop + states[j].y / 100 * planeH }; };
-      var from = Math.min(LAST, Math.floor(p / 3)), t = 0;
-      for (var j = 0; j < LAST; j++) { var s0 = (j + 1) * 3 - .9; if (p >= s0 && p <= s0 + 1.2) { from = j; t = smooth((p - s0) / 1.2); break; } }
-      var to = Math.min(LAST, from + 1), a = anchor(from), b = anchor(to);
-      var x = lerp(a.x, b.x, t), y = lerp(a.y, b.y, t);
-      var hs = lerp(scenes[from].heartSize, scenes[to].heartSize, t) * rW / 1672;
-      if (p < 1.05) {
-        var r = q('#ps-heart-start').getBoundingClientRect(), o = { x: r.left + r.width / 2, y: r.top + r.height * .65, size: r.width * 1.8 }, tg = anchor(0), u = smooth(p / 1.05);
-        x = lerp(o.x, tg.x, u); y = lerp(o.y, tg.y, u); hs = lerp(o.size, scenes[0].heartSize * rW / 1672, u);
+      while (heading.offsetHeight > H * .25 && size > 23) { size -= 1; title.style.fontSize = size + 'px'; }
+      var portrait = W < 700 && H > W;
+      /* full-frame composition (same framing as before) */
+      var fgTop = Math.ceil(H * (portrait ? .23 : .20)), planeH = Math.max(1, H - fgTop);
+      var rW = Math.max(W, planeH * RATIO), rH = rW / RATIO;
+      var left = function (j) { return portrait ? W / 2 - scenes[j].focus / 100 * rW : (W - rW) / 2; };
+      /* overview grid below the heading */
+      var cols = portrait ? 2 : 3, rows = Math.ceil(N / cols), gap = portrait ? 8 : 14, pad = portrait ? 10 : Math.max(18, W * .03);
+      var gTop = Math.min(H * .42, heading.offsetTop + heading.offsetHeight + (portrait ? 6 : 10));
+      var tw = (W - pad * 2 - gap * (cols - 1)) / cols, th = (H - gTop - pad - gap * (rows - 1)) / rows;
+      var maxZ = 0, hs = [];
+      cards.forEach(function (c, j) {
+        var zs = zoomOf(p, j), z = zs.z, e = z; if (z > maxZ) maxZ = z;
+        var tx0 = pad + (j % cols) * (tw + gap), ty0 = gTop + Math.floor(j / cols) * (th + gap);
+        /* gentle float in the grid */
+        var fl = reduce ? 0 : Math.sin(p * 1.6 + j * 1.3) * 4 * (1 - z);
+        var x = lerp(tx0, 0, e), y = lerp(ty0 + fl, 0, e), w = lerp(tw, W, e), h = lerp(th, H, e);
+        var hx = left(j) + scenes[j].heart[0] / 100 * rW, hy = fgTop + scenes[j].heart[1] / 100 * rH;
+        var s = Math.max(w / W, h / H) * (1 + (reduce ? 0 : .05 * smooth(zs.hold)));
+        var fx = hx, fy = hy - H * .08;
+        var ox = clamp(w / 2 - fx * s, w - W * s, 0), oy = clamp(h / 2 - fy * s, h - H * s, 0);
+        var ce = c.el.style;
+        ce.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)'; ce.width = w.toFixed(2) + 'px'; ce.height = h.toFixed(2) + 'px';
+        ce.zIndex = z > .001 ? 20 : 1; ce.borderRadius = (portrait ? 10 : 16) * (1 - z) + 'px';
+        var dim = maxZ > 0 && z < .001 ? 1 : 0;
+        c.inner.style.transform = 'translate(' + ox.toFixed(2) + 'px,' + oy.toFixed(2) + 'px) scale(' + s.toFixed(4) + ')';
+        c.inner.style.width = W + 'px'; c.inner.style.height = H + 'px';
+        var fg = c.fg.style; fg.width = rW + 'px'; fg.height = rH + 'px'; fg.left = left(j) + 'px'; fg.top = fgTop + 'px';
+        c.cap.style.opacity = clamp(1 - z * 4);
+        c.el.setAttribute('aria-hidden', j === active ? 'false' : 'true');
+        hs.push({ x: fr.left + x + ox + hx * s, y: fr.top + y + oy + hy * s, size: scenes[j].heartSize * rW / 1672 * s, rect: [x, y, w, h], ox: ox, oy: oy, s: s });
+      });
+      veil.style.opacity = (1 - maxZ).toFixed(3);
+      /* one heart travels: from the kicker, then from scene to scene */
+      var hx, hy, hsz, pulse = 0;
+      if (p < LEAD + ZIN) {
+        var r = q('#ps-heart-start').getBoundingClientRect(), u = ease(p / (LEAD + ZIN));
+        hx = lerp(r.left + r.width / 2, hs[0].x, u); hy = lerp(r.top + r.height * .65, hs[0].y, u); hsz = lerp(r.width * 1.8, hs[0].size, u); pulse = Math.sin(u * Math.PI);
+      } else {
+        var from = Math.min(LAST, Math.floor((p - LEAD) / SPAN)), t = 0;
+        if (from < LAST) { var st = LEAD + from * SPAN + HOLD_END; t = ease((p - st) / (SPAN - HOLD_END + ZIN)); }
+        var a = hs[from], b = hs[Math.min(LAST, from + 1)];
+        hx = lerp(a.x, b.x, t); hy = lerp(a.y, b.y, t) - Math.sin(t * Math.PI) * H * .06; hsz = lerp(a.size, b.size, t); pulse = Math.sin(t * Math.PI);
       }
-      occ.style.left = box.left + 'px'; occ.style.top = box.top + 'px'; occ.style.width = box.width + 'px'; occ.style.height = box.height + 'px';
-      hand.style.width = rW + 'px'; hand.style.height = rH + 'px'; hand.style.left = left(LAST) + 'px'; hand.style.top = (fgTop + states[LAST].y / 100 * planeH) + 'px'; hand.style.opacity = states[LAST].opacity;
-      /* the travelling heart only shows while the journey is on screen */
+      heart.style.left = hx + 'px'; heart.style.top = hy + 'px'; heart.style.setProperty('--heart-size', Math.max(18, hsz) + 'px');
+      heart.style.scale = String(1 + pulse * .25);
       var jr = journey.getBoundingClientRect(), on = jr.bottom > innerHeight * .5 && jr.top < innerHeight;
-      heart.style.left = x + 'px'; heart.style.top = y + 'px'; heart.style.setProperty('--heart-size', hs + 'px');
-      heart.style.opacity = on ? 1 : 0; occ.style.visibility = on ? '' : 'hidden';
-      heart.style.scale = String(1 + Math.sin(t * Math.PI) * .08);
+      heart.style.opacity = on ? 1 : 0;
+      /* hand copy for Jesus */
+      var J = hs[LAST];
+      occ.style.left = (fr.left + J.rect[0]) + 'px'; occ.style.top = (fr.top + J.rect[1]) + 'px'; occ.style.width = J.rect[2] + 'px'; occ.style.height = J.rect[3] + 'px';
+      occ.style.borderRadius = cards[LAST].el.style.borderRadius; occ.style.zIndex = 26;
+      occIn.style.width = W + 'px'; occIn.style.height = H + 'px'; occIn.style.transform = cards[LAST].inner.style.transform;
+      hand.style.width = rW + 'px'; hand.style.height = rH + 'px'; hand.style.left = left(LAST) + 'px'; hand.style.top = fgTop + 'px';
+      occ.style.visibility = on && zoomOf(p, LAST).z > .02 ? '' : 'hidden';
       document.documentElement.classList.toggle('in-hook', jr.top <= 1 && jr.bottom >= innerHeight - 1);
     }
     function schedule() { if (!queued) { queued = true; requestAnimationFrame(render); } }
-    function go(p) { scrollTo({ top: jTop() + clamp(p / TOTAL) * (journey.offsetHeight - innerHeight), behavior: reduce ? 'auto' : 'smooth' }); }
+    function go(pp) { scrollTo({ top: jTop() + clamp(pp / TOTAL) * (journey.offsetHeight - innerHeight), behavior: reduce ? 'auto' : 'smooth' }); }
     q('#ps-replay').onclick = function () { go(0); };
+    cards.forEach(function (c, j) { c.el.addEventListener('click', function () { go(LEAD + j * SPAN + ZIN + .4); }); });
     addEventListener('scroll', schedule, { passive: true }); addEventListener('resize', schedule);
-    Promise.all(images.map(function (im) { return im.decode().catch(function () { im.dataset.error = 'true'; }); })).then(function () {
+    Promise.all(loads.map(function (im) { return im.decode().catch(function () { im.dataset.error = 'true'; }); })).then(function () {
       if (!alive) return; var ld = q('#ps-loading');
-      if (images.some(function (im) { return im.dataset.error; })) ld.textContent = 'Some scene images could not load. Please reload the page.'; else ld.hidden = true;
-      render();
+      if (loads.some(function (im) { return im.dataset.error; })) ld.textContent = 'Some scene images could not load. Please reload the page.'; else ld.hidden = true;
+      schedule();
     });
     render();
     hookCleanup = function () {
