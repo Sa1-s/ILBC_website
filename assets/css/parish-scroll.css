@@ -247,3 +247,13 @@ html.in-hook .jbtn,html.in-hook .jpanel{opacity:0!important;pointer-events:none!
 .ps #ps-journey{height:1000vh}
 @media(max-width:700px){.ps #ps-journey{height:920vh}}
 .ps .ps-cue{display:none!important}
+
+/* ===== Round 55: single church, people change in place ===== */
+.ps #ps-journey{height:760vh}
+@media(max-width:700px){.ps #ps-journey{height:700vh}}
+.ps #ps-scenes{inset:0;top:0!important;overflow:hidden}
+.ps .ps-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;filter:blur(2px);transform:scale(1.02)}
+.ps .ps-person{position:absolute;max-width:none;transform-origin:50% 100%;will-change:transform,opacity}
+.ps .ps-occ{position:fixed;overflow:hidden;pointer-events:none;z-index:26}
+.ps .ps-occ .ps-jesus-hand-occluder{position:absolute;max-width:none;transform-origin:50% 100%}
+.ps .ps-church{display:none}
