@@ -1830,3 +1830,5 @@ html.in-hook .to-top,html.in-hook .to-next,html.in-hook .to-prev{opacity:0!impor
 
 /* Round 61: Publisher sits in the right corner of the footer */
 @media(min-width:1001px){.foot-grid{grid-template-columns:1fr 1.2fr 1.5fr auto!important}.foot-pub{justify-self:end;text-align:right}}
+/* Round 61b: Publisher in the left corner instead */
+@media(min-width:1001px){.foot-grid{grid-template-columns:auto 1fr 1.2fr 1.5fr!important}.foot-pub{order:-1;justify-self:start;text-align:left}}
