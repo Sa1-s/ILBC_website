@@ -139,7 +139,7 @@
       { key: 'server', title: 'the Smells and Bells', heart: [44.1, 41.4], heartSize: 120, alt: 'An altar server carrying incense, followed by the crossbearer and parish procession' },
       { key: 'jesus', title: 'Jesus Christ', heart: [53.2, 43.2], heartSize: 130, alt: 'Jesus Christ welcoming the people gathered before him' }
     ];
-    var N = scenes.length, LAST = N - 1, HOLD = .3, END = .5, TOTAL = LAST + END, IMG = 'assets/img/parish/', RATIO = 1672 / 941;
+    var N = scenes.length, LAST = N - 1, TOTAL = N * 3, IMG = 'assets/img/parish/', RATIO = 1672 / 941;
     var journey = q('#ps-journey'), heart = q('#ps-heart'), frameEl = q('.ps-frame'), heading = q('.ps-heading'), title = q('#ps-title');
     var hdr = document.querySelector('.header');
     var clamp = function (v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); };
@@ -157,15 +157,20 @@
 
     function position() { var r = journey.getBoundingClientRect(); return clamp(-r.top / Math.max(1, journey.offsetHeight - innerHeight)) * TOTAL; }
     function jTop() { return journey.getBoundingClientRect().top + scrollY; }
-    /* step j -> j+1 happens over [j + HOLD, j + 1]; t is 0..1 within it */
-    function step(p) { var j = Math.min(LAST, Math.floor(p)); var t = j >= LAST ? 0 : ease((p - j - HOLD) / (1 - HOLD)); return { j: j, t: t }; }
+    /* Fr. Charles's original timing: three stages per scene, crossfade over 1.2 stages */
+    var smooth = function (v) { v = clamp(v); return v * v * (3 - 2 * v); };
+    function sceneState(p, k) {
+      var enter = k === 0 ? 1 : smooth((p - (k * 3 - .9)) / 1.2);
+      var exit = k === LAST ? 0 : smooth((p - ((k + 1) * 3 - .9)) / 1.2);
+      return { o: enter * (1 - exit), y: reduce ? 0 : (1 - enter) * 16 - exit * 16 };
+    }
     function render() {
       queued = false; if (!alive) return;
       var target = position();
-      if (cur === null || reduce || Math.abs(target - cur) > 2) cur = target; else cur += (target - cur) * 0.07;
-      if (Math.abs(target - cur) < 0.001) cur = target; else schedule();
-      var p = cur, st = step(p), j = st.j, t = st.t;
-      var active = t > .5 ? Math.min(LAST, j + 1) : j;
+      if (cur === null || reduce || Math.abs(target - cur) > 6) cur = target; else cur += (target - cur) * 0.14;
+      if (Math.abs(target - cur) < 0.002) cur = target; else schedule();
+      var p = cur;
+      var active = Math.min(LAST, Math.max(0, Math.floor((p + .3) / 3)));
       if (active !== current) {
         current = active;
         if (active === LAST) title.innerHTML = '<span class="ps-pre">Above all,</span> ' + scenes[active].title; else title.textContent = scenes[active].title;
@@ -180,33 +185,32 @@
       var fgTop = HH + Math.ceil(VH * (portrait ? .23 : .20)), planeH = Math.max(1, H - fgTop);
       var rW = Math.max(W, planeH * RATIO), rH = rW / RATIO;
       var left = function (k) { return portrait ? W / 2 - (scenes[k].heart[0] - 2) / 100 * rW : (W - rW) / 2; };
-      /* bottom-to-top wipe: a wide soft band travels up the screen; below it the next person, above it the one leaving */
-      var band = 38, edge = -band + (100 + band) * t;
-      people.forEach(function (im, k) {
-        var o = 0, dy = 0, mask = 'none';
-        if (k === j && (k === LAST || t <= 0)) { o = 1; }
-        else if (k === j) { o = 1; mask = 'linear-gradient(to top,transparent ' + edge.toFixed(2) + '%,#000 ' + (edge + band).toFixed(2) + '%)'; }
-        else if (k === j + 1 && t > 0) { o = 1; dy = 12 * (1 - t); mask = 'linear-gradient(to top,#000 ' + edge.toFixed(2) + '%,transparent ' + (edge + band).toFixed(2) + '%)'; }
-        if (k === j + 1 && t >= 1) mask = 'none';
-        var s = im.style;
-        s.width = rW + 'px'; s.height = rH + 'px'; s.left = left(k) + 'px'; s.top = fgTop + 'px';
-        s.opacity = o; s.visibility = o ? '' : 'hidden';
-        s.transform = 'translateY(' + dy.toFixed(1) + 'px)';
-        s.webkitMaskImage = mask; s.maskImage = mask;
+      var states = people.map(function (im, k) {
+        var stt = sceneState(p, k), sty = im.style;
+        sty.width = rW + 'px'; sty.height = rH + 'px'; sty.left = left(k) + 'px'; sty.top = fgTop + 'px';
+        sty.opacity = stt.o.toFixed(3); sty.visibility = stt.o > .002 ? '' : 'hidden';
+        sty.transform = 'translateY(' + (stt.y / 100 * planeH).toFixed(1) + 'px)';
+        sty.webkitMaskImage = 'none'; sty.maskImage = 'none';
         im.setAttribute('aria-hidden', k === active ? 'false' : 'true');
+        return stt;
       });
-      var anchor = function (k) { return { x: fr.left + left(k) + scenes[k].heart[0] / 100 * rW, y: fr.top + fgTop + scenes[k].heart[1] / 100 * rH, s: scenes[k].heartSize * rW / 1672 }; };
-      var a = anchor(j), b = anchor(Math.min(LAST, j + 1));
-      /* the heart glides straight from one chest to the next, in step with the wipe: no arc, no fade, no bounce */
+      var anchor = function (k) { return { x: fr.left + left(k) + scenes[k].heart[0] / 100 * rW, y: fr.top + fgTop + scenes[k].heart[1] / 100 * rH + states[k].y / 100 * planeH, s: scenes[k].heartSize * rW / 1672 }; };
+      var from = Math.min(LAST, Math.floor(p / 3)), t = 0;
+      for (var k = 0; k < LAST; k++) { var s0 = (k + 1) * 3 - .9; if (p >= s0 && p <= s0 + 1.2) { from = k; t = smooth((p - s0) / 1.2); break; } }
+      var a = anchor(from), b = anchor(Math.min(LAST, from + 1));
       var hx = lerp(a.x, b.x, t), hy = lerp(a.y, b.y, t), hsz = lerp(a.s, b.s, t);
+      if (p < 1.05) {
+        var r0 = q('#ps-heart-start').getBoundingClientRect(), g = anchor(0), u = smooth(p / 1.05);
+        hx = lerp(r0.left + r0.width / 2, g.x, u); hy = lerp(r0.top + r0.height * .65, g.y, u); hsz = lerp(r0.width * 1.8, g.s, u);
+      }
       heart.style.left = hx + 'px'; heart.style.top = hy + 'px'; heart.style.setProperty('--heart-size', hsz + 'px');
-      heart.style.scale = '1';
+      heart.style.scale = String(1 + Math.sin(t * Math.PI) * .08);
       var jr = journey.getBoundingClientRect(), on = jr.bottom > innerHeight * .5 && jr.top < innerHeight;
       heart.style.opacity = on ? 1 : 0;
       var J = people[LAST];
       occ.style.left = fr.left + 'px'; occ.style.top = fr.top + 'px'; occ.style.width = W + 'px'; occ.style.height = H + 'px';
       hand.style.width = rW + 'px'; hand.style.height = rH + 'px'; hand.style.left = left(LAST) + 'px'; hand.style.top = fgTop + 'px';
-      hand.style.transform = J.style.transform; hand.style.setProperty('opacity', J.style.opacity, 'important'); hand.style.webkitMaskImage = J.style.webkitMaskImage; hand.style.maskImage = J.style.maskImage;
+      hand.style.transform = J.style.transform; hand.style.setProperty('opacity', J.style.opacity, 'important'); 
       occ.style.visibility = on && parseFloat(J.style.opacity) > .02 ? '' : 'hidden';
       document.documentElement.classList.toggle('in-hook', jr.top <= 1 && jr.bottom >= innerHeight - 1);
     }

@@ -261,3 +261,16 @@ html.in-hook .jbtn,html.in-hook .jpanel{opacity:0!important;pointer-events:none!
 /* Round 57: slower, smoother changes */
 .ps #ps-journey{height:1150vh}
 @media(max-width:700px){.ps #ps-journey{height:1050vh}}
+
+/* ===== Round 58: Fr. Charles's original animation and fonts (no control bar) ===== */
+.ps #ps-journey{height:1900vh}
+@media(max-width:700px){.ps #ps-journey{height:1900vh}}
+.ps .ps-kicker p{font-family:Arial,Helvetica,sans-serif;font-weight:700}
+.ps .ps-title,.ps .ps-above-all .ps-title{font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;letter-spacing:-.02em}
+.ps .ps-small,.ps .ps-after button{font-family:Arial,Helvetica,sans-serif}
+.ps .ps-close-h{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.ps .ps-title.ps-swap{animation:none}
+.ps .ps-person{transform-origin:50% 50%}
+.ps .ps-title{font-size:clamp(30px,5vw,74px);line-height:1.04;letter-spacing:-1.3px}
+@media(max-width:700px){.ps .ps-title{font-size:clamp(28px,7.5vw,42px);letter-spacing:-.8px}}
+.ps .ps-pre{font-family:Georgia,"Times New Roman",serif}
