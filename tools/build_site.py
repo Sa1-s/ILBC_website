@@ -89,7 +89,7 @@ def page(fname, title, desc, body, cta_html=None, band_start=0):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/crimson-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v={V}"></head><body>
+<link rel="stylesheet" href="assets/css/style.css?v={V}"><link rel="stylesheet" href="assets/css/parish-scroll.css?v={V}"></head><body>
 {header(fname)}
 <main id="main">
 {body}
@@ -143,13 +143,13 @@ hook_words = ''.join(f'<span class="hk3-word{" on" if i == 0 else ""}" data-i="{
 hook_dots = ''.join(f'<li><button type="button" class="hk3-dot{" on" if i == 0 else ""}" data-i="{i}" aria-label="{w}"></button></li>' for i, (w, _, _) in enumerate(HOOK))
 CHEV_L = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
 CHEV_R = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
-hook_html = f"""<section class="hk3" id="hook" aria-label="I love being Catholic because of…">
-<div class="hk3-stage">
-<h2 class="hk3-h"><span class="hk3-lead"><img class="hk3-heart" src="assets/img/sacred-heart-color-sq.png" alt="" width="120" height="120">I love being Catholic because of</span><span class="hk3-words" aria-live="polite">{hook_words}</span></h2>
-<div class="hk3-view"><div class="hk3-ring">{hook_cards}</div></div>
-<div class="hk3-ctrl"><ol class="hk3-dots">{hook_dots}</ol></div>
-<a class="hk3-hint" href="#intro">Scroll to turn<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-</div></section>"""
+hook_html = """<div class="ps" id="hook"><a class="ps-skip" href="#ps-after">Skip animation</a>
+<section id="ps-journey" aria-label="Scroll through six expressions of Catholic faith"><div class="ps-sticky"><div class="ps-frame"><div class="ps-heading"><p id="ps-above-all" hidden>Above all,</p><div class="ps-kicker"><span id="ps-heart-start" aria-hidden="true"></span><p>I love being <strong class="ps-catholic-word">Catholic</strong> because of</p></div><h2 class="ps-title" id="ps-title">the Magisterium and the Deposit of Faith</h2></div>
+<img class="ps-church" src="assets/img/parish/church.webp" alt="Warm stone Catholic parish church with stained glass, crucifix and a cleared sanctuary" width="1672" height="941" decoding="async"><div id="ps-scenes"></div><div class="ps-loading" id="ps-loading">Preparing the parish scenes…</div></div>
+<div class="ps-under"><span id="ps-status" aria-live="polite">Scroll to begin</span><div class="ps-controls"><button type="button" id="ps-previous" aria-label="Previous animation stage">Previous</button><button type="button" id="ps-play" aria-pressed="false">Play preview</button><button type="button" id="ps-next" aria-label="Next animation stage">Next</button></div><span id="ps-count">01 / 06</span></div><nav id="ps-chapters" aria-label="Jump to a scene"></nav><div class="ps-track" aria-hidden="true"><span id="ps-progress"></span></div></div></section>
+<section id="ps-after" class="ps-after"><div class="ps-closing-heart" aria-label="Sacred Heart of Jesus"><div class="ps-heart-beat"><span class="ps-aura"></span><span class="ps-flame-glow"></span><img src="HEART" alt="Sacred Heart of Jesus" width="600" height="600"><img class="ps-flame-light" src="HEART" alt="" width="600" height="600"></div></div><p class="ps-small">One heart, a living faith.</p><h2 class="ps-close-h">A faith that lives<br>in all of us.</h2><button type="button" id="ps-replay">Experience it again</button></section>
+<noscript><p>The five themes are the Magisterium and the Deposit of Faith, Sacred Scripture, the Catechism, the Sacraments, and the Smells and Bells.</p></noscript>
+<div id="ps-heart" aria-hidden="true"><div class="ps-heart-beat"><span class="ps-aura"></span><span class="ps-flame-glow"></span><img src="HEART" alt="" width="600" height="600"><img class="ps-flame-light" src="HEART" alt="" width="600" height="600"></div></div></div>""".replace('HEART', 'assets/img/parish/heart.webp')
 home = f'''
 {hook_html}
 <section class="hero" id="intro"><div class="blob a"></div><div class="blob b"></div><div class="wrap">

@@ -77,7 +77,7 @@
     var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
     if (toTop) toTop.classList.toggle('show', y > 700); if (toNext) toNext.classList.toggle('show', y > 300); if (toPrev) toPrev.classList.toggle('show', y > 300);
-    if (header && !(nav && nav.classList.contains('open'))) header.classList.toggle('hide', y > lastY && y > 260);
+    if (header && !(nav && nav.classList.contains('open'))) header.classList.toggle('hide', y > lastY && y > 260 && !document.getElementById('ps-journey'));
     lastY = y;
     if (!reduce) $$('[data-parallax]').forEach(function (el) { var r = el.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) el.style.setProperty('--py', (y * 0.16).toFixed(1) + 'px'); });
     updatePath(); ticking = false;
@@ -123,77 +123,113 @@
     var cm = $('[data-checks-meter]'); if (cm) { var all = $$('.checks input'), c = all.filter(function (i) { return i.checked; }).length; $('.bar-meter', cm).style.setProperty('--w', c / all.length * 100 + '%'); $('.mtxt', cm).textContent = c + ' of ' + all.length + ' ready'; }
   }
 
-  /* ---- Landing-page hook: auto-playing horizontal 3D carousel (coverflow, loops) ---- */
+  /* ---- Landing-page hook: parish scroll journey (one Sacred Heart through six scenes) ---- */
   var hookCleanup = null;
   function initHook() {
     if (hookCleanup) { hookCleanup(); hookCleanup = null; }
-    var hook = $('#hook');
-    if (!hook || reduce || /[?&]edit=1/.test(location.search)) return;
-    var view = $('.hk3-view', hook), ring = $('.hk3-ring', hook), cards = $$('.hk3-card', hook), words = $$('.hk3-word', hook), dots = $$('.hk3-dot', hook), arrows = $$('.hk3-arrow', hook);
-    var N = cards.length; if (!ring || N < 2) return;
-    var DWELL = 4500, MOVE = 950;                 /* each photo stays ~4.5 s; the turn takes ~1 s */
-    hook.classList.add('hk3--3d');
-    var heart = $('.hk3-heart', hook);
-    var pos = 0, cur = -1, anim = 0, timer = 0, paused = false, visible = true, alive = true;
-    function wrap(d) { d = ((d % N) + N) % N; return d > N / 2 ? d - N : d; }
-    function render() {
-      var cw = ring.offsetWidth;
-      cards.forEach(function (c, i) {
-        var dx = wrap(i - pos), ad = Math.abs(dx), sgn = dx < 0 ? -1 : 1;
-        var x = sgn * (Math.min(ad, 1) * 0.66 + Math.max(0, ad - 1) * 0.3) * cw;
-        var z = -Math.min(ad, 2.2) * 0.38 * cw, ry = -sgn * Math.min(ad, 1) * 40, sc = 1 - Math.min(ad, 1) * 0.12;
-        c.style.transform = 'translateX(' + x.toFixed(1) + 'px) translateZ(' + z.toFixed(1) + 'px) rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
-        c.style.zIndex = String(100 - Math.round(ad * 10));
-        c.style.opacity = Math.max(0, 1 - ad * 1.8).toFixed(3);   /* only the front photo is visible; others fade out as they turn away */
-      });
-      var a = ((Math.round(pos) % N) + N) % N;
-      if (a !== cur) {
-        cur = a;
-        words.forEach(function (w, i) { w.classList.toggle('on', i === a); });
-        cards.forEach(function (c, i) { c.classList.toggle('on', i === a); });
-        if (heart) { heart.classList.remove('beat'); void heart.offsetWidth; heart.classList.add('beat'); }
-        dots.forEach(function (d, i) { d.classList.toggle('on', i === a); d.setAttribute('aria-current', i === a ? 'true' : 'false'); });
-      }
-    }
-    function schedule() { clearTimeout(timer); if (paused || !visible || document.hidden) return; timer = setTimeout(function () { to(Math.round(pos) + 1); }, DWELL); }
-    function to(target) {
-      cancelAnimationFrame(anim); clearTimeout(timer);
-      var from = pos, t0 = performance.now();
-      (function step(now) {
-        if (!alive) return;
-        var t = Math.min(1, (now - t0) / MOVE), c1 = 1.25, c3 = c1 + 1, e = 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);   /* ease-out with a small overshoot */
-        pos = from + (target - from) * e; render();
-        if (t < 1) anim = requestAnimationFrame(step); else { pos = target; render(); schedule(); }
-      })(t0);
-    }
-    function goIndex(i) { var d = wrap(i - pos); to(Math.round(pos + d)); }
-    arrows.forEach(function (b) { b.addEventListener('click', function () { to(Math.round(pos) + (+b.getAttribute('data-dir'))); }); });
-    dots.forEach(function (d) { d.addEventListener('click', function () { goIndex(+d.getAttribute('data-i')); }); });
-    cards.forEach(function (c, i) { c.addEventListener('click', function () { if (i !== cur) goIndex(i); }); });
-    /* swipe */
-    var sx = null;
-    view.addEventListener('pointerdown', function (e) { sx = e.clientX; }, { passive: true });
-    view.addEventListener('pointerup', function (e) { if (sx == null) return; var d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) to(Math.round(pos) + (d < 0 ? 1 : -1)); }, { passive: true });
-    /* pause on hover / keyboard focus, when off screen, or when the tab is hidden */
-    function setPaused(v) { paused = v; hook.classList.toggle('paused', v); if (v) clearTimeout(timer); else schedule(); }
-    var hov = false, kbd = false;   /* hov = pointer is over a photo; kbd = keyboard focus is on the dots */
-    function sync() { setPaused(hov || kbd); }
-    cards.forEach(function (c) {
-      c.addEventListener('mouseenter', function () { hov = true; sync(); });
-      c.addEventListener('mouseleave', function () { hov = false; sync(); });
+    var root = document.getElementById('hook');
+    if (!root || !root.classList.contains('ps')) return;
+    var q = function (s) { return root.querySelector(s); };
+    var scenes = [
+      { key: 'pope', title: 'the Magisterium and the Deposit of Faith', short: 'Magisterium', heart: [55.2, 52.0], heartSize: 132, focus: 50, alt: 'Pope Leo teaching parishioners from beside his cathedral chair' },
+      { key: 'reader', title: 'Sacred Scripture', short: 'Sacred Scripture', heart: [42.5, 42.0], heartSize: 114, focus: 40, alt: 'A lay minister reading from the ambo with the priest and congregation listening' },
+      { key: 'nun', title: 'the Catechism', short: 'Catechism', heart: [49.8, 49.2], heartSize: 132, focus: 45, alt: 'A sister teaching catechism to six children' },
+      { key: 'priest', title: 'the Sacraments', short: 'Sacraments', heart: [48.1, 48.7], heartSize: 120, focus: 43, alt: 'A priest elevating the host at Mass with the congregation in prayer' },
+      { key: 'server', title: 'the Smells and Bells', short: 'Smells & Bells', heart: [44.1, 41.4], heartSize: 120, focus: 41, alt: 'An altar server carrying incense, followed by the crossbearer and parish procession' },
+      { key: 'jesus', title: 'Jesus Christ', short: 'Above all · Jesus Christ', heart: [53.2, 43.2], heartSize: 130, focus: 49, alt: 'Jesus Christ welcoming the people gathered before him' }
+    ];
+    var LAST = scenes.length - 1, TOTAL = scenes.length * 3, IMG = 'assets/img/parish/';
+    var journey = q('#ps-journey'), heart = q('#ps-heart'), frameEl = q('.ps-frame'), heading = q('.ps-heading'), title = q('#ps-title');
+    var clamp = function (v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); };
+    var smooth = function (v) { v = clamp(v); return v * v * (3 - 2 * v); };
+    var lerp = function (a, b, t) { return a + (b - a) * t; };
+    var alive = true, current = -1, queued = false, playing = false, raf = 0, last = 0;
+    var sceneBox = q('#ps-scenes'), chapters = q('#ps-chapters');
+    sceneBox.innerHTML = ''; chapters.innerHTML = '';
+    var images = scenes.map(function (sc, i) {
+      var im = new Image(); im.className = 'ps-scene'; im.src = IMG + sc.key + '.webp'; im.alt = sc.alt; im.decoding = 'async'; sceneBox.appendChild(im);
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = sc.short; b.onclick = function () { stop(); go(i * 3 + .55); }; chapters.appendChild(b);
+      return im;
     });
-    hook.addEventListener('keyup', function (e) { if (e.key === 'Tab') { kbd = hook.contains(document.activeElement); sync(); } });
-    hook.addEventListener('focusout', function (e) { if (!hook.contains(e.relatedTarget)) { kbd = false; sync(); } });
-    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (en) {
-      visible = en[0].intersectionRatio > 0.35; document.documentElement.classList.toggle('in-hook', en[0].intersectionRatio > 0.6);
-      if (visible) schedule(); else clearTimeout(timer);
-    }, { threshold: [0, 0.35, 0.6, 1] }) : null;
-    if (io) io.observe(hook);
-    function onVis() { if (document.hidden) clearTimeout(timer); else schedule(); }
-    document.addEventListener('visibilitychange', onVis);
-    window.addEventListener('resize', render);
-    render(); schedule();
-    hookCleanup = function () { alive = false; cancelAnimationFrame(anim); clearTimeout(timer); if (io) io.disconnect(); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('resize', render); document.documentElement.classList.remove('in-hook'); };
+    var hand = new Image(); hand.src = IMG + 'jesus.webp'; hand.className = 'ps-jesus-hand-occluder'; hand.alt = ''; hand.setAttribute('aria-hidden', 'true'); root.appendChild(hand);
+    function position() { var r = journey.getBoundingClientRect(); return clamp(-r.top / Math.max(1, journey.offsetHeight - innerHeight)) * TOTAL; }
+    function jTop() { return journey.getBoundingClientRect().top + scrollY; }
+    function sceneState(p, j) {
+      var enter = j === 0 ? 1 : smooth((p - (j * 3 - .9)) / 1.2);
+      var exit = j === LAST ? 0 : smooth((p - ((j + 1) * 3 - .9)) / 1.2);
+      return { opacity: enter * (1 - exit), y: reduce ? 0 : (1 - enter) * 16 - exit * 16 };
+    }
+    function render() {
+      queued = false; if (!alive) return;
+      var p = position();
+      var active = Math.min(LAST, Math.max(0, Math.floor((p + .3) / 3)));
+      var states = images.map(function (im, j) { var st = sceneState(p, j); im.style.opacity = st.opacity; im.setAttribute('aria-hidden', j !== active ? 'true' : 'false'); return st; });
+      if (active !== current) {
+        current = active; title.textContent = scenes[active].title;
+        heading.classList.toggle('ps-above-all', active === LAST); q('#ps-above-all').hidden = active !== LAST;
+        q('#ps-count').textContent = '0' + (active + 1) + ' / 06';
+        Array.prototype.forEach.call(chapters.children, function (b, j) { if (j === active) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      }
+      var box = frameEl.getBoundingClientRect(), ratio = 1672 / 941;
+      title.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(title).fontSize);
+      while (heading.offsetHeight > box.height * .25 && size > 23) { size -= 1; title.style.fontSize = size + 'px'; }
+      var portrait = box.width < 600 && box.height > box.width;
+      var fgTop = Math.ceil(box.height * (portrait ? .23 : .20));
+      frameEl.style.setProperty('--foreground-top', fgTop + 'px');
+      var planeH = Math.max(1, box.height - fgTop);
+      var rW = Math.max(box.width, planeH * ratio), rH = rW / ratio;
+      var left = function (j) { return portrait ? box.width / 2 - scenes[j].focus / 100 * rW : (box.width - rW) / 2; };
+      images.forEach(function (im, j) { im.style.width = rW + 'px'; im.style.height = rH + 'px'; im.style.left = left(j) + 'px'; im.style.top = '0px'; im.style.transform = 'translateY(' + (states[j].y / 100 * planeH) + 'px)'; });
+      var anchor = function (j) { return { x: box.left + scenes[j].heart[0] / 100 * rW + left(j), y: box.top + scenes[j].heart[1] / 100 * rH + fgTop + states[j].y / 100 * planeH }; };
+      var from = Math.min(LAST, Math.floor(p / 3)), t = 0;
+      for (var j = 0; j < LAST; j++) { var s0 = (j + 1) * 3 - .9; if (p >= s0 && p <= s0 + 1.2) { from = j; t = smooth((p - s0) / 1.2); break; } }
+      var to = Math.min(LAST, from + 1), a = anchor(from), b = anchor(to);
+      var x = lerp(a.x, b.x, t), y = lerp(a.y, b.y, t);
+      var hs = lerp(scenes[from].heartSize, scenes[to].heartSize, t) * rW / 1672;
+      if (p < 1.05) {
+        var r = q('#ps-heart-start').getBoundingClientRect(), o = { x: r.left + r.width / 2, y: r.top + r.height * .65, size: r.width * 1.8 }, tg = anchor(0), u = smooth(p / 1.05);
+        x = lerp(o.x, tg.x, u); y = lerp(o.y, tg.y, u); hs = lerp(o.size, scenes[0].heartSize * rW / 1672, u);
+      }
+      hand.style.width = rW + 'px'; hand.style.height = rH + 'px'; hand.style.left = (box.left + left(LAST)) + 'px'; hand.style.top = (box.top + fgTop + states[LAST].y / 100 * planeH) + 'px'; hand.style.opacity = states[LAST].opacity;
+      /* the travelling heart only shows while the journey is on screen */
+      var jr = journey.getBoundingClientRect(), on = jr.bottom > innerHeight * .5 && jr.top < innerHeight;
+      heart.style.left = x + 'px'; heart.style.top = y + 'px'; heart.style.setProperty('--heart-size', hs + 'px');
+      heart.style.opacity = on ? 1 : 0; hand.style.visibility = on ? '' : 'hidden';
+      heart.style.scale = String(1 + Math.sin(t * Math.PI) * .08);
+      q('#ps-progress').style.width = (p / TOTAL * 100) + '%';
+      var label = p < 1.05 ? 'Follow the heart into our parish' : (t > 0 && t < 1 ? 'One heart, carried into the next scene.' : 'One heart. A living faith.');
+      var st = q('#ps-status'); if (st.textContent !== label) st.textContent = label;
+      document.documentElement.classList.toggle('in-hook', jr.top <= 1 && jr.bottom >= innerHeight - 1);
+    }
+    function schedule() { if (!queued) { queued = true; requestAnimationFrame(render); } }
+    function go(p) { scrollTo({ top: jTop() + clamp(p / TOTAL) * (journey.offsetHeight - innerHeight), behavior: reduce ? 'auto' : 'smooth' }); }
+    function stop() { playing = false; cancelAnimationFrame(raf); var b = q('#ps-play'); b.textContent = 'Play preview'; b.setAttribute('aria-pressed', 'false'); }
+    function tick(now) {
+      if (!playing || !alive) return; if (!last) last = now;
+      var dt = Math.min(now - last, 60); last = now; var p = position() + dt / 4200;
+      if (p >= TOTAL) { scrollTo({ top: q('#ps-after').getBoundingClientRect().top + scrollY, behavior: reduce ? 'auto' : 'smooth' }); stop(); return; }
+      scrollTo({ top: jTop() + p / TOTAL * (journey.offsetHeight - innerHeight), behavior: 'auto' }); raf = requestAnimationFrame(tick);
+    }
+    q('#ps-play').onclick = function () { if (playing) { stop(); return; } if (position() > TOTAL - .1) go(0); playing = true; last = 0; this.textContent = 'Pause preview'; this.setAttribute('aria-pressed', 'true'); raf = requestAnimationFrame(tick); };
+    var stops = []; scenes.forEach(function (_, i) { stops.push(i * 3 + .55, i * 3 + 1.65, i * 3 + 2.65); });
+    q('#ps-next').onclick = function () { stop(); var pos = position(), tgt = stops.filter(function (s) { return s > pos + .12; })[0]; if (tgt === undefined) scrollTo({ top: q('#ps-after').getBoundingClientRect().top + scrollY, behavior: 'smooth' }); else go(tgt); };
+    q('#ps-previous').onclick = function () { stop(); var pos = position(), tgt = stops.filter(function (s) { return s < pos - .12; }).pop(); go(tgt === undefined ? 0 : tgt); };
+    q('#ps-replay').onclick = function () { stop(); go(0); };
+    function onUser() { if (playing) stop(); }
+    addEventListener('scroll', schedule, { passive: true }); addEventListener('resize', schedule);
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ty) { addEventListener(ty, onUser, { passive: true }); });
+    Promise.all(images.map(function (im) { return im.decode().catch(function () { im.dataset.error = 'true'; }); })).then(function () {
+      if (!alive) return; var ld = q('#ps-loading');
+      if (images.some(function (im) { return im.dataset.error; })) ld.textContent = 'Some scene images could not load. Please reload the page.'; else ld.hidden = true;
+      render();
+    });
+    render();
+    hookCleanup = function () {
+      alive = false; stop(); removeEventListener('scroll', schedule); removeEventListener('resize', schedule);
+      ['wheel', 'touchstart', 'keydown'].forEach(function (ty) { removeEventListener(ty, onUser); });
+      if (hand.parentNode) hand.parentNode.removeChild(hand); document.documentElement.classList.remove('in-hook');
+    };
   }
 
   function initPage() {
