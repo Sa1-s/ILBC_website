@@ -210,9 +210,11 @@
       var gTop = heading.offsetTop + heading.offsetHeight + (portrait ? 8 : 14), pad = portrait ? 14 : Math.max(24, W * .035);
       var Aw = W - pad * 2, Ah = Math.max(120, H - gTop - pad - (portrait ? 6 : 10));
       var maxZ = 0, hs = [], intro = 0;
+      cards.forEach(function (c, j) { maxZ = Math.max(maxZ, zoomOf(p, j)); });
       cards.forEach(function (c, j) {
-        var z = zoomOf(p, j); if (z > maxZ) maxZ = z;
-        var k = reduce ? 1 : clamp((now - t0 - 250 - j * 110) / 900); if (k < 1) intro = 1;
+        var z = zoomOf(p, j);
+        /* the open scene never plays the drop-in, so nothing shows behind it */
+        var k = (reduce || z > .001) ? 1 : clamp((now - t0 - 250 - j * 110) / 900); if (k < 1) intro = 1;
         var ki = back(k);
         /* tidy grid: 3 across (2 on phones), photos fill the space evenly */
         var cols = portrait ? 2 : 3, rows = Math.ceil(N / cols), gp = portrait ? 14 : Math.max(22, W * .022);
@@ -228,7 +230,7 @@
         var ox = clamp(w / 2 - hx * s, w - W * s, 0), oy = clamp(h / 2 - (hy - H * .06) * s, h - H * s, 0);
         var tf = 'translate(' + x.toFixed(2) + 'px,' + (y + dy).toFixed(2) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
         var ce = c.el.style;
-        ce.transform = tf; ce.width = w.toFixed(2) + 'px'; ce.height = h.toFixed(2) + 'px'; ce.opacity = clamp(k * 1.6);
+        ce.transform = tf; ce.width = w.toFixed(2) + 'px'; ce.height = h.toFixed(2) + 'px'; ce.opacity = clamp(k * 1.6); ce.visibility = (maxZ > .995 && z < .995) ? 'hidden' : '';
         ce.zIndex = z > .001 ? 20 : (j === active ? 3 : 1);
         var bw = (portrait ? 5 : 8) * (1 - z), glow = j === active && z < .999 ? ',0 0 0 ' + (bw + 3).toFixed(1) + 'px #db980d' : '';
         ce.boxShadow = '0 0 0 ' + bw.toFixed(1) + 'px #fff' + glow + ',0 ' + (18 * (1 - z)).toFixed(1) + 'px ' + (40 * (1 - z)).toFixed(1) + 'px rgba(73,30,20,' + (.28 * (1 - z)).toFixed(3) + ')';
