@@ -220,7 +220,6 @@
       setTimeout(function () { scrollTo({ top: y, behavior: 'instant' }); cur = null; render(); requestAnimationFrame(function () { root.classList.remove('ps-jumping'); }); }, reduce ? 0 : 220);
     }
     window.ILBC_jump = jump;
-    q('#ps-replay').onclick = function () { jump(jTop()); };
     addEventListener('scroll', schedule, { passive: true }); addEventListener('resize', schedule);
     Promise.all(loads.map(function (im) { return im.decode().catch(function () { im.dataset.error = 'true'; }); })).then(function () {
       if (!alive) return; var ld = q('#ps-loading');

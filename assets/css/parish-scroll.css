@@ -277,3 +277,5 @@ html.in-hook .jbtn,html.in-hook .jpanel{opacity:0!important;pointer-events:none!
 /* Round 59: less scrolling between scenes */
 .ps #ps-journey{height:1150vh}
 @media(max-width:700px){.ps #ps-journey{height:1100vh}}
+.ps .ps-after{padding-top:clamp(44px,7vw,90px)}
+.ps .ps-after{min-height:0!important;padding:clamp(48px,7vw,88px) 20px!important}
