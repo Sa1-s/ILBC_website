@@ -274,3 +274,6 @@ html.in-hook .jbtn,html.in-hook .jpanel{opacity:0!important;pointer-events:none!
 .ps .ps-title{font-size:clamp(30px,5vw,74px);line-height:1.04;letter-spacing:-1.3px}
 @media(max-width:700px){.ps .ps-title{font-size:clamp(28px,7.5vw,42px);letter-spacing:-.8px}}
 .ps .ps-pre{font-family:Georgia,"Times New Roman",serif}
+/* Round 59: less scrolling between scenes */
+.ps #ps-journey{height:1150vh}
+@media(max-width:700px){.ps #ps-journey{height:1100vh}}
