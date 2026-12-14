@@ -13,7 +13,7 @@ ADMIN_HASH="c1a9787e3fb4c58d62d22891480cf4c6bd731cc79625007f88a30e666b8ae474"   
 echo "Project: $PROJECT   Region: $REGION"
 
 echo "1/4 Turning on the services the helper needs (first time can take a minute)…"
-gcloud services enable cloudfunctions.googleapis.com run.googleapis.com cloudbuild.googleapis.com \
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com \
   artifactregistry.googleapis.com secretmanager.googleapis.com --project "$PROJECT"
 
 echo "2/4 Storing secrets…"
@@ -41,13 +41,12 @@ for S in ilbc-github-token ilbc-session-key; do
     --role=roles/secretmanager.secretAccessor --project "$PROJECT" >/dev/null
 done
 
-echo "4/4 Deploying the helper…"
-gcloud functions deploy "$NAME" --gen2 --runtime=nodejs20 --region="$REGION" --source=. \
-  --entry-point=api --trigger-http --allow-unauthenticated --memory=256Mi --max-instances=3 \
+echo "4/4 Deploying the helper to Cloud Run (builds first, about 3–5 minutes)…"
+gcloud run deploy "$NAME" --source=. --region="$REGION" --allow-unauthenticated --memory=256Mi --max-instances=3 --quiet \
   --set-secrets="GITHUB_TOKEN=ilbc-github-token:latest,SESSION_KEY=ilbc-session-key:latest" \
   --set-env-vars="^|^REPO=$REPO|ALLOWED_ORIGINS=$ORIGINS|ADMIN_HASH=$ADMIN_HASH" --project "$PROJECT"
 
-URL=$(gcloud functions describe "$NAME" --gen2 --region="$REGION" --project "$PROJECT" --format='value(serviceConfig.uri)')
+URL=$(gcloud run services describe "$NAME" --region="$REGION" --project "$PROJECT" --format='value(status.url)')
 echo
 echo "Done. Helper address:"
 echo "   $URL"

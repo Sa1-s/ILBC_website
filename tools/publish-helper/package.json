@@ -3,6 +3,13 @@
   "version": "1.0.0",
   "description": "Publishes admin-panel changes for the I Love Being Catholic site, so editors never need a GitHub key.",
   "main": "index.js",
-  "engines": { "node": ">=20" },
-  "dependencies": { "@google-cloud/functions-framework": "^3.4.0" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@google-cloud/functions-framework": "^3.4.0"
+  },
+  "scripts": {
+    "start": "functions-framework --target=api"
+  }
 }
