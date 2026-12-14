@@ -5,15 +5,19 @@
    - Publish writes content/content.json, any uploaded images, and the updated pages to the
      GitHub repository in ONE commit, using the editor's own GitHub token. GitHub Pages then
      redeploys the site (usually within a minute or two).
-   - The sign-in only keeps the panel private on this device. The GitHub token is what actually
-     authorises changes, so only people with write access to the repository can publish. */
+   - With HELPER set, sign-in is checked by the publish helper on Google Cloud, which holds the
+     GitHub token and makes the commit; editors never see a token. Without it, each editor adds
+     their own GitHub token in Settings. */
 (function () {
   'use strict';
 
   var REPO = 'Sa1-s/ILBC_website', BRANCH = 'main';
   var CONTENT_PATH = 'content/content.json', MANIFEST_PATH = 'assets/img/manifest.json', UPLOAD_DIR = 'assets/img/uploads/';
   var CRED_HASH = 'c1a9787e3fb4c58d62d22891480cf4c6bd731cc79625007f88a30e666b8ae474'; /* sha256(lowercase email + '|' + password) */
-  var K_SESSION = 'ilbc-admin-session', K_TOKEN = 'ilbc-gh-token', K_DRAFT = 'ilbc-admin-draft';
+  var K_SESSION = 'ilbc-admin-session', K_TOKEN = 'ilbc-gh-token', K_DRAFT = 'ilbc-admin-draft', K_HSESS = 'ilbc-helper-session';
+  /* Publish helper (Google Cloud). When set, sign-in and publishing go through it and nobody needs a GitHub token.
+     Leave empty to use the per-editor token in Settings instead. */
+  var HELPER = '';
   var PAGES = [
     { f: 'index.html', name: 'Home' }, { f: 'invitation.html', name: 'Welcome' }, { f: 'settings.html', name: 'Formats' },
     { f: 'units.html', name: 'Lessons' }, { f: 'resources.html', name: 'Library' }, { f: 'beginning.html', name: 'Pathway' },
@@ -154,12 +158,18 @@
   }
 
   /* ---------------- GitHub ---------------- */
-  function token() { return store(K_TOKEN) || ''; }
+  function token() { return HELPER ? (store(K_HSESS, undefined, true) || '') : (store(K_TOKEN) || ''); }
   async function gh(path, opts) {
     opts = opts || {};
     var headers = Object.assign({ Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }, opts.headers || {});
-    if (token()) headers.Authorization = 'Bearer ' + token();
-    var r = await fetch('https://api.github.com' + path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
+    var r;
+    if (HELPER) {
+      r = await fetch(HELPER + '/gh', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-ILBC-Session': token() }, body: JSON.stringify({ path: path, method: opts.method || 'GET', body: opts.body, accept: headers.Accept }) });
+      if (r.status === 401) { store(K_SESSION, null, true); store(K_HSESS, null, true); toast('Your session ended. Please sign in again — your draft is kept.', 'bad'); setTimeout(function () { location.reload(); }, 1800); }
+    } else {
+      if (token()) headers.Authorization = 'Bearer ' + token();
+      r = await fetch('https://api.github.com' + path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
+    }
     if (!r.ok) { var msg = r.status + ''; try { msg += ' ' + (await r.json()).message; } catch (e) {} var err = new Error(msg); err.status = r.status; throw err; }
     return opts.raw ? r.text() : r.json();
   }
@@ -167,7 +177,7 @@
   function b64utf8(s) { return btoa(unescape(encodeURIComponent(s))); }
 
   async function publish() {
-    if (!token()) { toast('Add your GitHub token in Settings before publishing.', 'bad'); location.hash = '#settings'; return; }
+    if (!token()) { if (HELPER) { toast('Please sign in again before publishing.', 'bad'); return; } toast('Add your GitHub token in Settings before publishing.', 'bad'); location.hash = '#settings'; return; }
     var btn = $('#publishBtn'); btn.disabled = true; btn.textContent = 'Publishing…';
     try {
       /* 1. merge the draft onto what is published now (fetched fresh from GitHub) */
@@ -387,6 +397,7 @@
 
   function viewSettings() {
     crumb('Settings');
+    if (HELPER) { viewSettingsHelper(); return; }
     var has = !!token();
     view.innerHTML = '<div class="v-head"><div><h1>Settings</h1><p>Publishing connection for this device.</p></div></div>' +
       '<div class="set">' +
@@ -412,6 +423,21 @@
       catch (e) { st.textContent = 'GitHub rejected this token (' + e.message + ').'; st.className = 'status bad'; }
     });
     var fg = $('#tokForget'); if (fg) fg.addEventListener('click', function () { store(K_TOKEN, null); viewSettings(); toast('Token removed from this device.'); });
+  }
+
+  function viewSettingsHelper() {
+    view.innerHTML = '<div class="v-head"><div><h1>Settings</h1><p>Publishing connection.</p></div></div>' +
+      '<div class="set">' +
+      '<div class="card"><h3>Publishing</h3><p class="muted">This admin publishes through the parish publishing service. No GitHub account or token is needed — signing in is enough.</p>' +
+      '<div class="actions"><button class="btn primary sm" id="hTest">Test connection</button><span class="status" id="hStatus"></span></div>' +
+      '<p class="muted small">Published changes appear on the live site within one to two minutes. You stay signed in for up to 12 hours.</p></div>' +
+      '<div class="card"><h3>Draft on this device</h3><p class="muted">Unpublished edits are kept in this browser until you publish or discard them.</p><div class="actions"><span class="tag ' + (pendingCount() ? 'warn' : '') + '">' + pendingCount() + ' unpublished</span></div></div>' +
+      '</div>';
+    $('#hTest').addEventListener('click', async function () {
+      var st = $('#hStatus'); st.textContent = 'Testing…'; st.className = 'status';
+      try { var r = await gh('/repos/' + REPO); var ok = r.permissions && (r.permissions.push || r.permissions.admin); st.textContent = ok ? '✓ Connected — ready to publish.' : 'Connected, but publishing is not allowed. Ask the site developer to check the helper’s GitHub token.'; st.className = 'status ' + (ok ? 'ok' : 'bad'); }
+      catch (e) { st.textContent = 'Could not reach the publishing service (' + e.message + ').'; st.className = 'status bad'; }
+    });
   }
 
   /* ---------------- page editor ---------------- */
@@ -566,11 +592,20 @@
   $('#loginForm').addEventListener('submit', async function (e) {
     e.preventDefault(); var err = $('#lgErr');
     if (Date.now() < lockUntil) { err.textContent = 'Too many attempts. Try again in a minute.'; return; }
+    if (HELPER) {
+      try {
+        var lr = await fetch(HELPER + '/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('#lgEmail').value, password: $('#lgPass').value }) });
+        var lj = await lr.json().catch(function () { return {}; });
+        if (lr.ok && lj.session) { store(K_HSESS, lj.session, true); store(K_SESSION, '1', true); boot(); }
+        else { err.textContent = lj.message || 'That email and password do not match.'; $('#lgPass').value = ''; }
+      } catch (x) { err.textContent = 'Could not reach the sign-in service. Check your internet connection and try again.'; }
+      return;
+    }
     var h = await sha256($('#lgEmail').value.trim().toLowerCase() + '|' + $('#lgPass').value);
     if (h === CRED_HASH) { store(K_SESSION, '1', true); fails = 0; boot(); }
     else { fails++; if (fails >= 5) { lockUntil = Date.now() + 60000; fails = 0; } err.textContent = 'That email and password do not match.'; $('#lgPass').value = ''; }
   });
-  $('#signOut').addEventListener('click', function (e) { e.preventDefault(); store(K_SESSION, null, true); location.hash = ''; location.reload(); });
+  $('#signOut').addEventListener('click', function (e) { e.preventDefault(); store(K_SESSION, null, true); store(K_HSESS, null, true); location.hash = ''; location.reload(); });
   $('#publishBtn').addEventListener('click', function () { if (confirm('Publish ' + pendingCount() + ' change(s) to the live website?')) publish(); });
   $('#discardBtn').addEventListener('click', function () { if (!confirm('Discard all unpublished changes?')) return; draft = blankDraft(); saveDraft(); render(); toast('Unpublished changes discarded.'); });
   $('#sideToggle').addEventListener('click', function () { $('#app').classList.toggle('nav-open'); });
