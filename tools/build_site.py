@@ -52,12 +52,12 @@ def footer():
 <p>Five connected units. One welcoming invitation.</p>
 <div class="foot-ico"><a href="mailto:liguori@liguori.org" aria-label="Email Liguori Publications">{I_MAIL}</a><a href="tel:+18003259521" aria-label="Call Liguori Publications">{I_PHONE}</a><a href="https://www.liguori.org" target="_blank" rel="noopener" aria-label="Visit liguori.org">{I_GLOBE}</a></div></div>
 <div><h4>Explore</h4><ul class="foot-list">{links}</ul></div>
-<div><h4>Publisher</h4><img class="lg" src="assets/img/liguori-logo.png" alt="Liguori Publications, A Redemptorist Ministry" width="200" height="94"></div>
 <div><h4>Contact</h4><ul class="foot-contact">
 <li>{I_PIN}<span>200 Liguori Drive, Liguori, MO 63057</span></li>
 <li>{I_PHONE}<a href="tel:+18003259521">800-325-9521</a></li>
 <li>{I_MAIL}<a href="mailto:liguori@liguori.org">liguori@liguori.org</a></li>
 <li>{I_GLOBE}<a href="https://www.liguori.org" target="_blank" rel="noopener">liguori.org</a></li></ul></div>
+<div class="foot-pub"><h4>Publisher</h4><img class="lg" src="assets/img/liguori-logo.png" alt="Liguori Publications, A Redemptorist Ministry" width="200" height="94"></div>
 </div>
 <div class="foot-bar"><div class="wrap">
 <div class="fb-left"><span class="copy">&copy; I Love Being Catholic</span><button type="button" class="cookie-manage">Manage cookies</button><a class="ed-lock" href="admin/" aria-label="Site admin sign in" title="Site admin"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></a></div>

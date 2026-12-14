@@ -1827,3 +1827,6 @@ html.in-hook .to-top,html.in-hook .to-next,html.in-hook .to-prev{opacity:0!impor
 .cta img.s{border:0!important;border-radius:0!important;width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
 .brand img{border-radius:0!important;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
 .fb img{border-radius:0!important;object-fit:contain}
+
+/* Round 61: Publisher sits in the right corner of the footer */
+@media(min-width:1001px){.foot-grid{grid-template-columns:1fr 1.2fr 1.5fr auto!important}.foot-pub{justify-self:end;text-align:right}}
