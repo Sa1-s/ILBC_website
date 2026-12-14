@@ -143,7 +143,7 @@
     var WIDE = [[.17, .25, .26, -5], [.50, .22, .29, 3], [.83, .26, .26, 6], [.18, .77, .27, 4], [.51, .76, .26, -3], [.82, .76, .28, -6]];
     var TALL = [[.28, .15, .5, -4], [.72, .18, .48, 5], [.28, .5, .5, 3], [.72, .52, .5, -5], [.28, .85, .5, -3], [.72, .86, .48, 4]];
     var N = scenes.length, LAST = N - 1, LEAD = 1, SPAN = 3.6, ZIN = 1.1, HOLD_END = 2.3, ZOUT = 1.0;
-    var TOTAL = LEAD + LAST * SPAN + 2.6, IMG = 'assets/img/parish/', RATIO = 1672 / 941;
+    var TOTAL = LEAD + LAST * SPAN + 2.6, START = LEAD + HOLD_END - .5, IMG = 'assets/img/parish/', RATIO = 1672 / 941;
     var journey = q('#ps-journey'), heart = q('#ps-heart'), frameEl = q('.ps-frame'), heading = q('.ps-heading'), title = q('#ps-title');
     var hdr = document.querySelector('.header');
     var clamp = function (v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); };
@@ -170,7 +170,8 @@
     var occIn = document.createElement('div'); occIn.className = 'ps-card-in';
     var hand = mkImg(IMG + 'jesus.webp', 'ps-jesus-hand-occluder'); occIn.appendChild(hand); occ.appendChild(occIn); root.appendChild(occ);
 
-    function position() { var r = journey.getBoundingClientRect(); return clamp(-r.top / Math.max(1, journey.offsetHeight - innerHeight)) * TOTAL; }
+    /* the page opens already inside the first scene (zoomed in), so scrolling starts from there */
+    function position() { var r = journey.getBoundingClientRect(); return START + clamp(-r.top / Math.max(1, journey.offsetHeight - innerHeight)) * (TOTAL - START); }
     function jTop() { return journey.getBoundingClientRect().top + scrollY; }
     function zoomOf(p, j) {
       var b = LEAD + j * SPAN;
@@ -184,7 +185,7 @@
       if (cur === null || reduce || Math.abs(target - cur) > 4) cur = target; else cur += (target - cur) * 0.12;
       if (Math.abs(target - cur) < 0.002) cur = target; else more = true;
       var p = cur;
-      var idle = p < .25;
+      var idle = false;
       var active = idle ? -1 : Math.min(LAST, Math.max(0, Math.floor((p - LEAD + .4) / SPAN)));
       if (active !== current) {
         current = active;
@@ -274,7 +275,7 @@
         requestAnimationFrame(function () { root.classList.remove('ps-jumping'); });
       }, reduce ? 0 : 220);
     }
-    function jumpTo(pp) { jump(jTop() + clamp(pp / TOTAL) * (journey.offsetHeight - innerHeight)); }
+    function jumpTo(pp) { jump(jTop() + clamp((pp - START) / (TOTAL - START)) * (journey.offsetHeight - innerHeight)); }
     window.ILBC_jump = jump;
     q('#ps-replay').onclick = function () { jumpTo(0); };
     cards.forEach(function (c, j) { c.el.addEventListener('click', function () { jumpTo(LEAD + j * SPAN + ZIN + .3); }); });
