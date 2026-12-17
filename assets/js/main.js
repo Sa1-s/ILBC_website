@@ -147,8 +147,9 @@
       var ins = scenes.map(function (el, k) { return k === 0 ? 1 : smooth((p - (k - FADE)) / FADE); });
       scenes.forEach(function (el, k) {
         /* the arriving scene fades in on top; the leaving one fades out a little faster, so they never sit half-and-half */
+        /* the arriving scene fades in on top of the one leaving, which stays solid underneath: no pale wash in between */
         var next = k < LAST ? ins[k + 1] : 0;
-        var o = ins[k] * (1 - smooth(next * 1.5)), covered = k < LAST && next >= 1;
+        var o = ins[k], covered = k < LAST && next >= 1;
         el.style.opacity = o.toFixed(3);
         el.style.visibility = (o <= 0 || covered) ? 'hidden' : '';
         el.style.zIndex = k + 1;

@@ -1848,3 +1848,24 @@ html.in-hook .to-top,html.in-hook .to-next,html.in-hook .to-prev{opacity:0!impor
 .page-hero.ph2 .ph-img::after{display:none}
 .page-hero.ph2 h1,.page-hero.ph2 p{max-width:none!important}
 .page-hero.ph2 .ph-text .panel{max-width:none!important;width:100%!important;margin:0!important}
+
+/* ===== Round 65 ===== */
+/* page banners run edge to edge again: no white strips at the sides */
+.page-hero.ph2 .ph-img{width:100%!important;margin-inline:0!important}
+/* text beside a photo: photo and text column share the same height */
+.split{align-items:stretch!important}
+.split>.photo{align-self:stretch!important;height:auto!important;min-height:300px;aspect-ratio:auto!important;transform:none!important}
+.split>.photo img{width:100%!important;height:100%!important;object-fit:cover!important;aspect-ratio:auto!important}
+.split>div:not(.photo){display:flex;flex-direction:column;justify-content:center}
+@media(max-width:860px){.split>.photo{min-height:0!important;aspect-ratio:4/3!important}}
+/* photos arrive without a pale fade */
+.photo[data-reveal]{opacity:1!important}
+/* darker outlines on boxes: steps, library cards, five studies, get-started cards */
+.aims-flow .card,.res-card,.card.res-card,.study,.steps4 .card,.studies .study{border:1px solid #c9b3ac!important}
+/* the 60–75 minutes box: no faint outline */
+.time-pill,.time-pill+*,.glimpse .time-pill{border:0!important}
+.glimpse>div:has(.time-pill){border:0!important}
+/* rays behind the call-to-action heart: centred on the heart and staying centred while they turn */
+@keyframes spin-c{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.cta::before{top:86px!important;left:50%!important;animation:spin-c 120s linear infinite!important}
+@media(max-width:700px){.cta::before{top:70px!important}}

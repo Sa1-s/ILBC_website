@@ -316,3 +316,21 @@ html.in-hook .jbtn,html.in-hook .jpanel{opacity:0!important;pointer-events:none!
 .sc .sc-titles{margin-top:4px!important}
 .sc .sc-title{font-size:clamp(24px,2.9vw,42px)!important}
 @media(max-width:700px){.sc .sc-title{font-size:clamp(22px,6.4vw,32px)!important}.sc .sc-head{padding:calc(var(--hh) + 4px) 14px 8px!important}}
+/* Round 65: livelier opening scene: slow turning rays, gentle float and glow on the Sacred Heart, title rises in */
+.sc .sc-plain{position:relative;overflow:hidden}
+.sc .sc-plain::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,140vw);aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(rgba(184,134,11,.10) 0 1.5deg,transparent 1.5deg 9deg);-webkit-mask-image:radial-gradient(circle,#000 18%,transparent 62%);mask-image:radial-gradient(circle,#000 18%,transparent 62%);animation:spin-c 90s linear infinite}
+.sc .sc-plain::after{content:"";position:absolute;left:50%;top:50%;width:min(420px,70vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,206,120,.55),rgba(255,206,120,0) 65%);animation:sc-glow 4.5s ease-in-out infinite}
+.sc .sc-plain img{position:relative;z-index:1;animation:sc-float 6s ease-in-out infinite}
+@keyframes spin-c{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes sc-glow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes sc-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.sc .sc-title:first-child{animation:sc-rise 1s cubic-bezier(.2,.8,.2,1) both .15s}
+.sc .sc-kicker{animation:sc-rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sc-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.sc .sc-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#7a2235}
+.sc .sc-cue i{width:11px;height:11px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:sc-bob 1.6s ease-in-out infinite}
+@keyframes sc-bob{50%{transform:translateY(5px) rotate(45deg);opacity:.5}}
+@media(prefers-reduced-motion:reduce){.sc .sc-plain::before,.sc .sc-plain::after,.sc .sc-plain img,.sc .sc-cue i{animation:none}}
+/* the load-in rise runs on the whole title block, so the scroll fade on each title stays in control */
+.sc .sc-title:first-child{animation:none!important}
+.sc .sc-titles{animation:sc-rise 1s cubic-bezier(.2,.8,.2,1) both .15s}
