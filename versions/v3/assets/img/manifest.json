@@ -1,0 +1,96 @@
+{
+ "images": [
+  {
+   "src": "assets/img/baptism.jpg",
+   "bytes": 153721
+  },
+  {
+   "src": "assets/img/congregation.jpg",
+   "bytes": 205452
+  },
+  {
+   "src": "assets/img/discussion.jpg",
+   "bytes": 228305
+  },
+  {
+   "src": "assets/img/liguori-logo.png",
+   "bytes": 58510
+  },
+  {
+   "src": "assets/img/logo-lockup-black.png",
+   "bytes": 381961
+  },
+  {
+   "src": "assets/img/logo-lockup-color.png",
+   "bytes": 501462
+  },
+  {
+   "src": "assets/img/logo-lockup-white.png",
+   "bytes": 407516
+  },
+  {
+   "src": "assets/img/logo-wordmark-black.png",
+   "bytes": 282523
+  },
+  {
+   "src": "assets/img/logo-wordmark-color.png",
+   "bytes": 364064
+  },
+  {
+   "src": "assets/img/logo-wordmark-white.png",
+   "bytes": 301018
+  },
+  {
+   "src": "assets/img/prayer.jpg",
+   "bytes": 153494
+  },
+  {
+   "src": "assets/img/priest.jpg",
+   "bytes": 186531
+  },
+  {
+   "src": "assets/img/sacred-heart-black.png",
+   "bytes": 331489
+  },
+  {
+   "src": "assets/img/sacred-heart-color-sq.png",
+   "bytes": 107956
+  },
+  {
+   "src": "assets/img/sacred-heart-color.png",
+   "bytes": 402436
+  },
+  {
+   "src": "assets/img/sacred-heart-white-sq.png",
+   "bytes": 89828
+  },
+  {
+   "src": "assets/img/sacred-heart-white.png",
+   "bytes": 350315
+  },
+  {
+   "src": "assets/img/scripture.jpg",
+   "bytes": 212217
+  },
+  {
+   "src": "assets/img/seal-512.png",
+   "bytes": 411267
+  },
+  {
+   "src": "assets/img/seal.png",
+   "bytes": 262741
+  },
+  {
+   "src": "assets/img/sixjars-color.png",
+   "bytes": 134457
+  },
+  {
+   "src": "assets/img/sixjars-cream.png",
+   "bytes": 112255
+  },
+  {
+   "src": "assets/img/wedding.jpg",
+   "bytes": 148846
+  }
+ ]
+}

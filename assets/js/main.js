@@ -77,7 +77,7 @@
     var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
     if (toTop) toTop.classList.toggle('show', y > 700); if (toNext) toNext.classList.toggle('show', y > 300); if (toPrev) toPrev.classList.toggle('show', y > 300);
-    if (header && !(nav && nav.classList.contains('open'))) header.classList.toggle('hide', y > lastY && y > 260 && !document.getElementById('ps-journey'));
+    if (header && !(nav && nav.classList.contains('open'))) header.classList.toggle('hide', y > lastY && y > 260 && !document.getElementById('sc-journey'));
     lastY = y;
     if (!reduce) $$('[data-parallax]').forEach(function (el) { var r = el.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) el.style.setProperty('--py', (y * 0.16).toFixed(1) + 'px'); });
     updatePath(); ticking = false;
@@ -123,113 +123,65 @@
     var cm = $('[data-checks-meter]'); if (cm) { var all = $$('.checks input'), c = all.filter(function (i) { return i.checked; }).length; $('.bar-meter', cm).style.setProperty('--w', c / all.length * 100 + '%'); $('.mtxt', cm).textContent = c + ' of ' + all.length + ' ready'; }
   }
 
-  /* ---- Landing-page hook: one church, the people change as you scroll; the Sacred Heart moves between them ---- */
+  /* ---- Landing-page hook: full-width photo scenes. Each photo settles in as you scroll and its line rises in above it ---- */
   var hookCleanup = null;
   function initHook() {
     if (hookCleanup) { hookCleanup(); hookCleanup = null; }
     window.ILBC_jump = null;
     var root = document.getElementById('hook');
-    if (!root || !root.classList.contains('ps')) return;
-    var q = function (s) { return root.querySelector(s); };
-    var scenes = [
-      { key: 'pope', title: 'the Magisterium and the Deposit of Faith', heart: [55.2, 52.0], heartSize: 132, alt: 'Pope Leo teaching parishioners from beside his cathedral chair' },
-      { key: 'reader', title: 'Sacred Scripture', heart: [42.5, 42.0], heartSize: 114, alt: 'A lay minister reading from the ambo with the priest and congregation listening' },
-      { key: 'nun', title: 'the Catechism', heart: [49.8, 49.2], heartSize: 132, alt: 'A sister teaching catechism to six children' },
-      { key: 'priest', title: 'the Sacraments', heart: [48.1, 48.7], heartSize: 120, alt: 'A priest elevating the host at Mass with the congregation in prayer' },
-      { key: 'server', title: 'the Smells and Bells', heart: [44.1, 41.4], heartSize: 120, alt: 'An altar server carrying incense, followed by the crossbearer and parish procession' },
-      { key: 'jesus', title: 'Jesus Christ', heart: [53.2, 43.2], heartSize: 130, alt: 'Jesus Christ welcoming the people gathered before him' }
-    ];
-    var N = scenes.length, LAST = N - 1, TOTAL = N * 3, IMG = 'assets/img/parish/', RATIO = 1672 / 941;
-    var journey = q('#ps-journey'), heart = q('#ps-heart'), frameEl = q('.ps-frame'), heading = q('.ps-heading'), title = q('#ps-title');
-    var hdr = document.querySelector('.header');
+    if (!root || !root.classList.contains('sc')) return;
+    var journey = root.querySelector('#sc-journey');
+    var scenes = Array.prototype.slice.call(root.querySelectorAll('.sc-scene'));
+    var titles = Array.prototype.slice.call(root.querySelectorAll('.sc-title'));
+    var N = scenes.length, LAST = N - 1, FADE = .38, TOTAL = LAST + .5;
     var clamp = function (v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); };
-    var ease = function (v) { v = clamp(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
-    var lerp = function (a, b, t) { return a + (b - a) * t; };
-    var alive = true, current = -1, queued = false, cur = null;
-    var box = q('#ps-scenes'); box.innerHTML = '';
-    var loads = [];
-    function mkImg(src, cls, alt) { var im = new Image(); im.className = cls; im.src = src; im.alt = alt || ''; im.decoding = 'async'; loads.push(im); return im; }
-    var bg = mkImg(IMG + 'church.webp', 'ps-bg'); bg.setAttribute('aria-hidden', 'true'); box.appendChild(bg);
-    var people = scenes.map(function (sc) { var im = mkImg(IMG + sc.key + '.webp', 'ps-person', sc.alt); box.appendChild(im); return im; });
-    /* Jesus' hand sits in front of the heart: a clipped copy of his layer, above the heart */
-    var occ = document.createElement('div'); occ.className = 'ps-occ'; occ.setAttribute('aria-hidden', 'true');
-    var hand = mkImg(IMG + 'jesus.webp', 'ps-jesus-hand-occluder'); occ.appendChild(hand); root.appendChild(occ);
-
-    function position() { var r = journey.getBoundingClientRect(); return clamp(-r.top / Math.max(1, journey.offsetHeight - innerHeight)) * TOTAL; }
-    function jTop() { return journey.getBoundingClientRect().top + scrollY; }
-    /* Fr. Charles's original timing: three stages per scene, crossfade over 1.2 stages */
     var smooth = function (v) { v = clamp(v); return v * v * (3 - 2 * v); };
-    function sceneState(p, k) {
-      var enter = k === 0 ? 1 : smooth((p - (k * 3 - .9)) / 1.2);
-      var exit = k === LAST ? 0 : smooth((p - ((k + 1) * 3 - .9)) / 1.2);
-      return { o: enter * (1 - exit), y: reduce ? 0 : (1 - enter) * 16 - exit * 16 };
-    }
+    var alive = true, queued = false, cur = null;
+    function position() { var r = journey.getBoundingClientRect(); return clamp(-r.top / Math.max(1, journey.offsetHeight - innerHeight)) * TOTAL; }
     function render() {
       queued = false; if (!alive) return;
       var target = position();
-      if (cur === null || reduce || Math.abs(target - cur) > 6) cur = target; else cur += (target - cur) * 0.14;
-      if (Math.abs(target - cur) < 0.002) cur = target; else schedule();
+      if (cur === null || reduce || Math.abs(target - cur) > 2) cur = target; else cur += (target - cur) * .12;
+      if (Math.abs(target - cur) < .001) cur = target; else schedule();
       var p = cur;
-      var active = Math.min(LAST, Math.max(0, Math.floor((p + .3) / 3)));
-      if (active !== current) {
-        current = active;
-        if (active === LAST) title.innerHTML = '<span class="ps-pre">Above all,</span> ' + scenes[active].title; else title.textContent = scenes[active].title;
-        heading.classList.toggle('ps-above-all', active === LAST);
-        title.classList.remove('ps-swap'); void title.offsetWidth; title.classList.add('ps-swap');
-      }
-      var fr = frameEl.getBoundingClientRect(), W = fr.width, H = fr.height, HH = hdr ? hdr.offsetHeight : 0, VH = H - HH;
-      title.style.fontSize = '';
-      var size = parseFloat(getComputedStyle(title).fontSize);
-      while (title.offsetHeight > VH * .2 && size > 23) { size -= 1; title.style.fontSize = size + 'px'; }
-      var portrait = W < 700 && H > W;
-      var fgTop = HH + Math.ceil(VH * (portrait ? .23 : .20)), planeH = Math.max(1, H - fgTop);
-      var rW = Math.max(W, planeH * RATIO), rH = rW / RATIO;
-      var left = function (k) { return portrait ? W / 2 - (scenes[k].heart[0] - 2) / 100 * rW : (W - rW) / 2; };
-      var states = people.map(function (im, k) {
-        var stt = sceneState(p, k), sty = im.style;
-        sty.width = rW + 'px'; sty.height = rH + 'px'; sty.left = left(k) + 'px'; sty.top = fgTop + 'px';
-        sty.opacity = stt.o.toFixed(3); sty.visibility = stt.o > .002 ? '' : 'hidden';
-        sty.transform = 'translateY(' + (stt.y / 100 * planeH).toFixed(1) + 'px)';
-        sty.webkitMaskImage = 'none'; sty.maskImage = 'none';
-        im.setAttribute('aria-hidden', k === active ? 'false' : 'true');
-        return stt;
+      var ins = scenes.map(function (el, k) { return k === 0 ? 1 : smooth((p - (k - FADE)) / FADE); });
+      scenes.forEach(function (el, k) {
+        /* the arriving scene fades in on top; the leaving one fades out a little faster, so they never sit half-and-half */
+        var next = k < LAST ? ins[k + 1] : 0;
+        var o = ins[k] * (1 - smooth(next * 1.5)), covered = k < LAST && next >= 1;
+        el.style.opacity = o.toFixed(3);
+        el.style.visibility = (o <= 0 || covered) ? 'hidden' : '';
+        el.style.zIndex = k + 1;
+        var ph = el.querySelector('.sc-photo, .sc-plain img');
+        if (ph && !reduce) {
+          /* settles gently: a touch larger and lower as it arrives, coming to rest as it holds */
+          var u = k === 0 ? clamp(p / .6) * .0 + 1 : smooth((p - (k - FADE)) / (FADE + .6));
+          ph.style.transform = 'translateY(' + ((1 - u) * 2.2).toFixed(2) + '%) scale(' + (1.06 - .06 * u).toFixed(4) + ')';
+        }
+        el.setAttribute('aria-hidden', o > .5 && !covered ? 'false' : 'true');
       });
-      var anchor = function (k) { return { x: fr.left + left(k) + scenes[k].heart[0] / 100 * rW, y: fr.top + fgTop + scenes[k].heart[1] / 100 * rH + states[k].y / 100 * planeH, s: scenes[k].heartSize * rW / 1672 }; };
-      var from = Math.min(LAST, Math.floor(p / 3)), t = 0;
-      for (var k = 0; k < LAST; k++) { var s0 = (k + 1) * 3 - .9; if (p >= s0 && p <= s0 + 1.2) { from = k; t = smooth((p - s0) / 1.2); break; } }
-      var a = anchor(from), b = anchor(Math.min(LAST, from + 1));
-      var hx = lerp(a.x, b.x, t), hy = lerp(a.y, b.y, t), hsz = lerp(a.s, b.s, t);
-      if (p < 1.05) {
-        var r0 = q('#ps-heart-start').getBoundingClientRect(), g = anchor(0), u = smooth(p / 1.05);
-        hx = lerp(r0.left + r0.width / 2, g.x, u); hy = lerp(r0.top + r0.height * .65, g.y, u); hsz = lerp(r0.width * 1.8, g.s, u);
-      }
-      heart.style.left = hx + 'px'; heart.style.top = hy + 'px'; heart.style.setProperty('--heart-size', hsz + 'px');
-      heart.style.scale = String(1 + Math.sin(t * Math.PI) * .08);
-      var jr = journey.getBoundingClientRect(), on = jr.bottom > innerHeight * .5 && jr.top < innerHeight;
-      heart.style.opacity = on ? 1 : 0;
-      var J = people[LAST];
-      occ.style.left = fr.left + 'px'; occ.style.top = fr.top + 'px'; occ.style.width = W + 'px'; occ.style.height = H + 'px';
-      hand.style.width = rW + 'px'; hand.style.height = rH + 'px'; hand.style.left = left(LAST) + 'px'; hand.style.top = fgTop + 'px';
-      hand.style.transform = J.style.transform; hand.style.setProperty('opacity', J.style.opacity, 'important'); 
-      occ.style.visibility = on && parseFloat(J.style.opacity) > .02 ? '' : 'hidden';
+      titles.forEach(function (t, k) {
+        var a = k === 0 ? 1 : smooth((p - (k - .3)) / .25);
+        var b = k === LAST ? 0 : smooth((p - (k + .55)) / .13);
+        var o = a * (1 - b);
+        t.style.opacity = o.toFixed(3);
+        t.style.transform = reduce ? '' : 'translateY(' + ((1 - a) * 22 - b * 14).toFixed(1) + 'px)';
+        t.setAttribute('aria-hidden', o > .5 ? 'false' : 'true');
+      });
+      var jr = journey.getBoundingClientRect();
       document.documentElement.classList.toggle('in-hook', jr.top <= 1 && jr.bottom >= innerHeight - 1);
     }
     function schedule() { if (!queued) { queued = true; requestAnimationFrame(render); } }
     function jump(y) {
-      root.classList.add('ps-jumping');
-      setTimeout(function () { scrollTo({ top: y, behavior: 'instant' }); cur = null; render(); requestAnimationFrame(function () { root.classList.remove('ps-jumping'); }); }, reduce ? 0 : 220);
+      root.classList.add('sc-jumping');
+      setTimeout(function () { scrollTo({ top: y, behavior: 'instant' }); cur = null; render(); requestAnimationFrame(function () { root.classList.remove('sc-jumping'); }); }, reduce ? 0 : 200);
     }
     window.ILBC_jump = jump;
     addEventListener('scroll', schedule, { passive: true }); addEventListener('resize', schedule);
-    Promise.all(loads.map(function (im) { return im.decode().catch(function () { im.dataset.error = 'true'; }); })).then(function () {
-      if (!alive) return; var ld = q('#ps-loading');
-      if (loads.some(function (im) { return im.dataset.error; })) ld.textContent = 'Some scene images could not load. Please reload the page.'; else ld.hidden = true;
-      schedule();
-    });
     render();
     hookCleanup = function () {
       alive = false; window.ILBC_jump = null; removeEventListener('scroll', schedule); removeEventListener('resize', schedule);
-      if (occ.parentNode) occ.parentNode.removeChild(occ); document.documentElement.classList.remove('in-hook');
+      document.documentElement.classList.remove('in-hook');
     };
   }
 

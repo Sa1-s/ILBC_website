@@ -6,11 +6,11 @@
   },
   {
    "src": "assets/img/congregation.jpg",
-   "bytes": 205452
+   "bytes": 169649
   },
   {
    "src": "assets/img/discussion.jpg",
-   "bytes": 228305
+   "bytes": 142306
   },
   {
    "src": "assets/img/liguori-logo.png",
@@ -73,12 +73,28 @@
    "bytes": 256582
   },
   {
+   "src": "assets/img/photos/lector.webp",
+   "bytes": 73212
+  },
+  {
+   "src": "assets/img/photos/mass.webp",
+   "bytes": 174060
+  },
+  {
+   "src": "assets/img/photos/procession.webp",
+   "bytes": 167938
+  },
+  {
+   "src": "assets/img/photos/sister.webp",
+   "bytes": 134242
+  },
+  {
    "src": "assets/img/prayer.jpg",
    "bytes": 153494
   },
   {
    "src": "assets/img/priest.jpg",
-   "bytes": 186531
+   "bytes": 159464
   },
   {
    "src": "assets/img/sacred-heart-3d.png",
@@ -110,7 +126,7 @@
   },
   {
    "src": "assets/img/scripture.jpg",
-   "bytes": 212217
+   "bytes": 102755
   },
   {
    "src": "assets/img/seal-512.png",

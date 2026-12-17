@@ -143,13 +143,12 @@ hook_words = ''.join(f'<span class="hk3-word{" on" if i == 0 else ""}" data-i="{
 hook_dots = ''.join(f'<li><button type="button" class="hk3-dot{" on" if i == 0 else ""}" data-i="{i}" aria-label="{w}"></button></li>' for i, (w, _, _) in enumerate(HOOK))
 CHEV_L = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
 CHEV_R = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
-hook_html = """<div class="ps" id="hook"><a class="ps-skip" href="#ps-after">Skip animation</a>
-<section id="ps-journey" aria-label="Scroll through six expressions of Catholic faith"><div class="ps-sticky"><div class="ps-frame"><div class="ps-heading"><div class="ps-kicker"><span id="ps-heart-start" aria-hidden="true"></span><p>I love being <strong class="ps-catholic-word">Catholic</strong> because of</p></div><h2 class="ps-title" id="ps-title">the Magisterium and the Deposit of Faith</h2></div>
-<img class="ps-church" src="assets/img/parish/church.webp" alt="Warm stone Catholic parish church with stained glass, crucifix and a cleared sanctuary" width="1672" height="941" decoding="async"><div id="ps-scenes"></div><div class="ps-loading" id="ps-loading">Preparing the parish scenes…</div></div>
+hook_html = """<div class="sc" id="hook"><a class="sc-skip" href="#sc-after">Skip to the page</a>
+<section id="sc-journey" aria-label="I love being Catholic because of: six scenes"><div class="sc-sticky">
+<div class="sc-head"><p class="sc-kicker">I love being <strong>Catholic</strong> because of</p><div class="sc-titles"><h2 class="sc-title" data-i="0">the Magisterium and the Deposit of Faith</h2><h2 class="sc-title" data-i="1">Sacred Scripture</h2><h2 class="sc-title" data-i="2">the Catechism</h2><h2 class="sc-title" data-i="3">the Sacraments</h2><h2 class="sc-title" data-i="4">the Smells and Bells</h2><h2 class="sc-title" data-i="5"><em>Above all,</em> Jesus Christ</h2></div></div>
+<div class="sc-stage"><figure class="sc-scene sc-text" data-i="0"><div class="sc-plain" aria-hidden="true"><img src="assets/img/sacred-heart-3d.webp" alt="" width="512" height="512"></div></figure><figure class="sc-scene" data-i="1"><img class="sc-photo" src="assets/img/photos/lector.webp" alt="A lector reading at the ambo during Mass" style="object-position:28% 30%" decoding="async" fetchpriority="high"></figure><figure class="sc-scene" data-i="2"><img class="sc-photo" src="assets/img/photos/sister.webp" alt="A Dominican sister smiling as she works with her students" style="object-position:62% 32%" decoding="async" loading="lazy"></figure><figure class="sc-scene" data-i="3"><img class="sc-photo" src="assets/img/photos/mass.webp" alt="A priest elevating the host and chalice at Mass" style="object-position:44% 38%" decoding="async" loading="lazy"></figure><figure class="sc-scene" data-i="4"><img class="sc-photo" src="assets/img/photos/procession.webp" alt="An altar server carrying incense at the head of a procession" style="object-position:50% 42%" decoding="async" loading="lazy"></figure><figure class="sc-scene sc-text" data-i="5"><div class="sc-plain" aria-hidden="true"><img src="assets/img/sacred-heart-3d.webp" alt="" width="512" height="512"></div></figure></div>
 </div></section>
-<section id="ps-after" class="ps-after"><p class="ps-small">One heart, a living faith.</p><h2 class="ps-close-h">A faith that lives<br>in all of us.</h2></section>
-<noscript><p>The five themes are the Magisterium and the Deposit of Faith, Sacred Scripture, the Catechism, the Sacraments, and the Smells and Bells.</p></noscript>
-<div id="ps-heart" aria-hidden="true"><div class="ps-heart-beat"><span class="ps-aura"></span><span class="ps-flame-glow"></span><img src="HEART" alt="" width="600" height="600"><img class="ps-flame-light" src="HEART" alt="" width="600" height="600"></div></div></div>""".replace('HEART', 'assets/img/parish/heart.webp')
+<section id="sc-after" class="sc-after"><p class="sc-small">One heart, a living faith.</p><h2 class="sc-close">A faith that lives<br>in all of us.</h2></section></div>"""
 home = f'''
 {hook_html}
 <section class="hero" id="intro"><div class="blob a"></div><div class="blob b"></div><div class="wrap">
@@ -170,7 +169,7 @@ home = f'''
 <p data-reveal>A familiar gesture, a passage heard at Mass, or a question about Church teaching can open the door to a fuller understanding of Catholic faith. I Love Being Catholic begins with those recognizable experiences and helps participants follow the connections among belief, worship, prayer, and daily choices.</p>
 <p data-reveal>No prior course of study is assumed. Longtime parishioners and adults seeking a fresh understanding are invited to bring their questions, with room for honest reflection.</p>
 <a class="link-arrow" data-reveal href="invitation.html">Read the invitation {ARROW}</a></div>
-<div class="photo" style="--rot:2deg" data-reveal="right"><img src="assets/img/discussion.jpg" alt="Parishioners of different ages talking together around a table with Bibles and notebooks" loading="lazy"></div>
+<div class="photo" style="--rot:2deg" data-reveal="right"><img src="assets/img/discussion.jpg" alt="A Dominican sister smiling as she works with her students in a classroom" loading="lazy"></div>
 </div></section>
 
 <section class="section s1"><div class="wrap">
@@ -217,10 +216,10 @@ inv = f'''{phero('The invitation', 'The invitation', 'Why bring this experience 
 <p class="lead" data-reveal>A familiar gesture, a passage heard at Mass, or a question about Church teaching can open the door to a fuller understanding of Catholic faith.</p>
 <p data-reveal>I Love Being Catholic begins with those recognizable experiences and helps participants follow the connections among belief, worship, prayer, and daily choices.</p>
 <p data-reveal>Adult formation is an essential part of parish life, not simply an occasional course. I Love Being Catholic offers a shared framework for that continuing work. Its units return to central questions rather than treating doctrine, Scripture, and Catholic practices as unrelated subjects. The companion materials give local leaders a common foundation for teaching and conversation.</p></div>
-<div class="photo" style="--rot:2deg" data-reveal="right"><img src="assets/img/congregation.jpg" alt="A diverse congregation standing in the pews of a church at Mass" loading="lazy"></div></div></section>
+<div class="photo" style="--rot:2deg" data-reveal="right"><img src="assets/img/congregation.jpg" alt="An altar server carrying incense down the aisle at the head of a procession" loading="lazy"></div></div></section>
 
 <section class="section s3"><div class="wrap split rev">
-<div class="photo" style="--rot:-2deg" data-reveal="left"><img src="assets/img/priest.jpg" alt="A priest in conversation with parishioners in a garden outside the church" loading="lazy"></div>
+<div class="photo" style="--rot:-2deg" data-reveal="left"><img src="assets/img/priest.jpg" alt="A priest elevating the host and chalice at the altar with clergy beside him" loading="lazy"></div>
 <div>{head('A welcome', 'A welcome for adults with questions')}
 <p data-reveal>The program welcomes adults with varied levels of familiarity with Catholic faith. No prior course of study is assumed. Longtime parishioners and adults seeking a fresh understanding are invited to bring their questions, including questions shaped by difficult experiences of Church life.</p>
 <div class="callout" data-reveal><b>What “love” means here</b>“Love” expresses an invitation to informed belonging, with room for honest reflection.</div></div></div></section>
@@ -333,7 +332,7 @@ beginning = f'''{phero('A beginning, not an ending', 'A beginning, not an ending
 <div>{path}</div></div></section>
 <section class="section s1"><div class="wrap">{head('The twelve-week studies', 'Five studies to continue', center=True)}<div class="studies">{sh}</div></div></section>
 <section class="section s5"><div class="wrap split rev">
-<div class="photo" style="--rot:-2deg" data-reveal="left"><img src="assets/img/scripture.jpg" alt="Three parishioners reading the Bible in a garden near a chapel" loading="lazy"></div>
+<div class="photo" style="--rot:-2deg" data-reveal="left"><img src="assets/img/scripture.jpg" alt="A lector reading at the ambo during Mass" loading="lazy"></div>
 <div>{head('Additional support', 'Faithful teaching and thoughtful conversation')}
 <p data-reveal>The curriculum draws on:</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px" data-reveal><span class="sticker gold">Sacred Scripture</span><span class="sticker gold">The Church’s living Tradition</span><span class="sticker gold">The Catechism of the Catholic Church</span></div>
