@@ -70,7 +70,7 @@ def footer():
 <a class="to-next" href="invitation.html" aria-label="Next page"><span class="nx-t">Next</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <button class="to-top" aria-label="Back to top">{UP}</button>'''
 
-def cta(title='An invitation to begin', text='Bring together adults who want to understand their faith more fully, including those who are unsure where to begin. Choose a format that suits your community, invite people warmly, and make room for their questions.',
+def cta(title='An invitation to begin', text='Gather adults who want to understand their faith more fully, even those unsure where to begin. Choose a format and make room for their questions.',
         b1=('get-started.html', 'Plan your next step'), b2=('units.html', 'Explore the five units')):
     return f'''<section class="cta on-ink"><div class="wrap"><img class="s" src="assets/img/sacred-heart-3d.webp" alt="" width="110" height="110" data-reveal="zoom">
 <h2 data-reveal>{title}</h2><p data-reveal style="--d:.1s">{text}</p>
@@ -110,19 +110,19 @@ def head(eyebrow, h2, p='', center=False):
 
 UNITS = [
  ('The Magisterium and the Deposit of Faith', 'How does the Church receive and hand on the faith?',
-  'This unit introduces the deposit of faith entrusted to the Church and the Magisterium, her teaching office. Participants explore how Scripture and Sacred Tradition transmit the one apostolic faith, and how the Magisterium serves the Word of God.',
+  'The deposit of faith and the Magisterium: how Scripture and Tradition hand on the one apostolic faith, and how the Church’s teaching office serves the Word of God.',
   'The relationship among Scripture, Tradition, and the Church’s teaching, and why it matters when reading the Bible, celebrating the sacraments, or considering a Catholic practice.'),
  ('The Catechism as a Guide to the Faith', 'The Catechism of the Catholic Church offers a coherent account of what Catholics believe, celebrate, live, and pray.',
-  'This unit helps participants become comfortable using it as a guide, following a question from its biblical foundations to the Church’s teaching and its place in daily life.',
+  'Learn to use the Catechism as a guide, following a question from Scripture to Church teaching to daily life.',
   'How to find a teaching, read it in context, and recognize its connections with worship, moral life, and prayer.'),
  ('Sacred Scripture Whole and Entire', 'The Bible is received and read within the Church’s living Tradition.',
-  'This unit introduces ways of reading inspired Scripture that attend to literary form, historical setting, the unity of the Bible, and the coherence of faith. A passage heard at Mass becomes an invitation to discover its wider meaning.',
+  'Ways of reading Scripture that attend to literary form, history and the unity of the Bible, so a passage heard at Mass opens up.',
   'How to read a passage in context, recognize the limits of an isolated quotation, and connect the Word proclaimed in the liturgy with doctrine and sacramental life.'),
  ('The Sacraments as Encounters with Christ', 'The seven sacraments are encounters with Jesus Christ, who acts through these effective signs of grace.',
-  'This unit explores their signs and words and the place of each sacrament in Catholic life. Speaking of Christ as “the Sacrament” points to him as their source, not to an eighth sacrament.',
+  'The signs and words of each sacrament and its place in Catholic life, with Christ as their source.',
   'The seven sacraments, their relationship to Christ’s action, and the connections among Scripture, the Church’s teaching, sacramental celebration, and daily discipleship.'),
  ('The Smells and the Bells', 'Catholic life engages the senses through prayer, ritual, disciplines, and customs.',
-  'This unit explores liturgy, sacramentals, devotions, the Church year, and local practices. Participants consider how these expressions of faith nourish prayer and lead toward charity and everyday discipleship.',
+  'Liturgy, sacramentals, devotions and the Church year, and how they nourish prayer, charity and everyday discipleship.',
   'The distinction among a sacrament, a sacramental, and a devotion, and the difference between the Church’s shared faith and customs that can vary across times and places.'),
 ]
 SHORT = ['Magisterium', 'Catechism', 'Scripture', 'Sacraments', 'Smells & bells']
@@ -155,7 +155,7 @@ home = f'''
 <div><span class="eyebrow hero-line">Parish adult formation</span>
 <h1 class="hero-line" style="--i:1">I love being <span class="hl">Catholic</span></h1>
 <p class="sub hero-line" style="--i:2">An invitation to parish adult formation</p>
-<p class="hero-line" style="--i:3">We invite your parish to consider I Love Being Catholic as an essential part of its adult formation. The program helps people see how the Church’s teaching, Sacred Scripture, the sacraments, and everyday Catholic life belong together in Jesus Christ. Through five connected units, adults find a welcoming approach to learning, asking questions, and deepening their understanding of the faith they share.</p>
+<p class="hero-line" style="--i:3">Make I Love Being Catholic part of your parish’s adult formation. Five connected units show how Church teaching, Scripture, the sacraments and daily life belong together in Jesus Christ.</p>
 <strong class="tagline hero-line" style="--i:4">Five connected units. One welcoming invitation.</strong>
 <div class="btns hero-line" style="--i:5"><a class="btn" href="units.html">Explore the five units{ARROW}</a><a class="btn light" href="settings.html">Choose a setting</a></div></div>
 <div class="stage hero-line" style="--i:3"><div class="orbit"></div><div class="orbit-wrap">{orbit}</div>
@@ -166,10 +166,10 @@ home = f'''
 
 <section class="section s3"><div class="wrap split">
 <div>{head('The invitation', 'A familiar gesture can open the door to a fuller faith')}
-<p data-reveal>A familiar gesture, a passage heard at Mass, or a question about Church teaching can open the door to a fuller understanding of Catholic faith. I Love Being Catholic begins with those recognizable experiences and helps participants follow the connections among belief, worship, prayer, and daily choices.</p>
+<p data-reveal>A familiar gesture, a passage heard at Mass or a question about Church teaching can open the door. The program starts there and traces the links between belief, worship, prayer and daily life.</p>
 <p data-reveal>No prior course of study is assumed. Longtime parishioners and adults seeking a fresh understanding are invited to bring their questions, with room for honest reflection.</p>
 <a class="link-arrow" data-reveal href="invitation.html">Read the invitation {ARROW}</a></div>
-<div class="photo" style="--rot:2deg" data-reveal="right"><img src="assets/img/discussion.jpg" alt="A Dominican sister smiling as she works with her students in a classroom" loading="lazy"></div>
+<div class="photo" style="--rot:2deg" data-reveal="right"><img src="assets/img/photos/sister.webp" alt="A Dominican sister smiling as she works with her students in a classroom" loading="lazy" style="object-position:60% 30%"></div>
 </div></section>
 
 <section class="section s1"><div class="wrap">
@@ -177,7 +177,7 @@ home = f'''
 <div class="scroller" data-reveal tabindex="0" aria-label="The five units">{ucards}</div></div></section>
 
 <section class="section s5"><div class="wrap">
-{head('Choose a setting', 'A place within parish life', 'Consider I Love Being Catholic as a continuing resource for your parish’s adult formation. At least three formats offer ways to shape the experience around your community.', center=True)}
+{head('Choose a setting', 'A place within parish life', 'A continuing resource for your parish’s adult formation, with at least three formats to fit your community.', center=True)}
 <div class="arches">
 <article class="card res-card" data-reveal><div class="ic">{I_CAL}</div><span class="sticker">Five Sundays</span><h3>A parish preaching event</h3><p>Introduce one unit each week through the bulletin and the homily, then gather in small groups after Mass.</p><a class="link-arrow" href="settings.html#sundays">Learn more {ARROW}</a></article>
 <article class="card res-card" data-reveal style="--d:.1s"><div class="ic">{I_HOUSE}</div><span class="sticker">One weekend</span><h3>A parish retreat weekend</h3><p>Five presentations with discussion, from Friday evening to Sunday, in your own parish.</p><a class="link-arrow" href="settings.html#retreat">Learn more {ARROW}</a></article>
@@ -198,7 +198,7 @@ home = f'''
 
 <section class="section on-ink"><div class="wrap split">
 <div>{head('A beginning, not an ending', 'More than a five-week experience')}
-<p data-reveal>I Love Being Catholic is an invitation to begin an ongoing journey of discovery, conversation, and growth in faith. The introductory program is supported by five additional, twelve-week programs that explore its subjects more deeply.</p>
+<p data-reveal>An invitation to an ongoing journey of discovery, conversation and growth in faith, followed by five twelve-week studies that go deeper.</p>
 <p data-reveal>Two are complete and ready for use. Three others are under development and scheduled to be ready by October 1, 2027.</p>
 <p class="count" data-reveal><span data-countdown="2027-10-01">0</span> <small style="font:600 1rem var(--sans);">days until all five are ready</small></p>
 <a class="btn gold" data-reveal href="beginning.html">See the pathway{ARROW}</a></div>
@@ -215,13 +215,13 @@ inv = f'''{phero('The invitation', 'The invitation', 'Why bring this experience 
 <div>{head('Why bring it', 'Why bring this experience to your parish')}
 <p class="lead" data-reveal>A familiar gesture, a passage heard at Mass, or a question about Church teaching can open the door to a fuller understanding of Catholic faith.</p>
 <p data-reveal>I Love Being Catholic begins with those recognizable experiences and helps participants follow the connections among belief, worship, prayer, and daily choices.</p>
-<p data-reveal>Adult formation is an essential part of parish life, not simply an occasional course. I Love Being Catholic offers a shared framework for that continuing work. Its units return to central questions rather than treating doctrine, Scripture, and Catholic practices as unrelated subjects. The companion materials give local leaders a common foundation for teaching and conversation.</p></div>
-<div class="photo" style="--rot:2deg" data-reveal="right"><img src="assets/img/congregation.jpg" alt="An altar server carrying incense down the aisle at the head of a procession" loading="lazy"></div></div></section>
+<p data-reveal>Adult formation is part of parish life, not a one-off course. The units return to central questions, and the companion materials give leaders a shared foundation.</p></div>
+<div class="photo" style="--rot:2deg" data-reveal="right"><img src="assets/img/photos/procession.webp" alt="An altar server carrying incense down the aisle at the head of a procession" loading="lazy" style="object-position:50% 35%"></div></div></section>
 
 <section class="section s3"><div class="wrap split rev">
-<div class="photo" style="--rot:-2deg" data-reveal="left"><img src="assets/img/priest.jpg" alt="A priest elevating the host and chalice at the altar with clergy beside him" loading="lazy"></div>
+<div class="photo" style="--rot:-2deg" data-reveal="left"><img src="assets/img/photos/mass.webp" alt="A priest elevating the host and chalice at the altar with clergy beside him" loading="lazy" style="object-position:42% 35%"></div>
 <div>{head('A welcome', 'A welcome for adults with questions')}
-<p data-reveal>The program welcomes adults with varied levels of familiarity with Catholic faith. No prior course of study is assumed. Longtime parishioners and adults seeking a fresh understanding are invited to bring their questions, including questions shaped by difficult experiences of Church life.</p>
+<p data-reveal>No prior study is assumed. Longtime parishioners and newcomers alike are welcome to bring their questions, including hard ones.</p>
 <div class="callout" data-reveal><b>What “love” means here</b>“Love” expresses an invitation to informed belonging, with room for honest reflection.</div></div></div></section>
 
 <section class="section s1"><div class="wrap">
@@ -242,7 +242,7 @@ def fmt(fid, kicker, title, text, extra, img, alt, rot):
 <div class="photo" style="--rot:{rot}deg"><img src="assets/img/{img}" alt="{alt}" loading="lazy"></div></div></div>'''
 settings = f'''{phero('Choose a setting', 'Choose a setting', 'Shape the experience around your community: five Sundays, one weekend, or five nights.', 'priest.jpg')}
 <section class="section s5" style="padding-bottom:30px"><div class="wrap"><div class="sec-head">{head('A place within parish life', 'A place within parish life')}</div>
-<p class="lead" data-reveal style="max-width:70ch">Consider I Love Being Catholic as a continuing resource for your parish’s adult formation. It can complement existing opportunities for learning and prayer, while leaving the Order of Christian Initiation of Adults and sacramental preparation in their proper roles. At least three formats offer ways to shape the experience around your community.</p></div></section>
+<p class="lead" data-reveal style="max-width:70ch">A continuing resource for adult formation that complements what your parish already offers, while OCIA and sacramental preparation keep their own roles.</p></div></section>
 
 <section class="section s3"><div class="wrap split">
 <div>{head('Not sure yet?', 'Find a starting point in three questions')}<p data-reveal>A quick way to think it through with your parish team. It is a prompt for conversation, not a rule. Every format covers the same five units.</p></div>
@@ -250,14 +250,14 @@ settings = f'''{phero('Choose a setting', 'Choose a setting', 'Shape the experie
 
 <section class="section s5"><div class="wrap">
 <div class="fmt-tabs" role="tablist" aria-label="Formats"><button class="fmt-tab" role="tab" data-f="sundays">1 · Five Sundays</button><button class="fmt-tab" role="tab" data-f="retreat">2 · Retreat weekend</button><button class="fmt-tab" role="tab" data-f="mission">3 · Five-night mission</button></div>
-{fmt('sundays', 'Over five consecutive Sundays', 'A parish preaching event over five Sundays', 'Over five consecutive Sundays, introduce one unit each week through written material inserted in the parish bulletin. The priest speaks about the topic at Masses, connecting it with the lectionary readings of the day. After Mass, parishioners gather in small groups for discussion, using packets prepared for that purpose.', dots(['Sunday 1','Sunday 2','Sunday 3','Sunday 4','Sunday 5']) + '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="sticker">Bulletin insert</span><span class="sticker">Homily tied to the lectionary</span><span class="sticker">After-Mass small groups</span></div>', 'congregation.jpg', 'A congregation at Mass', 2)}
-{fmt('retreat', 'One weekend, in your own parish', 'A parish retreat weekend', 'Present the five units over one parish retreat weekend: one presentation and discussion on Friday evening, three presentations with discussion on Saturday, and the concluding presentation and discussion on Sunday. Parishioners come together in their own parish for a weekend of learning and conversation with fellow parishioners.', '<div class="wk"><div><b>1</b><small>Friday evening</small></div><div class="hi"><b>3</b><small>Saturdays</small></div><div><b>1</b><small>Sunday (concluding)</small></div></div>', 'discussion.jpg', 'Parishioners in discussion around a table', -2)}
-{fmt('mission', 'Five nights with a missionary', 'A parish mission over five nights', 'Invite a missionary to offer the main subject for consideration on each of five nights. The mission includes written material, discussion material, and participant material. Each presentation takes place within a liturgical or paraliturgical service consisting of hymns, music, and prayers.', dots(['Night 1','Night 2','Night 3','Night 4','Night 5']) + '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="sticker">Written material</span><span class="sticker">Discussion material</span><span class="sticker">Participant material</span></div>', 'prayer.jpg', 'Parishioners seated in the pews in prayer, with a statue of Mary behind them', 2)}
+{fmt('sundays', 'Over five consecutive Sundays', 'A parish preaching event over five Sundays', 'One unit each Sunday for five weeks, introduced in the bulletin and in the homily. After Mass, small groups meet to discuss it.', dots(['Sunday 1','Sunday 2','Sunday 3','Sunday 4','Sunday 5']) + '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="sticker">Bulletin insert</span><span class="sticker">Homily tied to the lectionary</span><span class="sticker">After-Mass small groups</span></div>', 'congregation.jpg', 'A congregation at Mass', 2)}
+{fmt('retreat', 'One weekend, in your own parish', 'A parish retreat weekend', 'All five units in one retreat weekend: Friday evening, three sessions on Saturday and a closing session on Sunday, in your own parish.', '<div class="wk"><div><b>1</b><small>Friday evening</small></div><div class="hi"><b>3</b><small>Saturdays</small></div><div><b>1</b><small>Sunday (concluding)</small></div></div>', 'discussion.jpg', 'Parishioners in discussion around a table', -2)}
+{fmt('mission', 'Five nights with a missionary', 'A parish mission over five nights', 'A missionary leads one theme each night for five nights, within a service of hymns, music and prayer, with written and discussion materials.', dots(['Night 1','Night 2','Night 3','Night 4','Night 5']) + '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="sticker">Written material</span><span class="sticker">Discussion material</span><span class="sticker">Participant material</span></div>', 'prayer.jpg', 'Parishioners seated in the pews in prayer, with a statue of Mary behind them', 2)}
 </div></section>
 
 <section class="section s1"><div class="wrap"><div class="ocia" data-reveal><div class="txt"><span class="eyebrow" >Other settings</span><h3 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Parish groups and families accompanying OCIA</h3>
 <p>Existing parish groups, such as the Knights of Columbus, offer another setting for the program.</p>
-<p>It can also accompany the Order of Christian Initiation of Adults by serving the Catholic spouses, family members, and extended families of OCIA catechumens. As the catechumens study the introduction to the faith, their families can follow a complementary track of learning and reflection.</p>
+<p>It can also serve the Catholic spouses and families of OCIA catechumens, giving them a parallel track of learning and reflection.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="sticker gold">Knights of Columbus</span><span class="sticker">OCIA families</span></div></div><div class="img" role="img" aria-label="A family gathered around a baptism"></div></div></div></section>
 '''
 page('settings.html', 'Choose a setting — I love being Catholic', 'Three ways to bring I Love Being Catholic to your parish: a five-Sunday preaching event, a retreat weekend, or a five-night mission.', settings,
@@ -285,7 +285,7 @@ units = f'''{phero('The five units', 'Five connected units', 'Explore the faith:
 <section class="section on-ink" id="glimpse"><div class="wrap glimpse">
 <div class="cross-box" aria-hidden="true"><svg viewBox="0 0 100 130"><path d="M50 6 L50 124"/><path d="M16 42 L84 42"/></svg><span class="lbl">The sign of the cross</span></div>
 <div><span class="eyebrow">A glimpse of the experience</span><h2>Begin with a familiar gesture</h2>
-<p>Consider the sign of the cross. A gathering could begin with this familiar gesture and explore its scriptural and baptismal setting. Participants could connect it with the Church’s profession of faith, then reflect on what it means to pray with the body during an ordinary day. One simple practice would open a conversation that reaches across the program’s themes.</p>
+<p>Begin with the sign of the cross: its roots in Scripture and Baptism, its link to the Creed, and what it means to pray with the body each day.</p>
 <p>A gathering can include:</p>
 <ol class="flow"><li>Prayer and Scripture</li><li>A short teaching</li><li>Guided conversation</li><li>Practical application</li><li>A closing reflection</li></ol>
 <div class="time-pill"><b>60–75</b> minutes — a useful starting point for planning, rather than a fixed requirement.</div>
@@ -296,18 +296,18 @@ page('units.html', 'The five connected units — I love being Catholic', 'Five c
 
 # ================= RESOURCES =================
 R = [
- (I_BOOK, 'The narrative guide', 'The program’s main account of Catholic faith in a welcoming, readable voice. The five narratives develop their subjects through Scripture and authoritative sources, with concrete examples from Catholic life.',
+ (I_BOOK, 'The narrative guide', 'The program’s main account of the faith in a warm, readable voice, grounded in Scripture with examples from Catholic life.',
   ['Five narratives, one for each unit', 'Scripture and authoritative sources', 'Concrete examples from Catholic life', 'References for continued learning', 'Connections among the units keep the whole program in view']),
  (I_COMPASS, 'The leader guide', 'Equips a priest, formation director, spiritual director, or prepared lay facilitator to lead each gathering.',
   ['The unit’s purpose', 'Essential readings', 'A suggested sequence', 'Discussion questions', 'Optional activities', 'Help with common misunderstandings', 'Identifies questions that call for further research or the care of a priest or trained pastoral professional']),
  (I_PENCIL, 'The participant guide', 'Key ideas, Scripture and Catechism references, room for notes, reflection questions, and invitations to practice between gatherings.',
   ['Key ideas', 'Scripture and Catechism references', 'Room for notes', 'Reflection questions', 'Invitations to practice between gatherings', 'Printable materials and readable digital versions — no smartphone or social media account needed']),
- (I_PHONES, 'The podcast companion', 'Short audio episodes introduce or revisit each unit through explanation and conversation. They supplement the written materials, whether participants are preparing for a gathering or reflecting afterward.',
+ (I_PHONES, 'The podcast companion', 'Short audio episodes that introduce or revisit each unit, for preparing before a gathering or reflecting after.',
   ['Short audio episodes for each unit', 'Explanation and conversation', 'Transcripts accompany the audio', 'Source notes accompany the audio']),
 ]
 rc = ''.join(f'''<article class="card res-card" data-reveal style="--d:{i%2*.1:.1f}s"><div class="ic">{ic}</div><h3>{t}</h3><p>{p}</p><button class="tog" type="button" aria-expanded="false">Learn more</button><div class="more"><div><ul>{''.join(f"<li>{x}</li>" for x in items)}</ul></div></div></article>''' for i, (ic, t, p, items) in enumerate(R))
 resources = f'''{phero('Resources', 'Resources for leaders and participants', 'A narrative guide, a leader guide, a participant guide, and podcasts with transcripts.', 'prayer.jpg')}
-<section class="section s5"><div class="wrap">{head('Prepared and available', 'Four resources, one structure', 'The companion resources follow the same unit structure and learning aims. Participants reading at home, facilitators preparing a gathering, and listeners revisiting a topic encounter a consistent explanation of the faith.')}
+<section class="section s5"><div class="wrap">{head('Prepared and available', 'Four resources, one structure', 'Every resource follows the same units and aims, so readers, leaders and listeners all meet one consistent explanation of the faith.')}
 <div class="grid g2">{rc}</div>
 <p style="margin-top:36px" data-reveal>The materials work together while allowing your parish to choose the format and pace that best fit its community.</p></div></section>'''
 page('resources.html', 'Resources for leaders and participants — I love being Catholic', 'The narrative guide, leader guide, participant guide and podcast companion for I Love Being Catholic.', resources,
@@ -326,18 +326,18 @@ sh = ''.join(f'<div class="study {d}" data-reveal style="--d:{i*.08:.2f}s"><div 
 beginning = f'''{phero('A beginning, not an ending', 'A beginning, not an ending', 'An ongoing journey of discovery, conversation, and growth in faith.', 'wedding.jpg')}
 <section class="section s5" style="padding-bottom:30px"><div class="wrap" style="max-width:900px"><figure class="pullquote" data-reveal><span class="pq-mark" aria-hidden="true">“</span><blockquote>I Love Being Catholic is more than a five-week experience. It is <em>an invitation to begin an ongoing journey</em> of discovery, conversation, and growth in faith.</blockquote><span class="pq-rule" aria-hidden="true"></span></figure></div></section>
 <section class="section s4"><div class="wrap split" style="align-items:start">
-<div>{head('The pathway', 'Begin with five weeks, then go deeper', 'The introductory program is supported by five additional, twelve-week programs that explore its subjects more deeply. Each includes narratives, participant guides, and leader guides, providing parishes with the materials needed to continue adult formation beyond the initial five sessions.')}
+<div>{head('The pathway', 'Begin with five weeks, then go deeper', 'Five twelve-week studies continue the journey, each with narratives and participant and leader guides.')}
 <div class="callout" data-reveal><b>Not just a single program</b>I Love Being Catholic offers a continuing pathway for parish adult formation.</div>
 <p class="count" style="margin-top:28px;color:var(--ink)" data-reveal><span data-countdown="2027-10-01">0</span> <small style="font:600 1rem var(--sans)">days until all five studies are ready</small></p></div>
 <div>{path}</div></div></section>
 <section class="section s1"><div class="wrap">{head('The twelve-week studies', 'Five studies to continue', center=True)}<div class="studies">{sh}</div></div></section>
 <section class="section s5"><div class="wrap split rev">
-<div class="photo" style="--rot:-2deg" data-reveal="left"><img src="assets/img/scripture.jpg" alt="A lector reading at the ambo during Mass" loading="lazy"></div>
+<div class="photo" style="--rot:-2deg" data-reveal="left"><img src="assets/img/photos/lector.webp" alt="A lector reading at the ambo during Mass" loading="lazy" style="object-position:30% 30%"></div>
 <div>{head('Additional support', 'Faithful teaching and thoughtful conversation')}
 <p data-reveal>The curriculum draws on:</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px" data-reveal><span class="sticker gold">Sacred Scripture</span><span class="sticker gold">The Church’s living Tradition</span><span class="sticker gold">The Catechism of the Catholic Church</span></div>
-<p data-reveal>The witness of saints and the experience of ordinary believers help illuminate how faith is lived. Those experiences are understood as the lived reception of the faith, rather than an independent source of new revelation.</p>
-<p data-reveal>Faithful teaching and thoughtful conversation belong together. Leaders are encouraged to welcome questions, use the sources provided, and recognize when a question needs individual pastoral care rather than a group answer. The purpose is to help adults grow in understanding and discipleship, not to turn every gathering into a debate or a test of religious knowledge.</p></div></div></section>'''
+<p data-reveal>The saints and ordinary believers show how faith is lived: its lived reception, not a new source of revelation.</p>
+<p data-reveal>Teaching and conversation belong together. Leaders welcome questions, use the sources provided and know when a question needs pastoral care rather than a group answer.</p></div></div></section>'''
 page('beginning.html', 'A beginning, not an ending — I love being Catholic', 'Beyond the five-week introduction: five twelve-week studies, two ready now and three scheduled by October 1, 2027.', beginning,
      cta('Begin the journey', 'Start with the five-week introduction, then choose the twelve-week studies that best serve your people.', ('get-started.html', 'Plan your next step'), ('units.html', 'Explore the five units')))
 
@@ -347,13 +347,13 @@ gs = f'''{phero('Get started', 'Your next step', 'Bringing the program to your p
 <section class="section s5"><div class="wrap">{head('Your next step', 'Bring the program to your parish', 'Work through these four steps with your parish team. Your ticks are saved on this device.', center=True)}
 <div class="meter-row" data-checks-meter style="justify-content:center"><div class="bar-meter" style="max-width:420px"><i></i></div><span class="mtxt">0 of 8 ready</span></div>
 <div class="steps4">
-<article class="card" data-n="1" data-reveal><h3>Choosing a parish format</h3><p>Begin by considering which format best serves your parish: a five-Sunday preaching event, a parish retreat weekend, or a five-night parish mission. Each brings the five connected units into a setting with opportunities for discussion and participation.</p><p>Your parish can also use the materials for a deeper series with several gatherings on a particular unit, or for personal reading supported by reflection questions and audio.</p><a class="link-arrow" href="settings.html">Compare the formats {ARROW}</a></article>
+<article class="card" data-n="1" data-reveal><h3>Choosing a parish format</h3><p>Start by choosing a format: five Sundays, a retreat weekend or a five-night mission. Each brings the five units into a setting for discussion.</p><p>The materials also suit a deeper series on one unit, or personal reading with reflection questions and audio.</p><a class="link-arrow" href="settings.html">Compare the formats {ARROW}</a></article>
 <article class="card" data-n="2" data-reveal style="--d:.1s"><h3>Preparing your parish to participate</h3><p>Invite a leader or formation team to review the materials and choose a workable schedule and setting.</p>
 {chk([('a1','Review the materials with a leader or formation team'),('a2','Identify the adults you hope to reach'),('a3','Choose a workable schedule and setting'),('a4','Discuss teaching approach, reading level, and accessibility needs'),('a5','Plan the preparation a facilitator will need')])}
-<p>Leader preparation depends on the format, the group, and the facilitator’s experience. Allow enough time to read the narrative, review the leader guide, and choose the questions and activities that will serve the group.</p></article>
-<article class="card" data-n="3" data-reveal><h3>A complete resource for your parish</h3><p>The five narratives, coordinated leader and participant guides, podcasts, and supporting materials are prepared and available for use. Your parish can concentrate on bringing people together, preparing its leaders, and choosing how to make this experience part of its ongoing adult formation.</p><p>Before distributing resources, confirm:</p>
+<p>Allow time for leaders to read the narrative, review the leader guide and choose the questions that suit the group.</p></article>
+<article class="card" data-n="3" data-reveal><h3>A complete resource for your parish</h3><p>Narratives, guides, podcasts and supporting materials are ready, so your parish can focus on gathering people and preparing leaders.</p><p>Before distributing resources, confirm:</p>
 {chk([('b1','The applicable ordering details'),('b2','Copying permissions'),('b3','Digital access arrangements')])}<a class="link-arrow" href="resources.html">See the resources {ARROW}</a></article>
-<article class="card" data-n="4" data-reveal style="--d:.1s"><h3>An invitation to begin</h3><p>We invite your parish to make I Love Being Catholic an essential part of its adult formation. Bring together adults who want to understand their faith more fully, including those who are unsure where to begin.</p><p>Choose a format that suits your community, invite people warmly, and make room for their questions. The resources are ready to help your parish keep learning, praying, and living the faith together.</p></article>
+<article class="card" data-n="4" data-reveal style="--d:.1s"><h3>An invitation to begin</h3><p>Make I Love Being Catholic part of your parish’s adult formation, welcoming adults who want to understand their faith more fully.</p><p>Choose a format, invite people warmly and make room for their questions. The resources are ready when you are.</p></article>
 </div></div></section>
 <section class="section s3" id="contact"><div class="wrap">{head('Get in touch', 'Talk with Liguori Publications', 'Reach out to review the program, choose a format, and arrange the materials and access your group needs.')}
 <div class="contact"><div class="contact-card" data-reveal="left"><img class="logo" src="assets/img/liguori-logo.png" alt="Liguori Publications — A Redemptorist Ministry" width="230" height="108">

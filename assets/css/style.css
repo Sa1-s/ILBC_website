@@ -1869,3 +1869,16 @@ html.in-hook .to-top,html.in-hook .to-next,html.in-hook .to-prev{opacity:0!impor
 @keyframes spin-c{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 .cta::before{top:86px!important;left:50%!important;animation:spin-c 120s linear infinite!important}
 @media(max-width:700px){.cta::before{top:70px!important}}
+
+/* Round 66: quiz options and progress get darker outlines; faint lines removed */
+.opt{border:1px solid #c9b3ac!important}
+.opt:hover,.opt:focus-visible{border-color:#9c1031!important}
+.q-progress i{border:1px solid #c9b3ac!important}
+.q-progress i.on{border-color:#9c1031!important}
+.flow li{border:0!important}
+.cross-box{border:0!important}
+/* Round 66b: form fields and contact boxes clearly visible */
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#f2ebe6!important;border:1px solid #c9b3ac!important}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{border-color:#9c1031!important;background:#fff!important}
+.contact>*,.contact .card,.contact form,.contact-card,.contact .info{border-color:#c9b3ac!important}
+.contact .lg,.contact img.lg{border-color:#c9b3ac!important}
