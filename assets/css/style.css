@@ -1843,3 +1843,8 @@ html.in-hook .to-top,html.in-hook .to-next,html.in-hook .to-prev{opacity:0!impor
 .page-hero.ph2{margin-top:-24px!important}
 .page-hero.ph2 .ph-text{padding-top:10px!important}
 @media(max-width:860px){.page-hero.ph2{margin-top:0!important}.page-hero.ph2 .ph-text{padding-top:4px!important}}
+/* Round 64: page banner lines up exactly with the text above it (same left and right edges) */
+.page-hero.ph2 .ph-img{width:min(var(--wrap),calc(100% - 40px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));margin-inline:auto}
+.page-hero.ph2 .ph-img::after{display:none}
+.page-hero.ph2 h1,.page-hero.ph2 p{max-width:none!important}
+.page-hero.ph2 .ph-text .panel{max-width:none!important;width:100%!important;margin:0!important}
