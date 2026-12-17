@@ -1832,3 +1832,10 @@ html.in-hook .to-top,html.in-hook .to-next,html.in-hook .to-prev{opacity:0!impor
 @media(min-width:1001px){.foot-grid{grid-template-columns:1fr 1.2fr 1.5fr auto!important}.foot-pub{justify-self:end;text-align:right}}
 /* Round 61b: Publisher in the left corner instead */
 @media(min-width:1001px){.foot-grid{grid-template-columns:auto 1fr 1.2fr 1.5fr!important}.foot-pub{order:-1;justify-self:start;text-align:left}}
+
+/* Round 63: smaller page titles, photo banners sit higher */
+.page-hero.ph2 .ph-text{padding-top:clamp(14px,2vw,26px)!important;padding-bottom:clamp(12px,1.6vw,22px)!important}
+.page-hero.ph2 .crumbs{margin-bottom:6px!important;font-size:12px!important}
+.page-hero.ph2 h1{font-size:clamp(28px,3.4vw,48px)!important;line-height:1.08!important;margin:0 0 8px!important;max-width:24ch}
+.page-hero.ph2 p{font-size:clamp(15px,1.2vw,18px)!important;margin:0!important}
+.page-hero.ph2 .panel{padding-top:0!important;padding-bottom:0!important}
