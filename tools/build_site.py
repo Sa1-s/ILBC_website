@@ -100,9 +100,39 @@ def page(fname, title, desc, body, cta_html=None, band_start=0):
 </body></html>'''
     open(os.path.join(OUT, fname), 'w', encoding='utf-8').write(html)
 
+# Licensed Cathopic photographs (Liguori Publications licence; for this project only). key: (focal point, description)
+PHOTOS = {
+ 'angel-christmas': ('50% 62%', 'A Christmas angel ornament holding a Gloria banner among red baubles'),
+ 'book-hands': ('50% 62%', 'Hands holding an open liturgical book'),
+ 'st-peter-icon': ('45% 22%', 'A painted icon of Saint Peter holding the keys and an open book'),
+ 'baptism-family': ('45% 40%', 'A priest baptizing a baby as the family gathers close'),
+ 'elevation': ('55% 30%', 'A priest elevating the host above the chalice'),
+ 'pope-leo': ('50% 46%', 'The Holy Father in white vestments, hands joined'),
+ 'pope-leo-waving': ('45% 55%', 'The Holy Father smiling and waving'),
+ 'baptism-font': ('45% 45%', 'A priest pouring water over a baby at the baptismal font'),
+ 'holy-spirit-dove': ('50% 52%', 'A painted dove of the Holy Spirit surrounded by angels'),
+ 'altar-rail-prayer': ('60% 50%', 'Parishioners praying at the altar rail'),
+ 'praying-together': ('50% 22%', 'Women praying together at Mass with open hands, one holding a rosary'),
+ 'pope-leo-praying': ('32% 45%', 'The Holy Father with hands joined in prayer'),
+ 'rosary-hands': ('50% 40%', 'Hands holding a wooden rosary'),
+ 'confession': ('55% 45%', 'A man kneeling at the confessional in a stone church'),
+ 'priest-at-altar': ('42% 50%', 'A priest in green vestments praying at the altar'),
+ 'two-priests-talking': ('50% 30%', 'A priest and a young cleric talking outdoors'),
+ 'pews-prayer': ('55% 55%', 'Two people praying in the pews before the altar'),
+ 'blessing-silhouette': ('50% 40%', 'A priest blessing a child, seen in silhouette against warm light'),
+ 'bishop-blessing': ('55% 35%', 'A bishop in red vestments laying his hand on a boy’s head'),
+ 'communion-hands': ('55% 55%', 'Hands receiving Holy Communion'),
+ 'priest-listening': ('50% 32%', 'A priest listening closely to a young woman on a stone bench'),
+}
+def pimg(k, cls='', lazy=True):
+    pos, alt = PHOTOS[k]
+    c = f' class="{cls}"' if cls else ''
+    return f'<img{c} src="assets/img/cathopic/{k}.webp" alt="{alt}"{" loading=\"lazy\"" if lazy else ""} decoding="async" style="object-position:{pos}">'
+
 def phero(crumb, h1, sub, bg):
+    pos, alt = PHOTOS[bg]
     return f'''<section class="page-hero ph2"><div class="wrap ph-text"><div class="panel"><div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; {crumb}</div><h1>{h1}</h1><p>{sub}</p></div></div>
-<div class="ph-img"><div class="bg" role="img" aria-label="" style="background-image:url(assets/img/{bg})"></div></div></section>'''
+<div class="ph-img"><div class="bg" role="img" aria-label="{alt}" style="background-image:url(assets/img/cathopic/{bg}.webp);background-position:{pos}"></div></div></section>'''
 
 def head(eyebrow, h2, p='', center=False):
     pp = f'<p class="lead" data-reveal style="--d:.1s">{p}</p>' if p else ''
@@ -143,10 +173,10 @@ hook_words = ''.join(f'<span class="hk3-word{" on" if i == 0 else ""}" data-i="{
 hook_dots = ''.join(f'<li><button type="button" class="hk3-dot{" on" if i == 0 else ""}" data-i="{i}" aria-label="{w}"></button></li>' for i, (w, _, _) in enumerate(HOOK))
 CHEV_L = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
 CHEV_R = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
-hook_html = """<div class="sc" id="hook"><a class="sc-skip" href="#sc-after">Skip to the page</a>
+hook_html = f"""<div class="sc" id="hook"><a class="sc-skip" href="#sc-after">Skip to the page</a>
 <section id="sc-journey" aria-label="I love being Catholic because of: six scenes"><div class="sc-sticky">
 <div class="sc-head"><p class="sc-kicker">I love being <strong>Catholic</strong> because of</p><div class="sc-titles"><h2 class="sc-title" data-i="0">the Magisterium and the Deposit of Faith</h2><h2 class="sc-title" data-i="1">Sacred Scripture</h2><h2 class="sc-title" data-i="2">the Catechism</h2><h2 class="sc-title" data-i="3">the Sacraments</h2><h2 class="sc-title" data-i="4">the Smells and Bells</h2><h2 class="sc-title" data-i="5"><em>Above all,</em> Jesus Christ</h2></div></div>
-<div class="sc-stage"><figure class="sc-scene sc-text" data-i="0"><div class="sc-plain" aria-hidden="true"><img src="assets/img/sacred-heart-3d.webp" alt="" width="512" height="512"><span class="sc-cue">Scroll<i></i></span></div></figure><figure class="sc-scene" data-i="1"><img class="sc-photo" src="assets/img/photos/lector.webp" alt="A lector reading at the ambo during Mass" style="object-position:28% 30%" decoding="async" fetchpriority="high"></figure><figure class="sc-scene" data-i="2"><img class="sc-photo" src="assets/img/photos/sister.webp" alt="A Dominican sister smiling as she works with her students" style="object-position:62% 32%" decoding="async" loading="lazy"></figure><figure class="sc-scene" data-i="3"><img class="sc-photo" src="assets/img/photos/mass.webp" alt="A priest elevating the host and chalice at Mass" style="object-position:44% 38%" decoding="async" loading="lazy"></figure><figure class="sc-scene" data-i="4"><img class="sc-photo" src="assets/img/photos/procession.webp" alt="An altar server carrying incense at the head of a procession" style="object-position:50% 42%" decoding="async" loading="lazy"></figure><figure class="sc-scene sc-text" data-i="5"><div class="sc-plain" aria-hidden="true"><img src="assets/img/sacred-heart-3d.webp" alt="" width="512" height="512"></div></figure></div>
+<div class="sc-stage"><figure class="sc-scene" data-i="0">{pimg('pope-leo', 'sc-photo', False)}</figure><figure class="sc-scene" data-i="1">{pimg('st-peter-icon', 'sc-photo', True)}</figure><figure class="sc-scene" data-i="2">{pimg('two-priests-talking', 'sc-photo', True)}</figure><figure class="sc-scene" data-i="3">{pimg('baptism-font', 'sc-photo', True)}</figure><figure class="sc-scene" data-i="4">{pimg('bishop-blessing', 'sc-photo', True)}</figure><figure class="sc-scene" data-i="5">{pimg('elevation', 'sc-photo', True)}</figure></div>
 </div></section>
 <section id="sc-after" class="sc-after"><p class="sc-small">One heart, a living faith.</p><h2 class="sc-close">A faith that lives<br>in all of us.</h2></section></div>"""
 home = f'''
@@ -169,7 +199,7 @@ home = f'''
 <p data-reveal>A familiar gesture, a passage heard at Mass or a question about Church teaching can open the door. The program starts there and traces the links between belief, worship, prayer and daily life.</p>
 <p data-reveal>No prior course of study is assumed. Longtime parishioners and adults seeking a fresh understanding are invited to bring their questions, with room for honest reflection.</p>
 <a class="link-arrow" data-reveal href="invitation.html">Read the invitation {ARROW}</a></div>
-<div class="photo" style="--rot:2deg" data-reveal="right"><img src="assets/img/photos/sister.webp" alt="A Dominican sister smiling as she works with her students in a classroom" loading="lazy" style="object-position:60% 30%"></div>
+<div class="photo" style="--rot:2deg" data-reveal="right">{pimg('book-hands')}</div>
 </div></section>
 
 <section class="section s1"><div class="wrap">
@@ -202,7 +232,7 @@ home = f'''
 <p data-reveal>Two are complete and ready for use. Three others are under development and scheduled to be ready by October 1, 2027.</p>
 <p class="count" data-reveal><span data-countdown="2027-10-01">0</span> <small style="font:600 1rem var(--sans);">days until all five are ready</small></p>
 <a class="btn gold" data-reveal href="beginning.html">See the pathway{ARROW}</a></div>
-<div class="photo" style="--rot:-2deg" data-reveal="right"><img src="assets/img/wedding.jpg" alt="A couple exchanging vows before a priest in a bright church" loading="lazy"></div></div></section>
+<div class="photo" style="--rot:-2deg" data-reveal="right">{pimg('rosary-hands')}</div></div></section>
 '''
 page('index.html', 'I love being Catholic — An invitation to parish adult formation', 'Five connected units. One welcoming invitation. A parish adult formation program from Liguori Publications.', home,
      cta('Bring I Love Being Catholic to your parish', 'The five narratives, coordinated leader and participant guides, podcasts, and supporting materials are prepared and available for use.'), band_start=-1)
@@ -210,16 +240,16 @@ page('index.html', 'I love being Catholic — An invitation to parish adult form
 # ================= INVITATION =================
 kit = [('Five connected units', I_NET), ('A narrative guide', I_BOOK), ('A leader guide', I_COMPASS), ('A participant guide', I_PENCIL), ('Companion podcasts with transcripts', I_PHONES)]
 aims = ['Connect belief with worship and daily life', 'Find reliable sources for further learning', 'Understand more clearly the meaning of Catholic practices']
-inv = f'''{phero('The invitation', 'The invitation', 'Why bring this experience to your parish, and who it is for.', 'discussion.jpg')}
+inv = f'''{phero('The invitation', 'The invitation', 'Why bring this experience to your parish, and who it is for.', 'pews-prayer')}
 <section class="section s5"><div class="wrap split">
 <div>{head('Why bring it', 'Why bring this experience to your parish')}
 <p class="lead" data-reveal>A familiar gesture, a passage heard at Mass, or a question about Church teaching can open the door to a fuller understanding of Catholic faith.</p>
 <p data-reveal>I Love Being Catholic begins with those recognizable experiences and helps participants follow the connections among belief, worship, prayer, and daily choices.</p>
 <p data-reveal>Adult formation is part of parish life, not a one-off course. The units return to central questions, and the companion materials give leaders a shared foundation.</p></div>
-<div class="photo" style="--rot:2deg" data-reveal="right"><img src="assets/img/photos/procession.webp" alt="An altar server carrying incense down the aisle at the head of a procession" loading="lazy" style="object-position:50% 35%"></div></div></section>
+<div class="photo" style="--rot:2deg" data-reveal="right">{pimg('baptism-family')}</div></div></section>
 
 <section class="section s3"><div class="wrap split rev">
-<div class="photo" style="--rot:-2deg" data-reveal="left"><img src="assets/img/photos/mass.webp" alt="A priest elevating the host and chalice at the altar with clergy beside him" loading="lazy" style="object-position:42% 35%"></div>
+<div class="photo" style="--rot:-2deg" data-reveal="left">{pimg('priest-listening')}</div>
 <div>{head('A welcome', 'A welcome for adults with questions')}
 <p data-reveal>No prior study is assumed. Longtime parishioners and newcomers alike are welcome to bring their questions, including hard ones.</p>
 <div class="callout" data-reveal><b>What “love” means here</b>“Love” expresses an invitation to informed belonging, with room for honest reflection.</div></div></div></section>
@@ -239,8 +269,8 @@ page('invitation.html', 'The invitation — I love being Catholic', 'Why bring I
 def dots(labels): return '<div class="sched">' + ''.join(f'<div class="dot" style="--k:{i}"><i>{i+1}</i>{l}</div>' for i, l in enumerate(labels)) + '</div>'
 def fmt(fid, kicker, title, text, extra, img, alt, rot):
     return f'''<div class="fmt-panel" data-f="{fid}" id="{fid}" role="tabpanel"><div class="split"><div><span class="sticker gold" style="--rot:-2deg">{kicker}</span><h3 style="font-size:clamp(1.6rem,3vw,2.3rem);margin-top:16px">{title}</h3><p>{text}</p>{extra}</div>
-<div class="photo" style="--rot:{rot}deg"><img src="assets/img/{img}" alt="{alt}" loading="lazy"></div></div></div>'''
-settings = f'''{phero('Choose a setting', 'Choose a setting', 'Shape the experience around your community: five Sundays, one weekend, or five nights.', 'priest.jpg')}
+<div class="photo" style="--rot:{rot}deg">{pimg(img)}</div></div></div>'''
+settings = f'''{phero('Choose a setting', 'Choose a setting', 'Shape the experience around your community: five Sundays, one weekend, or five nights.', 'priest-at-altar')}
 <section class="section s5" style="padding-bottom:30px"><div class="wrap"><div class="sec-head">{head('A place within parish life', 'A place within parish life')}</div>
 <p class="lead" data-reveal style="max-width:70ch">A continuing resource for adult formation that complements what your parish already offers, while OCIA and sacramental preparation keep their own roles.</p></div></section>
 
@@ -250,9 +280,9 @@ settings = f'''{phero('Choose a setting', 'Choose a setting', 'Shape the experie
 
 <section class="section s5"><div class="wrap">
 <div class="fmt-tabs" role="tablist" aria-label="Formats"><button class="fmt-tab" role="tab" data-f="sundays">1 · Five Sundays</button><button class="fmt-tab" role="tab" data-f="retreat">2 · Retreat weekend</button><button class="fmt-tab" role="tab" data-f="mission">3 · Five-night mission</button></div>
-{fmt('sundays', 'Over five consecutive Sundays', 'A parish preaching event over five Sundays', 'One unit each Sunday for five weeks, introduced in the bulletin and in the homily. After Mass, small groups meet to discuss it.', dots(['Sunday 1','Sunday 2','Sunday 3','Sunday 4','Sunday 5']) + '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="sticker">Bulletin insert</span><span class="sticker">Homily tied to the lectionary</span><span class="sticker">After-Mass small groups</span></div>', 'congregation.jpg', 'A congregation at Mass', 2)}
-{fmt('retreat', 'One weekend, in your own parish', 'A parish retreat weekend', 'All five units in one retreat weekend: Friday evening, three sessions on Saturday and a closing session on Sunday, in your own parish.', '<div class="wk"><div><b>1</b><small>Friday evening</small></div><div class="hi"><b>3</b><small>Saturdays</small></div><div><b>1</b><small>Sunday (concluding)</small></div></div>', 'discussion.jpg', 'Parishioners in discussion around a table', -2)}
-{fmt('mission', 'Five nights with a missionary', 'A parish mission over five nights', 'A missionary leads one theme each night for five nights, within a service of hymns, music and prayer, with written and discussion materials.', dots(['Night 1','Night 2','Night 3','Night 4','Night 5']) + '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="sticker">Written material</span><span class="sticker">Discussion material</span><span class="sticker">Participant material</span></div>', 'prayer.jpg', 'Parishioners seated in the pews in prayer, with a statue of Mary behind them', 2)}
+{fmt('sundays', 'Over five consecutive Sundays', 'A parish preaching event over five Sundays', 'One unit each Sunday for five weeks, introduced in the bulletin and in the homily. After Mass, small groups meet to discuss it.', dots(['Sunday 1','Sunday 2','Sunday 3','Sunday 4','Sunday 5']) + '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="sticker">Bulletin insert</span><span class="sticker">Homily tied to the lectionary</span><span class="sticker">After-Mass small groups</span></div>', 'communion-hands', 'A congregation at Mass', 2)}
+{fmt('retreat', 'One weekend, in your own parish', 'A parish retreat weekend', 'All five units in one retreat weekend: Friday evening, three sessions on Saturday and a closing session on Sunday, in your own parish.', '<div class="wk"><div><b>1</b><small>Friday evening</small></div><div class="hi"><b>3</b><small>Saturdays</small></div><div><b>1</b><small>Sunday (concluding)</small></div></div>', 'altar-rail-prayer', 'Parishioners in discussion around a table', -2)}
+{fmt('mission', 'Five nights with a missionary', 'A parish mission over five nights', 'A missionary leads one theme each night for five nights, within a service of hymns, music and prayer, with written and discussion materials.', dots(['Night 1','Night 2','Night 3','Night 4','Night 5']) + '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="sticker">Written material</span><span class="sticker">Discussion material</span><span class="sticker">Participant material</span></div>', 'blessing-silhouette', 'Parishioners seated in the pews in prayer, with a statue of Mary behind them', 2)}
 </div></section>
 
 <section class="section s1"><div class="wrap"><div class="ocia" data-reveal><div class="txt"><span class="eyebrow" >Other settings</span><h3 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Parish groups and families accompanying OCIA</h3>
@@ -269,13 +299,14 @@ for i, (t, *_ ) in enumerate(UNITS):
     if i == 0: btns += '<span class="step-group">Five connected units</span>'
     if i == 3: btns += '<span class="step-group">Faith celebrated and lived</span>'
     btns += f'<button class="step-btn" role="tab" data-u="{i+1}" aria-selected="false"><span class="n">{i+1}</span><span>{t}</span></button>'
+UNIT_PHOTOS = ['pope-leo-waving', 'pope-leo-praying', 'st-peter-icon', 'confession', 'angel-christmas']
 panels = ''
 for i, (t, q, body, ex) in enumerate(UNITS):
     nxt = f'<button class="btn small" type="button" data-next-unit="{i+2}">Next unit{ARROW}</button>' if i < 4 else f'<a class="btn small" href="#glimpse">See a glimpse of the experience{ARROW}</a>'
-    panels += f'''<article class="unit-panel" data-u="{i+1}" role="tabpanel" id="u{i+1}"{'' if i == 0 else ' hidden'}><span class="sticker" style="--rot:-2deg">Unit {i+1} of 5</span><h2 style="font-size:clamp(1.6rem,3vw,2.4rem);margin-top:14px">{t}</h2>
+    panels += f'''<article class="unit-panel" data-u="{i+1}" role="tabpanel" id="u{i+1}"{'' if i == 0 else ' hidden'}><div class="unit-photo">{pimg(UNIT_PHOTOS[i])}</div><span class="sticker" style="--rot:-2deg">Unit {i+1} of 5</span><h2 style="font-size:clamp(1.6rem,3vw,2.4rem);margin-top:14px">{t}</h2>
 <p class="q">{q}</p><p>{body}</p><div class="callout"><b>What participants explore</b>{ex}</div><div style="margin-top:24px">{nxt}</div></article>'''
 badges = ''.join(f'<span class="badge" data-u="{i+1}" title="Unit {i+1}">{i+1}</span>' for i in range(5))
-units = f'''{phero('The five units', 'Five connected units', 'Explore the faith: how the Church receives it, teaches it, celebrates it, and lives it.', 'scripture.jpg')}
+units = f'''{phero('The five units', 'Five connected units', 'Explore the faith: how the Church receives it, teaches it, celebrates it, and lives it.', 'holy-spirit-dove')}
 <section class="section s5" style="padding-bottom:30px"><div class="wrap" style="max-width:900px"><div class="callout" data-reveal style="text-align:center;margin:0"><b>How every unit begins</b><span style="font:italic 600 clamp(1.2rem,2.4vw,1.6rem)/1.4 var(--serif)">“I love being Catholic because of…”</span><p style="margin:12px auto 0">…and explores one part of the faith in relationship to the whole.</p></div>
 <p class="lead" data-reveal style="text-align:center;margin:28px auto 0">Together, the units help participants understand how the Church <b>receives</b> the faith, <b>teaches</b> it, <b>celebrates</b> it, and <b>lives</b> it.</p></div></section>
 <section class="section s4"><div class="wrap">
@@ -306,7 +337,7 @@ R = [
   ['Short audio episodes for each unit', 'Explanation and conversation', 'Transcripts accompany the audio', 'Source notes accompany the audio']),
 ]
 rc = ''.join(f'''<article class="card res-card" data-reveal style="--d:{i%2*.1:.1f}s"><div class="ic">{ic}</div><h3>{t}</h3><p>{p}</p><button class="tog" type="button" aria-expanded="false">Learn more</button><div class="more"><div><ul>{''.join(f"<li>{x}</li>" for x in items)}</ul></div></div></article>''' for i, (ic, t, p, items) in enumerate(R))
-resources = f'''{phero('Resources', 'Resources for leaders and participants', 'A narrative guide, a leader guide, a participant guide, and podcasts with transcripts.', 'prayer.jpg')}
+resources = f'''{phero('Resources', 'Resources for leaders and participants', 'A narrative guide, a leader guide, a participant guide, and podcasts with transcripts.', 'praying-together')}
 <section class="section s5"><div class="wrap">{head('Prepared and available', 'Four resources, one structure', 'Every resource follows the same units and aims, so readers, leaders and listeners all meet one consistent explanation of the faith.')}
 <div class="grid g2">{rc}</div>
 <p style="margin-top:36px" data-reveal>The materials work together while allowing your parish to choose the format and pace that best fit its community.</p></div></section>'''
@@ -323,7 +354,7 @@ studies = [('The Catechism of the Catholic Church', ''), ('The Second Vatican Co
 def _study_pill(d):
     return '' if not d else '<span class="sticker">Available from Oct 1, 2027</span>'
 sh = ''.join(f'<div class="study {d}" data-reveal style="--d:{i*.08:.2f}s"><div class="w">12<small>weeks</small></div><h4>{t}</h4>{_study_pill(d)}</div>' for i, (t, d) in enumerate(studies))
-beginning = f'''{phero('A beginning, not an ending', 'A beginning, not an ending', 'An ongoing journey of discovery, conversation, and growth in faith.', 'wedding.jpg')}
+beginning = f'''{phero('A beginning, not an ending', 'A beginning, not an ending', 'An ongoing journey of discovery, conversation, and growth in faith.', 'baptism-font')}
 <section class="section s5" style="padding-bottom:30px"><div class="wrap" style="max-width:900px"><figure class="pullquote" data-reveal><span class="pq-mark" aria-hidden="true">“</span><blockquote>I Love Being Catholic is more than a five-week experience. It is <em>an invitation to begin an ongoing journey</em> of discovery, conversation, and growth in faith.</blockquote><span class="pq-rule" aria-hidden="true"></span></figure></div></section>
 <section class="section s4"><div class="wrap split" style="align-items:start">
 <div>{head('The pathway', 'Begin with five weeks, then go deeper', 'Five twelve-week studies continue the journey, each with narratives and participant and leader guides.')}
@@ -332,7 +363,7 @@ beginning = f'''{phero('A beginning, not an ending', 'A beginning, not an ending
 <div>{path}</div></div></section>
 <section class="section s1"><div class="wrap">{head('The twelve-week studies', 'Five studies to continue', center=True)}<div class="studies">{sh}</div></div></section>
 <section class="section s5"><div class="wrap split rev">
-<div class="photo" style="--rot:-2deg" data-reveal="left"><img src="assets/img/photos/lector.webp" alt="A lector reading at the ambo during Mass" loading="lazy" style="object-position:30% 30%"></div>
+<div class="photo" style="--rot:-2deg" data-reveal="left">{pimg('two-priests-talking')}</div>
 <div>{head('Additional support', 'Faithful teaching and thoughtful conversation')}
 <p data-reveal>The curriculum draws on:</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px" data-reveal><span class="sticker gold">Sacred Scripture</span><span class="sticker gold">The Church’s living Tradition</span><span class="sticker gold">The Catechism of the Catholic Church</span></div>
@@ -343,7 +374,7 @@ page('beginning.html', 'A beginning, not an ending — I love being Catholic', '
 
 # ================= GET STARTED =================
 def chk(items): return '<ul class="checks">' + ''.join(f'<li><label><input type="checkbox" data-k="{k}"><span>{x}</span></label></li>' for k, x in items) + '</ul>'
-gs = f'''{phero('Get started', 'Your next step', 'Bringing the program to your parish, from choosing a format to arranging materials.', 'congregation.jpg')}
+gs = f'''{phero('Get started', 'Your next step', 'Bringing the program to your parish, from choosing a format to arranging materials.', 'altar-rail-prayer')}
 <section class="section s5"><div class="wrap">{head('Your next step', 'Bring the program to your parish', 'Work through these four steps with your parish team. Your ticks are saved on this device.', center=True)}
 <div class="meter-row" data-checks-meter style="justify-content:center"><div class="bar-meter" style="max-width:420px"><i></i></div><span class="mtxt">0 of 8 ready</span></div>
 <div class="steps4">

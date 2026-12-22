@@ -246,7 +246,7 @@ a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:4px}
 .q-progress{display:flex;gap:8px;margin-bottom:18px}.q-progress i{flex:1;height:10px;border-radius:9px;border:2px solid var(--edge-soft);background:var(--mint-3);transition:background .4s}.q-progress i.on{background:var(--mint-1)}
 .result{animation:panelIn .6s var(--bounce)}
 .ocia{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--edge-soft);border-radius:var(--r-l);overflow:hidden;box-shadow:0 10px 26px rgba(120,40,50,.16);background:var(--mint-1);color:var(--ink)}
-.ocia .txt{padding:clamp(28px,4vw,56px)}.ocia .img{min-height:320px;background:url(../img/baptism.jpg) center/cover}
+.ocia .txt{padding:clamp(28px,4vw,56px)}.ocia .img{min-height:320px;background:url(../img/cathopic/baptism-family.webp) 45% 40%/cover}
 
 /* ---------- resources ---------- */
 .res-card{display:flex;flex-direction:column;gap:12px}
@@ -1882,3 +1882,9 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{background:#f2ebe6!
 input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{border-color:#9c1031!important;background:#fff!important}
 .contact>*,.contact .card,.contact form,.contact-card,.contact .info{border-color:#c9b3ac!important}
 .contact .lg,.contact img.lg{border-color:#c9b3ac!important}
+
+/* ===== Round 67: licensed Cathopic photographs ===== */
+.ocia .img{background:url(../img/cathopic/baptism-family.webp) 45% 40%/cover!important}
+.unit-photo{margin:0 0 22px;aspect-ratio:16/7;overflow:hidden;border-radius:6px;background:#efe6df}
+.unit-photo img{display:block;width:100%;height:100%;object-fit:cover;max-width:none}
+@media(max-width:700px){.unit-photo{aspect-ratio:4/3}}

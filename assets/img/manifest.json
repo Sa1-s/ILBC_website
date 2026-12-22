@@ -1,32 +1,92 @@
 {
  "images": [
   {
-   "src": "assets/img/ai-originals/baptism.jpg",
-   "bytes": 153721
+   "src": "assets/img/cathopic/altar-rail-prayer.webp",
+   "bytes": 179530
   },
   {
-   "src": "assets/img/ai-originals/prayer.jpg",
-   "bytes": 153494
+   "src": "assets/img/cathopic/angel-christmas.webp",
+   "bytes": 545896
   },
   {
-   "src": "assets/img/ai-originals/wedding.jpg",
-   "bytes": 148846
+   "src": "assets/img/cathopic/baptism-family.webp",
+   "bytes": 460400
   },
   {
-   "src": "assets/img/baptism.jpg",
-   "bytes": 175567
+   "src": "assets/img/cathopic/baptism-font.webp",
+   "bytes": 364962
   },
   {
-   "src": "assets/img/congregation.jpg",
-   "bytes": 169649
+   "src": "assets/img/cathopic/bishop-blessing.webp",
+   "bytes": 518476
   },
   {
-   "src": "assets/img/discussion.jpg",
-   "bytes": 142306
+   "src": "assets/img/cathopic/blessing-silhouette.webp",
+   "bytes": 36298
+  },
+  {
+   "src": "assets/img/cathopic/book-hands.webp",
+   "bytes": 172374
+  },
+  {
+   "src": "assets/img/cathopic/communion-hands.webp",
+   "bytes": 83356
+  },
+  {
+   "src": "assets/img/cathopic/confession.webp",
+   "bytes": 445792
+  },
+  {
+   "src": "assets/img/cathopic/elevation.webp",
+   "bytes": 325694
+  },
+  {
+   "src": "assets/img/cathopic/holy-spirit-dove.webp",
+   "bytes": 635302
+  },
+  {
+   "src": "assets/img/cathopic/pews-prayer.webp",
+   "bytes": 184558
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-praying.webp",
+   "bytes": 156076
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-waving.webp",
+   "bytes": 98256
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo.webp",
+   "bytes": 227204
+  },
+  {
+   "src": "assets/img/cathopic/praying-together.webp",
+   "bytes": 156264
+  },
+  {
+   "src": "assets/img/cathopic/priest-at-altar.webp",
+   "bytes": 358194
+  },
+  {
+   "src": "assets/img/cathopic/priest-listening.webp",
+   "bytes": 351896
+  },
+  {
+   "src": "assets/img/cathopic/rosary-hands.webp",
+   "bytes": 70604
+  },
+  {
+   "src": "assets/img/cathopic/st-peter-icon.webp",
+   "bytes": 1031238
+  },
+  {
+   "src": "assets/img/cathopic/two-priests-talking.webp",
+   "bytes": 307836
   },
   {
    "src": "assets/img/liguori-logo.png",
-   "bytes": 58510
+   "bytes": 64280
   },
   {
    "src": "assets/img/logo-lockup-black.png",
@@ -53,68 +113,12 @@
    "bytes": 301018
   },
   {
-   "src": "assets/img/parish/church.webp",
-   "bytes": 209572
-  },
-  {
-   "src": "assets/img/parish/heart.webp",
-   "bytes": 69114
-  },
-  {
-   "src": "assets/img/parish/jesus.webp",
-   "bytes": 207920
-  },
-  {
-   "src": "assets/img/parish/nun.webp",
-   "bytes": 218630
-  },
-  {
-   "src": "assets/img/parish/pope.webp",
-   "bytes": 271442
-  },
-  {
-   "src": "assets/img/parish/priest.webp",
-   "bytes": 226934
-  },
-  {
-   "src": "assets/img/parish/reader.webp",
-   "bytes": 223936
-  },
-  {
-   "src": "assets/img/parish/server.webp",
-   "bytes": 256582
-  },
-  {
-   "src": "assets/img/photos/lector.webp",
-   "bytes": 73212
-  },
-  {
-   "src": "assets/img/photos/mass.webp",
-   "bytes": 174060
-  },
-  {
-   "src": "assets/img/photos/procession.webp",
-   "bytes": 167938
-  },
-  {
-   "src": "assets/img/photos/sister.webp",
-   "bytes": 134242
-  },
-  {
-   "src": "assets/img/prayer.jpg",
-   "bytes": 200789
-  },
-  {
-   "src": "assets/img/priest.jpg",
-   "bytes": 159464
-  },
-  {
    "src": "assets/img/sacred-heart-3d.png",
-   "bytes": 177031
+   "bytes": 182801
   },
   {
    "src": "assets/img/sacred-heart-3d.webp",
-   "bytes": 50698
+   "bytes": 56466
   },
   {
    "src": "assets/img/sacred-heart-black.png",
@@ -122,7 +126,7 @@
   },
   {
    "src": "assets/img/sacred-heart-color-sq.png",
-   "bytes": 107956
+   "bytes": 113726
   },
   {
    "src": "assets/img/sacred-heart-color.png",
@@ -130,35 +134,27 @@
   },
   {
    "src": "assets/img/sacred-heart-white-sq.png",
-   "bytes": 89828
+   "bytes": 95598
   },
   {
    "src": "assets/img/sacred-heart-white.png",
    "bytes": 350315
   },
   {
-   "src": "assets/img/scripture.jpg",
-   "bytes": 102755
-  },
-  {
    "src": "assets/img/seal-512.png",
-   "bytes": 411267
+   "bytes": 417037
   },
   {
    "src": "assets/img/seal.png",
-   "bytes": 262741
+   "bytes": 268511
   },
   {
    "src": "assets/img/sixjars-color.png",
-   "bytes": 134457
+   "bytes": 140227
   },
   {
    "src": "assets/img/sixjars-cream.png",
-   "bytes": 112255
-  },
-  {
-   "src": "assets/img/wedding.jpg",
-   "bytes": 198738
+   "bytes": 118025
   }
  ]
 }
