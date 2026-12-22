@@ -102,7 +102,7 @@ def page(fname, title, desc, body, cta_html=None, band_start=0):
 
 # Licensed Cathopic photographs (Liguori Publications licence; for this project only). key: (focal point, description)
 PHOTOS = {
- 'angel-christmas': ('50% 62%', 'A Christmas angel ornament holding a Gloria banner among red baubles'),
+ 'angel-christmas': ('50% 36%', 'A Christmas angel ornament holding a Gloria banner among red baubles'),
  'book-hands': ('50% 62%', 'Hands holding an open liturgical book'),
  'st-peter-icon': ('45% 22%', 'A painted icon of Saint Peter holding the keys and an open book'),
  'baptism-family': ('45% 40%', 'A priest baptizing a baby as the family gathers close'),
@@ -127,7 +127,9 @@ PHOTOS = {
 def pimg(k, cls='', lazy=True):
     pos, alt = PHOTOS[k]
     c = f' class="{cls}"' if cls else ''
-    return f'<img{c} src="assets/img/cathopic/{k}.webp" alt="{alt}"{" loading=\"lazy\"" if lazy else ""} decoding="async" style="object-position:{pos}">'
+    sizes = '100vw' if cls == 'sc-photo' else '(max-width: 860px) 100vw, 50vw'
+    eager = '' if lazy else ' fetchpriority="high"'
+    return f'<img{c} src="assets/img/cathopic/{k}.webp" srcset="assets/img/cathopic/{k}-800.webp 800w, assets/img/cathopic/{k}.webp 1600w" sizes="{sizes}" alt="{alt}"{" loading=\"lazy\"" if lazy else ""}{eager} decoding="async" style="object-position:{pos}">'
 
 def phero(crumb, h1, sub, bg):
     pos, alt = PHOTOS[bg]
