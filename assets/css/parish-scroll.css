@@ -334,3 +334,18 @@ html.in-hook .jbtn,html.in-hook .jpanel{opacity:0!important;pointer-events:none!
 /* the load-in rise runs on the whole title block, so the scroll fade on each title stays in control */
 .sc .sc-title:first-child{animation:none!important}
 .sc .sc-titles{animation:sc-rise 1s cubic-bezier(.2,.8,.2,1) both .15s}
+
+/* ===== Round 68: opening screen shows the program, launch date and buttons ===== */
+.sc .sc-head{display:grid;overflow:hidden;box-sizing:border-box}
+.sc .sc-intro,.sc .sc-because{grid-area:1/1;align-self:start}
+.sc .sc-because{opacity:0}
+.sc .sc-name{margin:0;font:700 clamp(30px,3.6vw,54px)/1.05 Georgia,"Times New Roman",serif;color:#9c1031;letter-spacing:-.02em}
+.sc .sc-name strong{color:#9c1031}
+.sc .sc-sub{margin:.35em 0 0;font:600 clamp(12px,1vw,15px)/1.3 Arial,Helvetica,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#3b2a2c}
+.sc .sc-launch{margin:.6em 0 0;font:italic 600 clamp(16px,1.35vw,21px)/1.3 Georgia,"Times New Roman",serif;color:#b8860b}
+.sc .sc-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.sc .sc-btns .btn{padding:11px 20px;font-size:15px}
+.sc:not(.sc-intro-on) .sc-btns{pointer-events:none}
+@media(max-width:700px){.sc .sc-name{font-size:clamp(26px,8vw,34px)}.sc .sc-sub{font-size:10px;letter-spacing:.14em}.sc .sc-launch{font-size:15px}.sc .sc-btns{gap:8px;margin-top:10px}.sc .sc-btns .btn{padding:9px 14px;font-size:13px}}
+@media(max-height:700px) and (min-width:701px){.sc .sc-name{font-size:clamp(26px,3vw,40px)}.sc .sc-btns{margin-top:8px}}
+.sc .sc-sub,.sc .sc-launch,.sc .sc-name{max-width:none!important;margin-left:auto!important;margin-right:auto!important;text-align:center}

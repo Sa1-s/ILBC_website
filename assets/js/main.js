@@ -63,10 +63,10 @@
     jpanel.innerHTML = '<h4>Your journey</h4><p>' + (done === QUESTS.length ? 'You have seen it all. Your parish is ready to begin.' : 'Explore the site, one stop at a time. Progress stays on this device only.') + '</p><ol>' +
       QUESTS.map(function (q, i) { var d = q[2](); return '<li class="' + (d ? 'done' : '') + '"><a href="' + q[3] + '"><i>' + (d ? '✓' : i + 1) + '</i><span>' + q[1] + '</span></a></li>'; }).join('') +
       '</ol>' + (done === QUESTS.length ? '<a class="btn small" href="get-started.html#contact">Contact Liguori</a> ' : '') + '<button class="reset" type="button">Start over</button>';
-    if (done === QUESTS.length && !state.done) { state.done = true; save(state); confetti(); toast('Journey complete — you are ready to bring this to your parish.'); }
+    if (done === QUESTS.length && !state.done) { state.done = true; save(state); }
     if (done < QUESTS.length && state.done) { state.done = false; save(state); }
   }
-  function progress(msg) { save(state); renderJourney(); if (msg) toast(msg); }
+  function progress(msg) { save(state); renderJourney(); }
   function pageKey() { var f = location.pathname.split('/').pop().replace('.html', ''); return f || 'index'; }
   function markPage() { var k = pageKey(); if (!state.pages[k]) { state.pages[k] = 1; save(state); } }
 
@@ -83,8 +83,8 @@
     updatePath(); ticking = false;
   }
   addEventListener('scroll', function () { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
-  var ORDER = ['index.html', 'invitation.html', 'settings.html', 'units.html', 'resources.html', 'beginning.html', 'get-started.html'];
-  var NAMES = ['Home', 'Welcome', 'Formats', 'Lessons', 'Library', 'Pathway', 'Get started'];
+  var ORDER = ['index.html', 'invitation.html', 'units.html', 'settings.html', 'resources.html', 'beginning.html', 'get-started.html'];
+  var NAMES = ['Home', 'The Invitation', 'The Five Units', 'Settings', 'Resources', 'Pathway', 'Get Started'];
   var toNext = $('.to-next'), toPrev = $('.to-prev');
   function setNext() {
     if (!toNext) return; var f = location.pathname.split('/').pop() || 'index.html', i = ORDER.indexOf(f);
@@ -133,7 +133,9 @@
     var journey = root.querySelector('#sc-journey');
     var scenes = Array.prototype.slice.call(root.querySelectorAll('.sc-scene'));
     var titles = Array.prototype.slice.call(root.querySelectorAll('.sc-title'));
-    var N = scenes.length, LAST = N - 1, FADE = .38, TOTAL = LAST + .5;
+    var N = scenes.length, LAST = N - 1, FADE = .38, TOTAL = LAST + .8;
+    var head = root.querySelector('.sc-head'), intro = root.querySelector('.sc-intro'), because = root.querySelector('.sc-because');
+    var headPad = head ? (parseFloat(getComputedStyle(head).paddingTop) + parseFloat(getComputedStyle(head).paddingBottom)) : 0;
     var clamp = function (v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); };
     var smooth = function (v) { v = clamp(v); return v * v * (3 - 2 * v); };
     var alive = true, queued = false, cur = null;
@@ -144,7 +146,18 @@
       if (cur === null || reduce || Math.abs(target - cur) > 2) cur = target; else cur += (target - cur) * .12;
       if (Math.abs(target - cur) < .001) cur = target; else schedule();
       var p = cur;
-      var ins = scenes.map(function (el, k) { return k === 0 ? 1 : smooth((p - (k - FADE)) / FADE); });
+      /* first screen: program name, launch date and buttons; a short scroll hands over to "I love being Catholic because of…" */
+      var iv = smooth((p - .08) / .3);
+      if (intro && because) {
+        intro.style.opacity = (1 - iv).toFixed(3); intro.style.visibility = iv >= 1 ? 'hidden' : '';
+        intro.style.transform = reduce ? '' : 'translateY(' + (-14 * iv).toFixed(1) + 'px)';
+        because.style.opacity = iv.toFixed(3);
+        var hi = intro.offsetHeight, hb = because.offsetHeight;
+        head.style.height = (hi + (hb - hi) * iv + headPad).toFixed(1) + 'px';
+        root.classList.toggle('sc-intro-on', iv < .5);
+      }
+      var q = Math.max(0, p - .3);
+      var ins = scenes.map(function (el, k) { return k === 0 ? 1 : smooth((q - (k - FADE)) / FADE); });
       scenes.forEach(function (el, k) {
         /* the arriving scene fades in on top; the leaving one fades out a little faster, so they never sit half-and-half */
         /* the arriving scene fades in on top of the one leaving, which stays solid underneath: no pale wash in between */
@@ -156,14 +169,14 @@
         var ph = el.querySelector('.sc-photo, .sc-plain img');
         if (ph && !reduce) {
           /* settles gently: a touch larger and lower as it arrives, coming to rest as it holds */
-          var u = k === 0 ? clamp(p / .6) * .0 + 1 : smooth((p - (k - FADE)) / (FADE + .6));
+          var u = k === 0 ? clamp(p / .6) * .0 + 1 : smooth((q - (k - FADE)) / (FADE + .6));
           ph.style.transform = 'translateY(' + ((1 - u) * 2.2).toFixed(2) + '%) scale(' + (1.06 - .06 * u).toFixed(4) + ')';
         }
         el.setAttribute('aria-hidden', o > .5 && !covered ? 'false' : 'true');
       });
       titles.forEach(function (t, k) {
-        var a = k === 0 ? 1 : smooth((p - (k - .3)) / .25);
-        var b = k === LAST ? 0 : smooth((p - (k + .55)) / .13);
+        var a = k === 0 ? 1 : smooth((q - (k - .3)) / .25);
+        var b = k === LAST ? 0 : smooth((q - (k + .55)) / .13);
         var o = a * (1 - b);
         t.style.opacity = o.toFixed(3);
         t.style.transform = reduce ? '' : 'translateY(' + ((1 - a) * 22 - b * 14).toFixed(1) + 'px)';
@@ -235,7 +248,7 @@
 
     /* contact form -> email app */
     var f = $('form.compose');
-    if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var d = new FormData(f); location.href = 'mailto:' + f.getAttribute('data-to') + '?subject=' + encodeURIComponent('I Love Being Catholic — parish enquiry') + '&body=' + encodeURIComponent('Name: ' + d.get('name') + '\nParish: ' + d.get('parish') + '\nEmail: ' + d.get('email') + '\nFormat of interest: ' + d.get('format') + '\n\n' + d.get('message')); });
+    if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var d = new FormData(f); location.href = 'mailto:' + f.getAttribute('data-to') + '?subject=' + encodeURIComponent('I Love Being Catholic — parish inquiry') + '&body=' + encodeURIComponent('Name: ' + d.get('name') + '\nParish: ' + d.get('parish') + '\nEmail: ' + d.get('email') + '\nSetting of interest: ' + d.get('format') + '\n\n' + d.get('message')); });
     onScroll();
   }
 
@@ -251,7 +264,7 @@
     function render() {
       if (i >= Q.length) {
         var best = Object.keys(score).sort(function (a, b) { return score[b] - score[a]; })[0];
-        box.innerHTML = '<div class="result"><span class="sticker gold" style="--rot:-2deg">Your match</span><h3 style="margin-top:14px">' + NAMES[best] + '</h3><p>A starting point for the conversation with your parish team. Every format covers the same five units.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn small" type="button" data-show="' + best + '">See this format</button><button class="btn light small" type="button" data-again>Try again</button></div></div>';
+        box.innerHTML = '<div class="result"><span class="sticker gold" style="--rot:-2deg">Your match</span><h3 style="margin-top:14px">' + NAMES[best] + '</h3><p>A starting point for the conversation with your parish team. Every setting covers the same five units.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn small" type="button" data-show="' + best + '">See this setting</button><button class="btn light small" type="button" data-again>Try again</button></div></div>';
         state.setting = true; progress('Setting picked'); return;
       }
       box.innerHTML = '<div class="q-progress">' + Q.map(function (_, k) { return '<i class="' + (k <= i ? 'on' : '') + '"></i>'; }).join('') + '</div><div class="q-step">Question ' + (i + 1) + ' of ' + Q.length + '</div><h3>' + Q[i][0] + '</h3><div class="opts">' + Q[i][1].map(function (o) { return '<button class="opt" type="button" data-v="' + o[1] + '">' + o[0] + '</button>'; }).join('') + '</div>';

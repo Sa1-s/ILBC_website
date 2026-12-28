@@ -24,8 +24,8 @@ I_PHONE = svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1
 I_MAIL = svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/>')
 I_GLOBE = svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>')
 
-NAV = [('index.html', 'Home'), ('invitation.html', 'Welcome'), ('settings.html', 'Formats'),
-       ('units.html', 'Lessons'), ('resources.html', 'Library'), ('beginning.html', 'Pathway')]
+NAV = [('index.html', 'Home'), ('invitation.html', 'The Invitation'), ('units.html', 'The Five Units'),
+       ('settings.html', 'Settings'), ('resources.html', 'Resources'), ('beginning.html', 'Pathway')]
 SITE = 'I love being Catholic'
 
 def header(cur):
@@ -35,7 +35,7 @@ def header(cur):
 <header class="header"><div class="bar">
 <a class="brand" href="index.html" aria-label="{SITE} — home"><img src="assets/img/sacred-heart-3d.webp" alt="" width="46" height="46"><b>{SITE}</b></a>
 <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
-<nav class="nav" id="nav" aria-label="Main"><ul>{items}<li><a class="cta" href="get-started.html"{AC if cur == 'get-started.html' else ''}>Get started</a></li></ul></nav>
+<nav class="nav" id="nav" aria-label="Main"><ul>{items}<li><a class="cta" href="get-started.html"{AC if cur == 'get-started.html' else ''}>Get Started</a></li></ul></nav>
 </div></header>'''
 
 I_MAIL = svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/>')
@@ -45,7 +45,7 @@ I_PIN = svg('<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><
 I_HEART = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z"/></svg>'
 
 def footer():
-    links = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV + [('get-started.html', 'Get started')])
+    links = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV + [('get-started.html', 'Get Started')])
     return f'''<footer class="foot"><div class="foot-glow" aria-hidden="true"></div>
 <div class="wrap foot-grid">
 <div class="foot-brand"><div class="fb"><img src="assets/img/sacred-heart-3d.webp" alt="" width="72" height="72"><b>{SITE}</b></div>
@@ -70,8 +70,8 @@ def footer():
 <a class="to-next" href="invitation.html" aria-label="Next page"><span class="nx-t">Next</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <button class="to-top" aria-label="Back to top">{UP}</button>'''
 
-def cta(title='An invitation to begin', text='Gather adults who want to understand their faith more fully, even those unsure where to begin. Choose a format and make room for their questions.',
-        b1=('get-started.html', 'Plan your next step'), b2=('units.html', 'Explore the five units')):
+def cta(title='An invitation to begin', text='Gather adults who want to understand their faith more fully, even those unsure where to begin. Choose a setting and make room for their questions.',
+        b1=('get-started.html', 'Plan Your Next Step'), b2=('units.html', 'Explore the Five Units')):
     return f'''<section class="cta on-ink"><div class="wrap"><img class="s" src="assets/img/sacred-heart-3d.webp" alt="" width="110" height="110" data-reveal="zoom">
 <h2 data-reveal>{title}</h2><p data-reveal style="--d:.1s">{text}</p>
 <div class="btns" data-reveal style="--d:.2s"><a class="btn gold" href="{b1[0]}">{b1[1]}{ARROW}</a><a class="btn light" href="{b2[0]}">{b2[1]}</a></div></div></section>'''
@@ -107,12 +107,12 @@ PHOTOS = {
  'st-peter-icon': ('45% 22%', 'A painted icon of Saint Peter holding the keys and an open book'),
  'baptism-family': ('45% 40%', 'A priest baptizing a baby as the family gathers close'),
  'elevation': ('55% 30%', 'A priest elevating the host above the chalice'),
- 'pope-leo': ('50% 46%', 'The Holy Father in white vestments, hands joined'),
+ 'pope-leo': ('50% 40%', 'The Holy Father in white vestments, hands joined'),
  'pope-leo-waving': ('45% 55%', 'The Holy Father smiling and waving'),
  'baptism-font': ('45% 45%', 'A priest pouring water over a baby at the baptismal font'),
  'holy-spirit-dove': ('50% 52%', 'A painted dove of the Holy Spirit surrounded by angels'),
  'altar-rail-prayer': ('60% 50%', 'Parishioners praying at the altar rail'),
- 'praying-together': ('50% 22%', 'Women praying together at Mass with open hands, one holding a rosary'),
+ 'praying-together': ('50% 6%', 'Women praying together at Mass with open hands, one holding a rosary'),
  'pope-leo-praying': ('32% 45%', 'The Holy Father with hands joined in prayer'),
  'rosary-hands': ('50% 40%', 'Hands holding a wooden rosary'),
  'confession': ('55% 45%', 'A man kneeling at the confessional in a stone church'),
@@ -124,17 +124,36 @@ PHOTOS = {
  'communion-hands': ('55% 55%', 'Hands receiving Holy Communion'),
  'priest-listening': ('50% 32%', 'A priest listening closely to a young woman on a stone bench'),
 }
-def pimg(k, cls='', lazy=True):
+import json as _json
+WIDTHS = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photo_widths.json')))
+# where a tall phone screen needs a different crop from a wide screen (x% y%)
+PORTRAIT_POS = {}
+# where a very short, wide screen (phone held sideways) needs the crop higher, to keep faces in view
+SHORT_POS = {'pope-leo': '50% 20%', 'st-peter-icon': '45% 10%', 'two-priests-talking': '50% 18%', 'baptism-font': '45% 32%', 'bishop-blessing': '55% 28%', 'elevation': '55% 18%'}
+def _srcset(k):
+    return ', '.join(f'assets/img/cathopic/{k}-{w}.webp {w}w' for w in WIDTHS[k])
+def _src(k):
+    ws = WIDTHS[k]; return f'assets/img/cathopic/{k}-{[w for w in ws if w <= 1024][-1]}.webp'
+def _pos(k):
+    pos = PHOTOS[k][0]; pp = PORTRAIT_POS.get(k)
+    ps = SHORT_POS.get(k)
+    return f'--pos:{pos}' + (f';--pos-p:{pp}' if pp else '') + (f';--pos-s:{ps}' if ps else '')
+LAZY = ' loading="lazy"'
+def pimg(k, cls='', lazy=True, sizes=None):
     pos, alt = PHOTOS[k]
     c = f' class="{cls}"' if cls else ''
-    sizes = '100vw' if cls == 'sc-photo' else '(max-width: 860px) 100vw, 50vw'
+    if cls == 'sc-photo' and not sizes:   # full-bleed scene: on tall screens the photo is cropped to the height, so it needs more pixels
+        from PIL import Image as _I
+        _w, _h = _I.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f'assets/img/cathopic/{k}-640.webp')).size
+        sizes = f'(max-aspect-ratio: 1/1) {round(_w / _h * 80)}vh, 100vw'
+    sizes = sizes or '(max-width: 860px) 100vw, 50vw'
     eager = '' if lazy else ' fetchpriority="high"'
-    return f'<img{c} src="assets/img/cathopic/{k}.webp" srcset="assets/img/cathopic/{k}-800.webp 800w, assets/img/cathopic/{k}.webp 1600w" sizes="{sizes}" alt="{alt}"{" loading=\"lazy\"" if lazy else ""}{eager} decoding="async" style="object-position:{pos}">'
+    return f'<img{c} src="{_src(k)}" srcset="{_srcset(k)}" sizes="{sizes}" alt="{alt}"{LAZY if lazy else ""}{eager} decoding="async" style="{_pos(k)}">'
 
 def phero(crumb, h1, sub, bg):
     pos, alt = PHOTOS[bg]
     return f'''<section class="page-hero ph2"><div class="wrap ph-text"><div class="panel"><div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; {crumb}</div><h1>{h1}</h1><p>{sub}</p></div></div>
-<div class="ph-img"><div class="bg" role="img" aria-label="{alt}" style="background-image:url(assets/img/cathopic/{bg}.webp);background-position:{pos}"></div></div></section>'''
+<div class="ph-img"><div class="bg">{pimg(bg, 'ph-photo', False, '100vw')}</div></div></section>'''
 
 def head(eyebrow, h2, p='', center=False):
     pp = f'<p class="lead" data-reveal style="--d:.1s">{p}</p>' if p else ''
@@ -177,7 +196,7 @@ CHEV_L = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="cu
 CHEV_R = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
 hook_html = f"""<div class="sc" id="hook"><a class="sc-skip" href="#sc-after">Skip to the page</a>
 <section id="sc-journey" aria-label="I love being Catholic because of: six scenes"><div class="sc-sticky">
-<div class="sc-head"><p class="sc-kicker">I love being <strong>Catholic</strong> because of</p><div class="sc-titles"><h2 class="sc-title" data-i="0">the Magisterium and the Deposit of Faith</h2><h2 class="sc-title" data-i="1">Sacred Scripture</h2><h2 class="sc-title" data-i="2">the Catechism</h2><h2 class="sc-title" data-i="3">the Sacraments</h2><h2 class="sc-title" data-i="4">the Smells and Bells</h2><h2 class="sc-title" data-i="5"><em>Above all,</em> Jesus Christ</h2></div></div>
+<div class="sc-head"><div class="sc-intro"><p class="sc-name">I Love Being <strong>Catholic</strong></p><p class="sc-sub">An invitation to parish adult formation</p><p class="sc-launch">Coming Pentecost Sunday, May 16, 2027.</p><div class="sc-btns"><a class="btn" href="units.html">Explore the Five Units{ARROW}</a><a class="btn light" href="get-started.html">Plan Your Parish’s Next Step</a></div></div><div class="sc-because"><p class="sc-kicker">I love being <strong>Catholic</strong> because of</p><div class="sc-titles"><h2 class="sc-title" data-i="0">the Magisterium and the Deposit of Faith</h2><h2 class="sc-title" data-i="1">Sacred Scripture</h2><h2 class="sc-title" data-i="2">the Catechism</h2><h2 class="sc-title" data-i="3">the Sacraments</h2><h2 class="sc-title" data-i="4">the Smells and Bells</h2><h2 class="sc-title" data-i="5"><em>Above all,</em> Jesus Christ</h2></div></div></div>
 <div class="sc-stage"><figure class="sc-scene" data-i="0">{pimg('pope-leo', 'sc-photo', False)}</figure><figure class="sc-scene" data-i="1">{pimg('st-peter-icon', 'sc-photo', True)}</figure><figure class="sc-scene" data-i="2">{pimg('two-priests-talking', 'sc-photo', True)}</figure><figure class="sc-scene" data-i="3">{pimg('baptism-font', 'sc-photo', True)}</figure><figure class="sc-scene" data-i="4">{pimg('bishop-blessing', 'sc-photo', True)}</figure><figure class="sc-scene" data-i="5">{pimg('elevation', 'sc-photo', True)}</figure></div>
 </div></section>
 <section id="sc-after" class="sc-after"><p class="sc-small">One heart, a living faith.</p><h2 class="sc-close">A faith that lives<br>in all of us.</h2></section></div>"""
@@ -185,11 +204,11 @@ home = f'''
 {hook_html}
 <section class="hero" id="intro"><div class="blob a"></div><div class="blob b"></div><div class="wrap">
 <div><span class="eyebrow hero-line">Parish adult formation</span>
-<h1 class="hero-line" style="--i:1">I love being <span class="hl">Catholic</span></h1>
+<h1 class="hero-line" style="--i:1">I Love Being <span class="hl">Catholic</span></h1>
 <p class="sub hero-line" style="--i:2">An invitation to parish adult formation</p>
-<p class="hero-line" style="--i:3">Make I Love Being Catholic part of your parish’s adult formation. Five connected units show how Church teaching, Scripture, the sacraments and daily life belong together in Jesus Christ.</p>
-<strong class="tagline hero-line" style="--i:4">Five connected units. One welcoming invitation.</strong>
-<div class="btns hero-line" style="--i:5"><a class="btn" href="units.html">Explore the five units{ARROW}</a><a class="btn light" href="settings.html">Choose a setting</a></div></div>
+<p class="hero-line" style="--i:3">Discover how Church teaching, Sacred Scripture, the sacraments, and everyday Catholic life belong together in Jesus Christ. I Love Being Catholic is a five-unit formation program for adults, designed to help parishes welcome questions, deepen understanding, and renew love for the faith.</p>
+<strong class="tagline hero-line" style="--i:4">Coming Pentecost Sunday, May 16, 2027.</strong>
+<div class="btns hero-line" style="--i:5"><a class="btn" href="units.html">Explore the Five Units{ARROW}</a><a class="btn light" href="get-started.html">Plan Your Parish’s Next Step</a></div></div>
 <div class="stage hero-line" style="--i:3"><div class="orbit"></div><div class="orbit-wrap">{orbit}</div>
 <div class="seal"><img src="assets/img/sacred-heart-3d.webp" alt="I Love Being Catholic Sacred Heart emblem: cross, flame and crown of thorns" width="300" height="300"></div>
 </div>
@@ -198,9 +217,8 @@ home = f'''
 
 <section class="section s3"><div class="wrap split">
 <div>{head('The invitation', 'A familiar gesture can open the door to a fuller faith')}
-<p data-reveal>A familiar gesture, a passage heard at Mass or a question about Church teaching can open the door. The program starts there and traces the links between belief, worship, prayer and daily life.</p>
-<p data-reveal>No prior course of study is assumed. Longtime parishioners and adults seeking a fresh understanding are invited to bring their questions, with room for honest reflection.</p>
-<a class="link-arrow" data-reveal href="invitation.html">Read the invitation {ARROW}</a></div>
+<p data-reveal>A familiar gesture, a passage heard at Mass, or a question about Church teaching can open the door to a deeper faith. No prior study is required; all adults are welcome.</p>
+<a class="link-arrow" data-reveal href="invitation.html">Read the Invitation {ARROW}</a></div>
 <div class="photo" style="--rot:2deg" data-reveal="right">{pimg('book-hands')}</div>
 </div></section>
 
@@ -209,7 +227,7 @@ home = f'''
 <div class="scroller" data-reveal tabindex="0" aria-label="The five units">{ucards}</div></div></section>
 
 <section class="section s5"><div class="wrap">
-{head('Choose a setting', 'A place within parish life', 'A continuing resource for your parish’s adult formation, with at least three formats to fit your community.', center=True)}
+{head('Choose a setting', 'A place within parish life', 'Choose a setting that suits your parish: five Sundays, a retreat weekend, or a five-night parish mission.', center=True)}
 <div class="arches">
 <article class="card res-card" data-reveal><div class="ic">{I_CAL}</div><span class="sticker">Five Sundays</span><h3>A parish preaching event</h3><p>Introduce one unit each week through the bulletin and the homily, then gather in small groups after Mass.</p><a class="link-arrow" href="settings.html#sundays">Learn more {ARROW}</a></article>
 <article class="card res-card" data-reveal style="--d:.1s"><div class="ic">{I_HOUSE}</div><span class="sticker">One weekend</span><h3>A parish retreat weekend</h3><p>Five presentations with discussion, from Friday evening to Sunday, in your own parish.</p><a class="link-arrow" href="settings.html#retreat">Learn more {ARROW}</a></article>
@@ -217,8 +235,7 @@ home = f'''
 </div></div></section>
 
 <section class="section s4"><div class="wrap split">
-<div>{head('Prepared and available', 'Resources for leaders and participants', 'The materials work together while allowing your parish to choose the format and pace that best fit its community.')}
-<p data-reveal>Four resources share one structure, so readers at home, facilitators, and listeners all meet the same clear account of the faith.</p>
+<div>{head('What the program includes', 'Resources for leaders and participants', 'Four coordinated resources help participants, leaders, and listeners explore the same five units.')}
 <a class="btn light" data-reveal href="resources.html">See all resources{ARROW}</a></div>
 <div class="honey" data-reveal="right"><div class="row a">
 <a class="hexwrap" href="resources.html"><div class="hex"><span class="ic">{I_BOOK}</span><h3>Narrative guide</h3><p>The main account of the faith</p></div></a>
@@ -229,59 +246,54 @@ home = f'''
 </div></section>
 
 <section class="section on-ink"><div class="wrap split">
-<div>{head('A beginning, not an ending', 'More than a five-week experience')}
-<p data-reveal>An invitation to an ongoing journey of discovery, conversation and growth in faith, followed by five twelve-week studies that go deeper.</p>
-<p data-reveal>Two are complete and ready for use. Three others are under development and scheduled to be ready by October 1, 2027.</p>
-<p class="count" data-reveal><span data-countdown="2027-10-01">0</span> <small style="font:600 1rem var(--sans);">days until all five are ready</small></p>
+<div>{head('A beginning, not an ending', 'More than a five-unit experience')}
+<p data-reveal>The five-unit introduction opens the way to further twelve-week studies for ongoing parish formation.</p>
 <a class="btn gold" data-reveal href="beginning.html">See the pathway{ARROW}</a></div>
 <div class="photo" style="--rot:-2deg" data-reveal="right">{pimg('rosary-hands')}</div></div></section>
 '''
 page('index.html', 'I love being Catholic — An invitation to parish adult formation', 'Five connected units. One welcoming invitation. A parish adult formation program from Liguori Publications.', home,
-     cta('Bring I Love Being Catholic to your parish', 'The five narratives, coordinated leader and participant guides, podcasts, and supporting materials are prepared and available for use.'), band_start=-1)
+     cta('Bring I Love Being Catholic to your parish', 'The program is planned for launch on Pentecost Sunday, May 16, 2027. Explore the five units and talk with us about bringing it to your parish.'), band_start=-1)
 
 # ================= INVITATION =================
 kit = [('Five connected units', I_NET), ('A narrative guide', I_BOOK), ('A leader guide', I_COMPASS), ('A participant guide', I_PENCIL), ('Companion podcasts with transcripts', I_PHONES)]
 aims = ['Connect belief with worship and daily life', 'Find reliable sources for further learning', 'Understand more clearly the meaning of Catholic practices']
-inv = f'''{phero('The invitation', 'The invitation', 'Why bring this experience to your parish, and who it is for.', 'pews-prayer')}
+inv = f'''{phero('The Invitation', 'The Invitation', 'A welcoming five-unit Catholic adult formation program, designed for parishes and adults who want to deepen their understanding of the faith.', 'pews-prayer')}
 <section class="section s5"><div class="wrap split">
-<div>{head('Why bring it', 'Why bring this experience to your parish')}
-<p class="lead" data-reveal>A familiar gesture, a passage heard at Mass, or a question about Church teaching can open the door to a fuller understanding of Catholic faith.</p>
-<p data-reveal>I Love Being Catholic begins with those recognizable experiences and helps participants follow the connections among belief, worship, prayer, and daily choices.</p>
-<p data-reveal>Adult formation is part of parish life, not a one-off course. The units return to central questions, and the companion materials give leaders a shared foundation.</p></div>
+<div>{head('Why bring it', 'Why Bring This Program to Your Parish?')}
+<p class="lead" data-reveal>Faith is part of daily parish life. Beginning with familiar Catholic practices and questions, the program helps adults connect belief, worship, prayer, and daily choices. The coordinated materials support leaders in guiding thoughtful conversation.</p></div>
 <div class="photo" style="--rot:2deg" data-reveal="right">{pimg('baptism-family')}</div></div></section>
 
 <section class="section s3"><div class="wrap split rev">
 <div class="photo" style="--rot:-2deg" data-reveal="left">{pimg('priest-listening')}</div>
 <div>{head('A welcome', 'A welcome for adults with questions')}
-<p data-reveal>No prior study is assumed. Longtime parishioners and newcomers alike are welcome to bring their questions, including hard ones.</p>
-<div class="callout" data-reveal><b>What “love” means here</b>“Love” expresses an invitation to informed belonging, with room for honest reflection.</div></div></div></section>
+<p data-reveal>No prior study is needed. Longtime parishioners and adults seeking a fresh understanding are welcome to bring their questions, including difficult ones, in an atmosphere of respect and honest reflection.</p></div></div></section>
 
 <section class="section s1"><div class="wrap">
 {head('Learning aims', 'The learning aims are practical', 'Prayer and guided conversation help participants consider how what they learn takes shape beyond the gathering.', center=True)}
 <div class="grid g3 aims-flow">{''.join(f'<article class="card" data-reveal style="--d:{i*.1:.1f}s"><span class="step-no">Step {i+1}</span><h3 style="margin-top:18px">{t}</h3></article>' for i,t in enumerate(aims))}</div></div></section>
 
 <section class="section on-ink"><div class="wrap">
-{head('Ready for your parish', 'Ready for your parish to use', 'The complete program brings together everything below. Your parish can choose the setting that best serves its people and begin with materials prepared for that purpose.')}
+{head('Looking ahead', 'What Your Parish Can Look Forward To', 'The program will bring together five connected units, a narrative guide, a leader guide, a participant guide, and companion podcasts with transcripts. The planned launch is Pentecost Sunday, May 16, 2027.')}
 <div class="kitrow">{''.join(f'<a class="kit" data-reveal style="--d:{i*.08:.2f}s" href="{h}"><span class="kit-ic">{ic}</span><span class="kit-t">{t}</span></a>' for i,((t,ic),h) in enumerate(zip(kit,['units.html','resources.html','resources.html','resources.html','resources.html'])))}</div>
-<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px" data-reveal><a class="btn gold" href="settings.html">Choose a setting{ARROW}</a><a class="btn light" href="resources.html">See the resources</a></div></div></section>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px" data-reveal><a class="btn gold" href="settings.html">Choose a Setting{ARROW}</a><a class="btn light" href="resources.html">View the Resources</a></div></div></section>
 '''
-page('invitation.html', 'The invitation — I love being Catholic', 'Why bring I Love Being Catholic to your parish: a welcome for adults with questions, and a program ready for your parish to use.', inv)
+page('invitation.html', 'The invitation — I love being Catholic', 'Why bring I Love Being Catholic to your parish: a welcome for adults with questions. Planned launch: Pentecost Sunday, May 16, 2027.', inv)
 
 # ================= SETTINGS =================
 def dots(labels): return '<div class="sched">' + ''.join(f'<div class="dot" style="--k:{i}"><i>{i+1}</i>{l}</div>' for i, l in enumerate(labels)) + '</div>'
 def fmt(fid, kicker, title, text, extra, img, alt, rot):
     return f'''<div class="fmt-panel" data-f="{fid}" id="{fid}" role="tabpanel"><div class="split"><div><span class="sticker gold" style="--rot:-2deg">{kicker}</span><h3 style="font-size:clamp(1.6rem,3vw,2.3rem);margin-top:16px">{title}</h3><p>{text}</p>{extra}</div>
 <div class="photo" style="--rot:{rot}deg">{pimg(img)}</div></div></div>'''
-settings = f'''{phero('Choose a setting', 'Choose a setting', 'Shape the experience around your community: five Sundays, one weekend, or five nights.', 'priest-at-altar')}
+settings = f'''{phero('Settings', 'Choose a Setting', 'Bring the same five units into the rhythm of your parish: five Sundays, a retreat weekend, or a five-night parish mission.', 'priest-at-altar')}
 <section class="section s5" style="padding-bottom:30px"><div class="wrap"><div class="sec-head">{head('A place within parish life', 'A place within parish life')}</div>
-<p class="lead" data-reveal style="max-width:70ch">A continuing resource for adult formation that complements what your parish already offers, while OCIA and sacramental preparation keep their own roles.</p></div></section>
+<p class="lead" data-reveal style="max-width:70ch">A resource for ongoing adult formation that complements existing parish programs. It does not replace OCIA or sacramental preparation.</p></div></section>
 
 <section class="section s3"><div class="wrap split">
-<div>{head('Not sure yet?', 'Find a starting point in three questions')}<p data-reveal>A quick way to think it through with your parish team. It is a prompt for conversation, not a rule. Every format covers the same five units.</p></div>
+<div>{head('Not sure yet?', 'Find a starting point in three questions')}<p data-reveal>A quick way to think it through with your parish team. It is a prompt for conversation, not a rule. Every setting covers the same five units.</p></div>
 <div class="quiz" data-reveal="right"><div class="quiz-body"></div></div></div></section>
 
 <section class="section s5"><div class="wrap">
-<div class="fmt-tabs" role="tablist" aria-label="Formats"><button class="fmt-tab" role="tab" data-f="sundays">1 · Five Sundays</button><button class="fmt-tab" role="tab" data-f="retreat">2 · Retreat weekend</button><button class="fmt-tab" role="tab" data-f="mission">3 · Five-night mission</button></div>
+<div class="fmt-tabs" role="tablist" aria-label="Settings"><button class="fmt-tab" role="tab" data-f="sundays">1 · Five Sundays</button><button class="fmt-tab" role="tab" data-f="retreat">2 · Retreat weekend</button><button class="fmt-tab" role="tab" data-f="mission">3 · Five-night mission</button></div>
 {fmt('sundays', 'Over five consecutive Sundays', 'A parish preaching event over five Sundays', 'One unit each Sunday for five weeks, introduced in the bulletin and in the homily. After Mass, small groups meet to discuss it.', dots(['Sunday 1','Sunday 2','Sunday 3','Sunday 4','Sunday 5']) + '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="sticker">Bulletin insert</span><span class="sticker">Homily tied to the lectionary</span><span class="sticker">After-Mass small groups</span></div>', 'communion-hands', 'A congregation at Mass', 2)}
 {fmt('retreat', 'One weekend, in your own parish', 'A parish retreat weekend', 'All five units in one retreat weekend: Friday evening, three sessions on Saturday and a closing session on Sunday, in your own parish.', '<div class="wk"><div><b>1</b><small>Friday evening</small></div><div class="hi"><b>3</b><small>Saturdays</small></div><div><b>1</b><small>Sunday (concluding)</small></div></div>', 'altar-rail-prayer', 'Parishioners in discussion around a table', -2)}
 {fmt('mission', 'Five nights with a missionary', 'A parish mission over five nights', 'A missionary leads one theme each night for five nights, within a service of hymns, music and prayer, with written and discussion materials.', dots(['Night 1','Night 2','Night 3','Night 4','Night 5']) + '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="sticker">Written material</span><span class="sticker">Discussion material</span><span class="sticker">Participant material</span></div>', 'blessing-silhouette', 'Parishioners seated in the pews in prayer, with a statue of Mary behind them', 2)}
@@ -293,7 +305,7 @@ settings = f'''{phero('Choose a setting', 'Choose a setting', 'Shape the experie
 <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="sticker gold">Knights of Columbus</span><span class="sticker">OCIA families</span></div></div><div class="img" role="img" aria-label="A family gathered around a baptism"></div></div></div></section>
 '''
 page('settings.html', 'Choose a setting — I love being Catholic', 'Three ways to bring I Love Being Catholic to your parish: a five-Sunday preaching event, a retreat weekend, or a five-night mission.', settings,
-     cta('Not sure which format fits?', 'Begin by considering which format best serves your parish. Each brings the five connected units into a setting with opportunities for discussion and participation.', ('get-started.html', 'Plan your next step'), ('resources.html', 'See the resources')))
+     cta('Not Sure Which Setting Fits?', 'Talk with your parish team about when adults can gather and what kind of experience will best serve them. Every setting covers the same five units.', ('get-started.html', 'Plan Your Next Step'), ('resources.html', 'View the Resources')))
 
 # ================= UNITS =================
 btns = ''
@@ -308,11 +320,8 @@ for i, (t, q, body, ex) in enumerate(UNITS):
     panels += f'''<article class="unit-panel" data-u="{i+1}" role="tabpanel" id="u{i+1}"{'' if i == 0 else ' hidden'}><div class="unit-photo">{pimg(UNIT_PHOTOS[i])}</div><span class="sticker" style="--rot:-2deg">Unit {i+1} of 5</span><h2 style="font-size:clamp(1.6rem,3vw,2.4rem);margin-top:14px">{t}</h2>
 <p class="q">{q}</p><p>{body}</p><div class="callout"><b>What participants explore</b>{ex}</div><div style="margin-top:24px">{nxt}</div></article>'''
 badges = ''.join(f'<span class="badge" data-u="{i+1}" title="Unit {i+1}">{i+1}</span>' for i in range(5))
-units = f'''{phero('The five units', 'Five connected units', 'Explore the faith: how the Church receives it, teaches it, celebrates it, and lives it.', 'holy-spirit-dove')}
-<section class="section s5" style="padding-bottom:30px"><div class="wrap" style="max-width:900px"><div class="callout" data-reveal style="text-align:center;margin:0"><b>How every unit begins</b><span style="font:italic 600 clamp(1.2rem,2.4vw,1.6rem)/1.4 var(--serif)">“I love being Catholic because of…”</span><p style="margin:12px auto 0">…and explores one part of the faith in relationship to the whole.</p></div>
-<p class="lead" data-reveal style="text-align:center;margin:28px auto 0">Together, the units help participants understand how the Church <b>receives</b> the faith, <b>teaches</b> it, <b>celebrates</b> it, and <b>lives</b> it.</p></div></section>
+units = f'''{phero('The Five Units', 'The Five Units', 'Five connected units explore how the Church receives, teaches, celebrates, and lives the faith. Each starts with the simple invitation, “I love being Catholic because of…”', 'holy-spirit-dove')}
 <section class="section s4"><div class="wrap">
-<div class="meter-row" data-units-meter><div class="badges" aria-hidden="true">{badges}</div><div class="bar-meter"><i></i></div><span class="mtxt">0 of 5 units explored</span></div>
 <div class="units-board"><div class="step-list" role="tablist" aria-label="Units">{btns}</div><div>{panels}</div></div></div></section>
 
 <section class="section on-ink" id="glimpse"><div class="wrap glimpse">
@@ -325,7 +334,7 @@ units = f'''{phero('The five units', 'Five connected units', 'Explore the faith:
 <p style="margin-top:20px">The pace should leave room for understanding and participation and can be adjusted to the setting.</p></div></div></section>
 '''
 page('units.html', 'The five connected units — I love being Catholic', 'Five connected units: the Magisterium, the Catechism, Sacred Scripture, the Sacraments, and the Smells and Bells of Catholic life.', units,
-     cta('See how the units fit your parish', 'Choose a format that suits your community and make room for their questions.', ('settings.html', 'Choose a setting'), ('resources.html', 'See the resources')))
+     cta('See How the Units Fit Your Parish', 'Choose a setting that suits your community and makes room for questions and conversation.', ('settings.html', 'Choose a Setting'), ('resources.html', 'View the Resources')))
 
 # ================= RESOURCES =================
 R = [
@@ -339,29 +348,28 @@ R = [
   ['Short audio episodes for each unit', 'Explanation and conversation', 'Transcripts accompany the audio', 'Source notes accompany the audio']),
 ]
 rc = ''.join(f'''<article class="card res-card" data-reveal style="--d:{i%2*.1:.1f}s"><div class="ic">{ic}</div><h3>{t}</h3><p>{p}</p><button class="tog" type="button" aria-expanded="false">Learn more</button><div class="more"><div><ul>{''.join(f"<li>{x}</li>" for x in items)}</ul></div></div></article>''' for i, (ic, t, p, items) in enumerate(R))
-resources = f'''{phero('Resources', 'Resources for leaders and participants', 'A narrative guide, a leader guide, a participant guide, and podcasts with transcripts.', 'praying-together')}
-<section class="section s5"><div class="wrap">{head('Prepared and available', 'Four resources, one structure', 'Every resource follows the same units and aims, so readers, leaders and listeners all meet one consistent explanation of the faith.')}
+resources = f'''{phero('Resources', 'Resources for Leaders and Participants', 'The program brings together four resources that share one structure: a narrative guide, a leader guide, a participant guide, and companion podcasts with transcripts.', 'praying-together')}
+<section class="section s5"><div class="wrap">{head('Coming Pentecost Sunday, May 16, 2027', 'Four resources, one structure', 'Every resource follows the same units and aims, so readers, leaders and listeners all meet one consistent explanation of the faith.')}
 <div class="grid g2">{rc}</div>
-<p style="margin-top:36px" data-reveal>The materials work together while allowing your parish to choose the format and pace that best fit its community.</p></div></section>'''
+<p style="margin-top:36px" data-reveal>The materials work together while allowing your parish to choose the setting and pace that best fit its community.</p></div></section>'''
 page('resources.html', 'Resources for leaders and participants — I love being Catholic', 'The narrative guide, leader guide, participant guide and podcast companion for I Love Being Catholic.', resources,
-     cta('A complete resource for your parish', 'The five narratives, coordinated leader and participant guides, podcasts, and supporting materials are prepared and available for use.', ('get-started.html', 'Plan your next step'), ('beginning.html', 'See the pathway')))
+     cta('A complete resource for your parish', 'These coordinated resources are designed to help parish leaders prepare gatherings and give adults ways to learn, reflect, and pray. The program is planned for launch on May 16, 2027. Contact Liguori for further details as you plan.', ('get-started.html', 'Plan Your Next Step'), ('beginning.html', 'See the Pathway')))
 
 # ================= BEGINNING =================
-steps = [('1', '', 'The five-week introduction', 'Five connected units that welcome adults with questions into a fuller understanding of the faith.'),
-         ('2', 'ready', 'Two twelve-week studies ready for use', 'A study of the Catechism of the Catholic Church and a study of the Second Vatican Council.'),
-         ('3', 'dev', 'Three more studies on the way', 'Sacred Scripture, the Sacraments, and the Smells and Bells of Catholicism. All three are scheduled to be completed and ready for use by October 1, 2027.'),
-         ('∞', 'ready', 'A continuing pathway', 'A parish can begin with the five-week introduction and then choose the twelve-week studies that best serve its people.')]
+steps = [('1', '', 'The five-unit introduction', 'Five connected units that welcome adults with questions into a fuller understanding of the faith. Planned launch: May 16, 2027.'),
+         ('2', '', 'Two twelve-week studies', 'A study of the Catechism of the Catholic Church and a study of the Second Vatican Council, part of the forthcoming formation pathway.'),
+         ('3', 'dev', 'Three further studies in development', 'Sacred Scripture, the Sacraments, and the Smells and Bells of Catholicism. Release dates will be confirmed by Liguori Publications.'),
+         ('∞', '', 'A continuing pathway', 'A parish can begin with the five-unit introduction and then choose the twelve-week studies that best serve its people as they become available.')]
 path = '<div class="path"><div class="path-line" aria-hidden="true"><i></i></div>' + ''.join(f'<div class="pstep" data-reveal><div class="pin {c}">{n}</div><div><h3>{t}</h3><p>{d}</p></div></div>' for n, c, t, d in steps) + '</div>'
 studies = [('The Catechism of the Catholic Church', ''), ('The Second Vatican Council', ''), ('Sacred Scripture', 'dev'), ('The Sacraments', 'dev'), ('The Smells and Bells of Catholicism', 'dev')]
 def _study_pill(d):
-    return '' if not d else '<span class="sticker">Available from Oct 1, 2027</span>'
+    return ''
 sh = ''.join(f'<div class="study {d}" data-reveal style="--d:{i*.08:.2f}s"><div class="w">12<small>weeks</small></div><h4>{t}</h4>{_study_pill(d)}</div>' for i, (t, d) in enumerate(studies))
-beginning = f'''{phero('A beginning, not an ending', 'A beginning, not an ending', 'An ongoing journey of discovery, conversation, and growth in faith.', 'baptism-font')}
-<section class="section s5" style="padding-bottom:30px"><div class="wrap" style="max-width:900px"><figure class="pullquote" data-reveal><span class="pq-mark" aria-hidden="true">“</span><blockquote>I Love Being Catholic is more than a five-week experience. It is <em>an invitation to begin an ongoing journey</em> of discovery, conversation, and growth in faith.</blockquote><span class="pq-rule" aria-hidden="true"></span></figure></div></section>
+beginning = f'''{phero('Pathway', 'A Beginning, Not an Ending', 'I Love Being Catholic is more than a five-unit experience. It opens the way to ongoing discovery, conversation, and growth in faith.', 'baptism-font')}
+<section class="section s5" style="padding-bottom:30px"><div class="wrap" style="max-width:900px"><figure class="pullquote" data-reveal><span class="pq-mark" aria-hidden="true">“</span><blockquote>I Love Being Catholic is more than a five-unit experience. It is <em>an invitation to begin an ongoing journey</em> of discovery, conversation, and growth in faith.</blockquote><span class="pq-rule" aria-hidden="true"></span></figure></div></section>
 <section class="section s4"><div class="wrap split" style="align-items:start">
-<div>{head('The pathway', 'Begin with five weeks, then go deeper', 'Five twelve-week studies continue the journey, each with narratives and participant and leader guides.')}
-<div class="callout" data-reveal><b>Not just a single program</b>I Love Being Catholic offers a continuing pathway for parish adult formation.</div>
-<p class="count" style="margin-top:28px;color:var(--ink)" data-reveal><span data-countdown="2027-10-01">0</span> <small style="font:600 1rem var(--sans)">days until all five studies are ready</small></p></div>
+<div>{head('The pathway', 'Begin with Five Units, Then Go Deeper', 'Five additional twelve-week studies are designed to continue the journey, each with narratives, participant guides, and leader guides.')}
+<div class="callout" data-reveal><b>Not just a single program</b>I Love Being Catholic offers a continuing pathway for parish adult formation.</div></div>
 <div>{path}</div></div></section>
 <section class="section s1"><div class="wrap">{head('The twelve-week studies', 'Five studies to continue', center=True)}<div class="studies">{sh}</div></div></section>
 <section class="section s5"><div class="wrap split rev">
@@ -371,33 +379,33 @@ beginning = f'''{phero('A beginning, not an ending', 'A beginning, not an ending
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px" data-reveal><span class="sticker gold">Sacred Scripture</span><span class="sticker gold">The Church’s living Tradition</span><span class="sticker gold">The Catechism of the Catholic Church</span></div>
 <p data-reveal>The saints and ordinary believers show how faith is lived: its lived reception, not a new source of revelation.</p>
 <p data-reveal>Teaching and conversation belong together. Leaders welcome questions, use the sources provided and know when a question needs pastoral care rather than a group answer.</p></div></div></section>'''
-page('beginning.html', 'A beginning, not an ending — I love being Catholic', 'Beyond the five-week introduction: five twelve-week studies, two ready now and three scheduled by October 1, 2027.', beginning,
-     cta('Begin the journey', 'Start with the five-week introduction, then choose the twelve-week studies that best serve your people.', ('get-started.html', 'Plan your next step'), ('units.html', 'Explore the five units')))
+page('beginning.html', 'A beginning, not an ending — I love being Catholic', 'Beyond the five-unit introduction: five twelve-week studies to continue parish formation. Planned launch of the introduction: Pentecost Sunday, May 16, 2027.', beginning,
+     cta('Begin the journey', 'Begin with the five-unit introduction, then choose the longer studies that best serve your parish as they become available.', ('get-started.html', 'Plan Your Next Step'), ('units.html', 'Explore the Five Units')))
 
 # ================= GET STARTED =================
 def chk(items): return '<ul class="checks">' + ''.join(f'<li><label><input type="checkbox" data-k="{k}"><span>{x}</span></label></li>' for k, x in items) + '</ul>'
-gs = f'''{phero('Get started', 'Your next step', 'Bringing the program to your parish, from choosing a format to arranging materials.', 'altar-rail-prayer')}
+gs = f'''{phero('Get Started', 'Plan Your Parish’s Next Step', 'The planned launch of I Love Being Catholic is Pentecost Sunday, May 16, 2027. In the meantime, explore the program and begin planning with your parish team.', 'altar-rail-prayer')}
 <section class="section s5"><div class="wrap">{head('Your next step', 'Bring the program to your parish', 'Work through these four steps with your parish team. Your ticks are saved on this device.', center=True)}
 <div class="meter-row" data-checks-meter style="justify-content:center"><div class="bar-meter" style="max-width:420px"><i></i></div><span class="mtxt">0 of 8 ready</span></div>
 <div class="steps4">
-<article class="card" data-n="1" data-reveal><h3>Choosing a parish format</h3><p>Start by choosing a format: five Sundays, a retreat weekend or a five-night mission. Each brings the five units into a setting for discussion.</p><p>The materials also suit a deeper series on one unit, or personal reading with reflection questions and audio.</p><a class="link-arrow" href="settings.html">Compare the formats {ARROW}</a></article>
+<article class="card" data-n="1" data-reveal><h3>Choose a Parish Setting</h3><p>Start by choosing a setting: five Sundays, a retreat weekend or a five-night mission. Each brings the five units into a gathering for discussion.</p><p>The materials also suit a deeper series on one unit, or personal reading with reflection questions and audio.</p><a class="link-arrow" href="settings.html">Compare the Settings {ARROW}</a></article>
 <article class="card" data-n="2" data-reveal style="--d:.1s"><h3>Preparing your parish to participate</h3><p>Invite a leader or formation team to review the materials and choose a workable schedule and setting.</p>
-{chk([('a1','Review the materials with a leader or formation team'),('a2','Identify the adults you hope to reach'),('a3','Choose a workable schedule and setting'),('a4','Discuss teaching approach, reading level, and accessibility needs'),('a5','Plan the preparation a facilitator will need')])}
-<p>Allow time for leaders to read the narrative, review the leader guide and choose the questions that suit the group.</p></article>
-<article class="card" data-n="3" data-reveal><h3>A complete resource for your parish</h3><p>Narratives, guides, podcasts and supporting materials are ready, so your parish can focus on gathering people and preparing leaders.</p><p>Before distributing resources, confirm:</p>
+{chk([('a1','Review the program preview with your formation team'),('a2','Identify the adults you hope to reach'),('a3','Choose a workable schedule and setting'),('a4','Discuss teaching approach, reading level, and accessibility needs'),('a5','Plan the preparation a facilitator will need')])}
+<p>As the materials become available, allow time for leaders to read the narrative, review the leader guide and choose the questions that suit the group.</p></article>
+<article class="card" data-n="3" data-reveal><h3>Plan for the Resources</h3><p>The program will include narratives, leader and participant guides, podcasts, and supporting materials. Before distributing them, confirm ordering details, copying permissions, and digital access arrangements with Liguori Publications.</p>
 {chk([('b1','The applicable ordering details'),('b2','Copying permissions'),('b3','Digital access arrangements')])}<a class="link-arrow" href="resources.html">See the resources {ARROW}</a></article>
-<article class="card" data-n="4" data-reveal style="--d:.1s"><h3>An invitation to begin</h3><p>Make I Love Being Catholic part of your parish’s adult formation, welcoming adults who want to understand their faith more fully.</p><p>Choose a format, invite people warmly and make room for their questions. The resources are ready when you are.</p></article>
+<article class="card" data-n="4" data-reveal style="--d:.1s"><h3>An invitation to begin</h3><p>Identify the adults you hope to reach, invite them warmly, and make room for their questions. Contact us as you prepare for the Pentecost 2027 launch.</p><a class="link-arrow" href="#contact">Contact Liguori {ARROW}</a></article>
 </div></div></section>
-<section class="section s3" id="contact"><div class="wrap">{head('Get in touch', 'Talk with Liguori Publications', 'Reach out to review the program, choose a format, and arrange the materials and access your group needs.')}
+<section class="section s3" id="contact"><div class="wrap">{head('Get in touch', 'Talk with Liguori Publications', 'Tell us about your parish and the setting you are considering. We can share further details as we prepare for the launch.')}
 <div class="contact"><div class="contact-card" data-reveal="left"><img class="logo" src="assets/img/liguori-logo.png" alt="Liguori Publications — A Redemptorist Ministry" width="230" height="108">
 <ul><li>{I_PIN}<span>200 Liguori Drive, Liguori, MO 63057</span></li><li>{I_PHONE}<span><a href="tel:+18003259521">800-325-9521</a></span></li><li>{I_MAIL}<span><a href="mailto:liguori@liguori.org">liguori@liguori.org</a></span></li><li>{I_GLOBE}<span><a href="https://www.liguori.org" target="_blank" rel="noopener">liguori.org</a><br>ilovebeingcatholic.com</span></li></ul></div>
-<form class="compose card" data-reveal="right" data-to="liguori@liguori.org" aria-label="Enquiry form">
+<form class="compose card" data-reveal="right" data-to="liguori@liguori.org" aria-label="Inquiry form">
 <div class="row"><label>Your name<input name="name" required autocomplete="name"></label><label>Your parish<input name="parish" required></label></div>
 <label>Email address<input type="email" name="email" required autocomplete="email"></label>
-<label>Format of interest<select name="format"><option>Five-Sunday preaching event</option><option>Parish retreat weekend</option><option>Five-night parish mission</option><option>A deeper series on one unit</option><option>Personal reading and audio</option><option>Not sure yet</option></select></label>
+<label>Setting of interest<select name="format"><option>Five-Sunday preaching event</option><option>Parish retreat weekend</option><option>Five-night parish mission</option><option>A deeper series on one unit</option><option>Personal reading and audio</option><option>Not sure yet</option></select></label>
 <label>Your message<textarea name="message" placeholder="Tell us about your parish and the adults you hope to reach."></textarea></label>
-<button class="btn" type="submit">Send enquiry{ARROW}</button><p class="form-note">This opens your email app with the message ready to send to Liguori Publications.</p></form></div></div></section>'''
-page('get-started.html', 'Get started — Bring I love being Catholic to your parish', 'Choose a parish format, prepare your team, and contact Liguori Publications to bring I Love Being Catholic to your parish.', gs,
+<button class="btn" type="submit">Prepare Inquiry Email{ARROW}</button><p class="form-note">This opens your email app with the message ready to send to Liguori Publications.</p></form></div></div></section>'''
+page('get-started.html', 'Get Started — Plan your parish’s next step with I Love Being Catholic', 'Choose a parish setting, prepare your team, and contact Liguori Publications as you plan for the Pentecost Sunday, May 16, 2027 launch.', gs,
      cta('An invitation to begin', 'We invite your parish to make I Love Being Catholic an essential part of its adult formation.', ('#contact', 'Contact Liguori'), ('index.html', 'Back to home')))
 print('built', sorted(f for f in os.listdir(OUT) if f.endswith('.html')))
 

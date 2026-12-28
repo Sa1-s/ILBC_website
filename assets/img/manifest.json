@@ -1,172 +1,332 @@
 {
  "images": [
   {
-   "src": "assets/img/cathopic/altar-rail-prayer-800.webp",
-   "bytes": 31154
+   "src": "assets/img/cathopic/altar-rail-prayer-1024.webp",
+   "bytes": 45338
   },
   {
-   "src": "assets/img/cathopic/altar-rail-prayer.webp",
-   "bytes": 76044
+   "src": "assets/img/cathopic/altar-rail-prayer-1600.webp",
+   "bytes": 85646
   },
   {
-   "src": "assets/img/cathopic/angel-christmas-800.webp",
-   "bytes": 87894
+   "src": "assets/img/cathopic/altar-rail-prayer-2400.webp",
+   "bytes": 152060
   },
   {
-   "src": "assets/img/cathopic/angel-christmas.webp",
-   "bytes": 248274
+   "src": "assets/img/cathopic/altar-rail-prayer-640.webp",
+   "bytes": 25808
   },
   {
-   "src": "assets/img/cathopic/baptism-family-800.webp",
-   "bytes": 53428
+   "src": "assets/img/cathopic/angel-christmas-1024.webp",
+   "bytes": 249232
   },
   {
-   "src": "assets/img/cathopic/baptism-family.webp",
-   "bytes": 162188
+   "src": "assets/img/cathopic/angel-christmas-1600.webp",
+   "bytes": 481828
   },
   {
-   "src": "assets/img/cathopic/baptism-font-800.webp",
-   "bytes": 39952
+   "src": "assets/img/cathopic/angel-christmas-2400.webp",
+   "bytes": 826382
   },
   {
-   "src": "assets/img/cathopic/baptism-font.webp",
-   "bytes": 121446
+   "src": "assets/img/cathopic/angel-christmas-640.webp",
+   "bytes": 125684
   },
   {
-   "src": "assets/img/cathopic/bishop-blessing-800.webp",
-   "bytes": 44630
+   "src": "assets/img/cathopic/baptism-family-1024.webp",
+   "bytes": 84566
   },
   {
-   "src": "assets/img/cathopic/bishop-blessing.webp",
-   "bytes": 133548
+   "src": "assets/img/cathopic/baptism-family-1600.webp",
+   "bytes": 185966
   },
   {
-   "src": "assets/img/cathopic/blessing-silhouette-800.webp",
-   "bytes": 11982
+   "src": "assets/img/cathopic/baptism-family-2400.webp",
+   "bytes": 361422
   },
   {
-   "src": "assets/img/cathopic/blessing-silhouette.webp",
-   "bytes": 28246
+   "src": "assets/img/cathopic/baptism-family-640.webp",
+   "bytes": 41010
   },
   {
-   "src": "assets/img/cathopic/book-hands-800.webp",
-   "bytes": 20400
+   "src": "assets/img/cathopic/baptism-font-1024.webp",
+   "bytes": 59622
   },
   {
-   "src": "assets/img/cathopic/book-hands.webp",
-   "bytes": 55498
+   "src": "assets/img/cathopic/baptism-font-1600.webp",
+   "bytes": 133240
   },
   {
-   "src": "assets/img/cathopic/communion-hands-800.webp",
-   "bytes": 13202
+   "src": "assets/img/cathopic/baptism-font-2400.webp",
+   "bytes": 349002
   },
   {
-   "src": "assets/img/cathopic/communion-hands.webp",
-   "bytes": 34476
+   "src": "assets/img/cathopic/baptism-font-640.webp",
+   "bytes": 31826
   },
   {
-   "src": "assets/img/cathopic/confession-800.webp",
-   "bytes": 28782
+   "src": "assets/img/cathopic/bishop-blessing-1024.webp",
+   "bytes": 68440
   },
   {
-   "src": "assets/img/cathopic/confession.webp",
-   "bytes": 106570
+   "src": "assets/img/cathopic/bishop-blessing-1600.webp",
+   "bytes": 142172
   },
   {
-   "src": "assets/img/cathopic/elevation-800.webp",
-   "bytes": 18950
+   "src": "assets/img/cathopic/bishop-blessing-2400.webp",
+   "bytes": 377926
   },
   {
-   "src": "assets/img/cathopic/elevation.webp",
-   "bytes": 58498
+   "src": "assets/img/cathopic/bishop-blessing-640.webp",
+   "bytes": 35002
   },
   {
-   "src": "assets/img/cathopic/holy-spirit-dove-800.webp",
-   "bytes": 77866
+   "src": "assets/img/cathopic/blessing-silhouette-1024.webp",
+   "bytes": 17998
   },
   {
-   "src": "assets/img/cathopic/holy-spirit-dove.webp",
-   "bytes": 528324
+   "src": "assets/img/cathopic/blessing-silhouette-1440.webp",
+   "bytes": 28492
   },
   {
-   "src": "assets/img/cathopic/pews-prayer-800.webp",
-   "bytes": 24630
+   "src": "assets/img/cathopic/blessing-silhouette-640.webp",
+   "bytes": 10074
   },
   {
-   "src": "assets/img/cathopic/pews-prayer.webp",
-   "bytes": 67818
+   "src": "assets/img/cathopic/book-hands-1024.webp",
+   "bytes": 44656
   },
   {
-   "src": "assets/img/cathopic/pope-leo-800.webp",
-   "bytes": 15222
+   "src": "assets/img/cathopic/book-hands-1600.webp",
+   "bytes": 108560
   },
   {
-   "src": "assets/img/cathopic/pope-leo-praying-800.webp",
-   "bytes": 11896
+   "src": "assets/img/cathopic/book-hands-2400.webp",
+   "bytes": 293952
   },
   {
-   "src": "assets/img/cathopic/pope-leo-praying.webp",
-   "bytes": 42458
+   "src": "assets/img/cathopic/book-hands-640.webp",
+   "bytes": 23476
   },
   {
-   "src": "assets/img/cathopic/pope-leo-waving-800.webp",
-   "bytes": 16402
+   "src": "assets/img/cathopic/communion-hands-1024.webp",
+   "bytes": 19844
   },
   {
-   "src": "assets/img/cathopic/pope-leo-waving.webp",
-   "bytes": 42764
+   "src": "assets/img/cathopic/communion-hands-1600.webp",
+   "bytes": 38476
   },
   {
-   "src": "assets/img/cathopic/pope-leo.webp",
-   "bytes": 43366
+   "src": "assets/img/cathopic/communion-hands-2400.webp",
+   "bytes": 71560
   },
   {
-   "src": "assets/img/cathopic/praying-together-800.webp",
-   "bytes": 27964
+   "src": "assets/img/cathopic/communion-hands-640.webp",
+   "bytes": 11092
   },
   {
-   "src": "assets/img/cathopic/praying-together.webp",
-   "bytes": 70558
+   "src": "assets/img/cathopic/confession-1024.webp",
+   "bytes": 44302
   },
   {
-   "src": "assets/img/cathopic/priest-at-altar-800.webp",
-   "bytes": 16416
+   "src": "assets/img/cathopic/confession-1600.webp",
+   "bytes": 107704
   },
   {
-   "src": "assets/img/cathopic/priest-at-altar.webp",
-   "bytes": 58382
+   "src": "assets/img/cathopic/confession-2400.webp",
+   "bytes": 334516
   },
   {
-   "src": "assets/img/cathopic/priest-listening-800.webp",
-   "bytes": 46160
+   "src": "assets/img/cathopic/confession-640.webp",
+   "bytes": 21740
   },
   {
-   "src": "assets/img/cathopic/priest-listening.webp",
-   "bytes": 134878
+   "src": "assets/img/cathopic/elevation-1024.webp",
+   "bytes": 29268
   },
   {
-   "src": "assets/img/cathopic/rosary-hands-800.webp",
-   "bytes": 8104
+   "src": "assets/img/cathopic/elevation-1600.webp",
+   "bytes": 63556
   },
   {
-   "src": "assets/img/cathopic/rosary-hands.webp",
-   "bytes": 21620
+   "src": "assets/img/cathopic/elevation-2400.webp",
+   "bytes": 231176
   },
   {
-   "src": "assets/img/cathopic/st-peter-icon-800.webp",
-   "bytes": 90490
+   "src": "assets/img/cathopic/elevation-640.webp",
+   "bytes": 14822
   },
   {
-   "src": "assets/img/cathopic/st-peter-icon.webp",
-   "bytes": 388280
+   "src": "assets/img/cathopic/holy-spirit-dove-1024.webp",
+   "bytes": 179460
   },
   {
-   "src": "assets/img/cathopic/two-priests-talking-800.webp",
-   "bytes": 45546
+   "src": "assets/img/cathopic/holy-spirit-dove-1440.webp",
+   "bytes": 528006
   },
   {
-   "src": "assets/img/cathopic/two-priests-talking.webp",
-   "bytes": 121512
+   "src": "assets/img/cathopic/holy-spirit-dove-640.webp",
+   "bytes": 40040
+  },
+  {
+   "src": "assets/img/cathopic/pews-prayer-1024.webp",
+   "bytes": 38692
+  },
+  {
+   "src": "assets/img/cathopic/pews-prayer-1600.webp",
+   "bytes": 78374
+  },
+  {
+   "src": "assets/img/cathopic/pews-prayer-2400.webp",
+   "bytes": 163300
+  },
+  {
+   "src": "assets/img/cathopic/pews-prayer-640.webp",
+   "bytes": 21354
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-1024.webp",
+   "bytes": 40502
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-1600.webp",
+   "bytes": 145732
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-2400.webp",
+   "bytes": 704446
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-640.webp",
+   "bytes": 21090
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-praying-1024.webp",
+   "bytes": 20292
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-praying-1600.webp",
+   "bytes": 53842
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-praying-2400.webp",
+   "bytes": 133698
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-praying-640.webp",
+   "bytes": 9736
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-waving-1024.webp",
+   "bytes": 40894
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-waving-1600.webp",
+   "bytes": 86446
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-waving-2219.webp",
+   "bytes": 169030
+  },
+  {
+   "src": "assets/img/cathopic/pope-leo-waving-640.webp",
+   "bytes": 22074
+  },
+  {
+   "src": "assets/img/cathopic/praying-together-1024.webp",
+   "bytes": 41094
+  },
+  {
+   "src": "assets/img/cathopic/praying-together-1600.webp",
+   "bytes": 79032
+  },
+  {
+   "src": "assets/img/cathopic/praying-together-2400.webp",
+   "bytes": 135984
+  },
+  {
+   "src": "assets/img/cathopic/praying-together-640.webp",
+   "bytes": 22902
+  },
+  {
+   "src": "assets/img/cathopic/priest-at-altar-1024.webp",
+   "bytes": 25438
+  },
+  {
+   "src": "assets/img/cathopic/priest-at-altar-1600.webp",
+   "bytes": 60222
+  },
+  {
+   "src": "assets/img/cathopic/priest-at-altar-2400.webp",
+   "bytes": 254774
+  },
+  {
+   "src": "assets/img/cathopic/priest-at-altar-640.webp",
+   "bytes": 12852
+  },
+  {
+   "src": "assets/img/cathopic/priest-listening-1024.webp",
+   "bytes": 73096
+  },
+  {
+   "src": "assets/img/cathopic/priest-listening-1600.webp",
+   "bytes": 154526
+  },
+  {
+   "src": "assets/img/cathopic/priest-listening-2400.webp",
+   "bytes": 300304
+  },
+  {
+   "src": "assets/img/cathopic/priest-listening-640.webp",
+   "bytes": 36102
+  },
+  {
+   "src": "assets/img/cathopic/rosary-hands-1024.webp",
+   "bytes": 22290
+  },
+  {
+   "src": "assets/img/cathopic/rosary-hands-1600.webp",
+   "bytes": 55192
+  },
+  {
+   "src": "assets/img/cathopic/rosary-hands-2400.webp",
+   "bytes": 165488
+  },
+  {
+   "src": "assets/img/cathopic/rosary-hands-640.webp",
+   "bytes": 11544
+  },
+  {
+   "src": "assets/img/cathopic/st-peter-icon-1024.webp",
+   "bytes": 365912
+  },
+  {
+   "src": "assets/img/cathopic/st-peter-icon-1600.webp",
+   "bytes": 957690
+  },
+  {
+   "src": "assets/img/cathopic/st-peter-icon-2400.webp",
+   "bytes": 1929132
+  },
+  {
+   "src": "assets/img/cathopic/st-peter-icon-640.webp",
+   "bytes": 136696
+  },
+  {
+   "src": "assets/img/cathopic/two-priests-talking-1024.webp",
+   "bytes": 70234
+  },
+  {
+   "src": "assets/img/cathopic/two-priests-talking-1600.webp",
+   "bytes": 140494
+  },
+  {
+   "src": "assets/img/cathopic/two-priests-talking-2400.webp",
+   "bytes": 283958
+  },
+  {
+   "src": "assets/img/cathopic/two-priests-talking-640.webp",
+   "bytes": 37482
   },
   {
    "src": "assets/img/liguori-logo.png",
