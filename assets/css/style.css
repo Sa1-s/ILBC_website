@@ -1971,3 +1971,19 @@ main .sc-after{display:flex;flex-direction:column;align-items:center;text-align:
 main .sc-after .sc-small{margin:0 auto!important;max-width:none!important;text-align:center!important;font:700 var(--t-eyebrow)/1.4 var(--f-sans)!important;letter-spacing:.24em!important;text-transform:uppercase;color:#7a5a52!important}
 main .sc-after .sc-small::after{content:"";display:block;width:56px;height:2px;margin:18px auto 0;background:var(--gold-b)}
 main .sc-after .sc-close{margin:18px auto 0!important;max-width:none!important;text-align:center!important;font-size:clamp(28px,3vw,44px)!important;color:var(--maroon)!important}
+/* Round 77: phone and tablet alignment fixes */
+.contact{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+@media(max-width:900px){.contact{grid-template-columns:minmax(0,1fr)!important}.contact>*{min-width:0;max-width:100%}}
+.contact-card,.contact form{box-sizing:border-box;max-width:100%}
+.contact-card li span,.contact-card a{overflow-wrap:anywhere}
+/* keep the rotating circle labels inside the screen */
+.hero .wrap>*{min-width:0}
+@media(max-width:700px){.orbit-wrap{width:min(66vw,290px)!important;height:auto!important;aspect-ratio:1/1;margin-inline:auto!important}}
+@media(min-width:701px) and (max-width:1300px){.orbit-wrap{width:min(32vw,370px)!important;height:auto!important;aspect-ratio:1/1;margin-inline:auto!important}}
+@media(max-width:360px){.orbit-wrap{width:58vw!important}.orbit-wrap .slot .sticker{font-size:.68rem!important;padding:4px 8px!important}}
+@media(max-width:960px){
+.vs-grid{grid-template-columns:minmax(0,1fr)!important;row-gap:34px!important}
+.vs-text{text-align:center}.vs-text p{margin-inline:auto!important}
+.vs-text h2{white-space:normal!important}
+.vf{margin-right:16px;max-width:720px;width:calc(100% - 16px);justify-self:center}
+}
