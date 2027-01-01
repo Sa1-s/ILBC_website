@@ -202,8 +202,12 @@ hook_html = f"""<div class="sc" id="hook"><a class="sc-skip" href="#sc-after">Sk
 <section id="sc-after" class="sc-after"><p class="sc-small">One heart, a living faith.</p><h2 class="sc-close">A faith that lives<br>in all of us.</h2></section></div>"""
 home = f'''
 {hook_html}
-<section class="section video-sec" id="welcome-video"><div class="wrap">{head('About the program', 'A welcome to I Love Being Catholic', 'A short introduction to the program and why it matters for your parish.', True)}
-<div class="video-frame" data-reveal><video controls playsinline preload="metadata" poster="assets/video/ilbc-welcome-poster.jpg" aria-label="Welcome to I Love Being Catholic (video, about 90 seconds)"><source src="assets/video/ilbc-welcome.mp4" type="video/mp4">Your browser can’t play this video. <a href="assets/video/ilbc-welcome.mp4">Download the video</a>.</video></div></div></section>
+<section class="section video-sec" id="welcome-video"><div class="wrap vs-grid">
+<div class="vs-text" data-reveal><span class="eyebrow">About the program</span><h2>A welcome to I Love Being <span class="hl">Catholic</span></h2><p>A short introduction for your parish.</p>
+<button class="btn vs-play" type="button" data-play-welcome><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Watch the welcome <span class="vs-time">1:31</span></button></div>
+<div class="vf" data-reveal style="--d:.1s"><span class="vf-badge" aria-hidden="true"><img src="assets/img/sacred-heart-3d.webp" alt="" width="34" height="34">Watch · 1:31</span>
+<div class="vf-screen"><video controls playsinline preload="metadata" poster="assets/video/ilbc-welcome-poster.jpg" aria-label="Welcome to I Love Being Catholic (video, 1 minute 31 seconds)"><source src="assets/video/ilbc-welcome.mp4" type="video/mp4">Your browser can’t play this video. <a href="assets/video/ilbc-welcome.mp4">Download the video</a>.</video></div></div>
+</div></section>
 <section class="hero" id="intro"><div class="blob a"></div><div class="blob b"></div><div class="wrap">
 <div><span class="eyebrow hero-line">Parish adult formation</span>
 <h1 class="hero-line" style="--i:1">I Love Being <span class="hl">Catholic</span></h1>

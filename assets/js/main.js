@@ -1,3 +1,4 @@
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-play-welcome]'); if (!b) return; var v = document.querySelector('#welcome-video video'); if (v) { v.scrollIntoView({ behavior: 'smooth', block: 'center' }); v.play(); } });
 /* I Love Being Catholic v2 — navigation without reloads, journey tracker, interactions. No dependencies. */
 (function () {
   'use strict';
