@@ -202,6 +202,8 @@ hook_html = f"""<div class="sc" id="hook"><a class="sc-skip" href="#sc-after">Sk
 <section id="sc-after" class="sc-after"><p class="sc-small">One heart, a living faith.</p><h2 class="sc-close">A faith that lives<br>in all of us.</h2></section></div>"""
 home = f'''
 {hook_html}
+<section class="section video-sec" id="welcome-video"><div class="wrap">{head('About the program', 'A welcome to I Love Being Catholic', 'A short introduction to the program and why it matters for your parish.', True)}
+<div class="video-frame" data-reveal><video controls playsinline preload="metadata" poster="assets/video/ilbc-welcome-poster.jpg" aria-label="Welcome to I Love Being Catholic (video, about 90 seconds)"><source src="assets/video/ilbc-welcome.mp4" type="video/mp4">Your browser can’t play this video. <a href="assets/video/ilbc-welcome.mp4">Download the video</a>.</video></div></div></section>
 <section class="hero" id="intro"><div class="blob a"></div><div class="blob b"></div><div class="wrap">
 <div><span class="eyebrow hero-line">Parish adult formation</span>
 <h1 class="hero-line" style="--i:1">I Love Being <span class="hl">Catholic</span></h1>
