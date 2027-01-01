@@ -103,7 +103,7 @@ def page(fname, title, desc, body, cta_html=None, band_start=0):
 # Licensed Cathopic photographs (Liguori Publications licence; for this project only). key: (focal point, description)
 PHOTOS = {
  'angel-christmas': ('50% 36%', 'A Christmas angel ornament holding a Gloria banner among red baubles'),
- 'book-hands': ('50% 62%', 'Hands holding an open liturgical book'),
+ 'book-hands': ('30% 62%', 'Hands holding an open liturgical book'),
  'st-peter-icon': ('45% 22%', 'A painted icon of Saint Peter holding the keys and an open book'),
  'baptism-family': ('45% 40%', 'A priest baptizing a baby as the family gathers close'),
  'elevation': ('55% 30%', 'A priest elevating the host above the chalice'),

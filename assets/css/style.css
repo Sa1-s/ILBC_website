@@ -1940,3 +1940,9 @@ img[style*="--pos"]{object-position:var(--pos)!important}
 .vs-text h2{font-size:clamp(24px,2.15vw,36px)}
 .vs-text p{white-space:normal!important;max-width:34em;font-size:clamp(16px,1.2vw,19px);line-height:1.6;margin:0}
 @media(max-width:1100px) and (min-width:961px){.vs-text h2{font-size:clamp(22px,2.2vw,26px)}}
+/* Round 73: smaller side-by-side photos (no longer stretched to the text height) */
+@media(min-width:861px){
+.split:has(>.photo){grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important;align-items:center!important}
+.split>.photo{align-self:center!important;min-height:0!important;aspect-ratio:4/5!important;max-height:min(420px,58vh);width:100%;max-width:360px;justify-self:center}
+}
+@media(max-width:860px){.split>.photo{aspect-ratio:16/10!important;max-height:300px}}
