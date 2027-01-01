@@ -1946,3 +1946,5 @@ img[style*="--pos"]{object-position:var(--pos)!important}
 .split>.photo{align-self:center!important;min-height:0!important;aspect-ratio:4/5!important;max-height:min(420px,58vh);width:100%;max-width:360px;justify-self:center}
 }
 @media(max-width:860px){.split>.photo{aspect-ratio:16/10!important;max-height:300px}}
+/* Round 74: buttons only as wide as their label */
+.btn{width:fit-content!important;max-width:100%}
