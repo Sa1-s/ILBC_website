@@ -206,6 +206,9 @@ home = f'''
 <div class="vs-text" data-reveal><span class="eyebrow">About the program</span><h2>A welcome to I Love Being <span class="hl">Catholic</span></h2><p>A short introduction to the program and why it matters for your parish.</p></div>
 <div class="vf" data-reveal style="--d:.1s"><span class="vf-badge" aria-hidden="true"><img src="assets/img/sacred-heart-3d.webp" alt="" width="34" height="34">Watch</span>
 <div class="vf-screen"><video controls playsinline preload="metadata" poster="assets/video/ilbc-welcome-poster.jpg" aria-label="Welcome to I Love Being Catholic (video)"><source src="assets/video/ilbc-welcome.mp4" type="video/mp4">Your browser can’t play this video. <a href="assets/video/ilbc-welcome.mp4">Download the video</a>.</video></div></div>
+<div class="vs-about" data-reveal><p>From the pastoral team that brought you <em>Journey of Faith</em> comes <em>I Love Being Catholic</em>, a program that complements <em>Journey of Faith</em> and finds a home in the parish well beyond OCIA. It is designed for Catholics in the pews who want to understand and appreciate their faith more fully.</p>
+<p>There is a real appetite in the Church today for learning more about our faith. People are looking for something they can understand and identify with, material that has been pastorally developed for them in the way Liguori and the Redemptorists have been contributing to the growth of the Church for more than a hundred years.</p>
+<p class="vs-trust">You can count on Liguori to be Catholic, pastoral, and trusted.</p></div>
 </div></section>
 <section class="hero" id="intro"><div class="blob a"></div><div class="blob b"></div><div class="wrap">
 <div><span class="eyebrow hero-line">Parish adult formation</span>

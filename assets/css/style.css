@@ -1987,3 +1987,9 @@ main .sc-after .sc-close{margin:18px auto 0!important;max-width:none!important;t
 .vs-text h2{white-space:normal!important}
 .vf{margin-right:16px;max-width:720px;width:calc(100% - 16px);justify-self:center}
 }
+/* Round 78: program description under the welcome video */
+.vs-about{grid-column:1/-1;margin-top:clamp(36px,5vw,64px);padding:clamp(24px,3vw,40px) clamp(22px,3.5vw,48px);background:#fbf5ec;border-left:4px solid var(--maroon);border-radius:0 14px 14px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,56px)}
+.vs-about p{margin:0!important}
+.vs-about .vs-trust{grid-column:1/-1;margin-top:clamp(18px,2vw,26px)!important;padding-top:clamp(16px,2vw,22px);border-top:1px solid #e6d3c2;font-family:var(--f-serif)!important;font-weight:600;font-size:clamp(19px,1.6vw,24px)!important;color:var(--maroon);text-align:center}
+@media(max-width:960px){.vs-about{grid-template-columns:minmax(0,1fr);row-gap:16px;margin-right:0}.vs-about .vs-trust{margin-top:4px!important}}
+.vs-about p{max-width:none!important}
