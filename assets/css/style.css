@@ -1993,3 +1993,18 @@ main .sc-after .sc-close{margin:18px auto 0!important;max-width:none!important;t
 .vs-about .vs-trust{grid-column:1/-1;margin-top:clamp(18px,2vw,26px)!important;padding-top:clamp(16px,2vw,22px);border-top:1px solid #e6d3c2;font-family:var(--f-serif)!important;font-weight:600;font-size:clamp(19px,1.6vw,24px)!important;color:var(--maroon);text-align:center}
 @media(max-width:960px){.vs-about{grid-template-columns:minmax(0,1fr);row-gap:16px;margin-right:0}.vs-about .vs-trust{margin-top:4px!important}}
 .vs-about p{max-width:none!important}
+/* Round 79: description moves into the text column beside the video */
+.vs-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;align-items:center!important}
+.vs-text h2{margin-bottom:.55em!important}
+.vs-body p{white-space:normal!important;max-width:none!important;margin:0 0 .9em!important;color:var(--ink-2)!important}
+.vs-body .vs-trust{margin:1.2em 0 0!important;padding-top:1em;border-top:2px solid var(--gold-b);display:inline-block;font-family:var(--f-serif)!important;font-weight:600!important;font-size:clamp(18px,1.45vw,22px)!important;line-height:1.35!important;color:var(--maroon)!important}
+@media(max-width:960px){.vs-text{text-align:left!important}.vs-body .vs-trust{display:block}}
+@media(max-width:960px){
+.vs-grid{grid-template-columns:minmax(0,1fr)!important;row-gap:0!important}
+.vs-text{display:contents!important}
+.vs-text .eyebrow{order:1;text-align:center}
+.vs-text h2{order:2;text-align:center;margin-bottom:26px!important}
+.vs-grid>.vf{order:3;margin:0 16px 34px 0!important;width:calc(100% - 16px)!important;max-width:720px;justify-self:center}
+.vs-body{order:4;max-width:720px;justify-self:center;width:100%}
+}
+@media(max-width:960px){.vs-text .eyebrow{justify-self:center;text-align:center!important}}
